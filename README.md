@@ -21,10 +21,10 @@ estimates that probability ([docs/SCORING.md](docs/SCORING.md)).
 | `pws-full` | 145 | **PWS-Full**: all tasks, from 75 projects, including the 20 of PWS |
 
 <p align="center">
-  <a href="https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-6b5246c7c4edf67f"><img src="docs/media/pws.gif" alt="Performance without Slop in 30 seconds: what the benchmark measures and how the models score" width="560"></a>
+  <a href="https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91"><img src="docs/media/pws.gif" alt="Performance without Slop in 30 seconds: what the benchmark measures and how the models score" width="560"></a>
 </p>
 
-Read the report at weco-lab: [Performance without Slop: How Good Are Agents at Shipping Mergeable Performance Optimizations?](https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-6b5246c7c4edf67f).
+Read the report at weco-lab: [Performance without Slop: How Good Are Agents at Shipping Mergeable Performance Optimizations?](https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91).
 
 ## Quick start
 
