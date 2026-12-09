@@ -1,0 +1,24 @@
+{
+  "slug": "AgentEra__Agently__StateData__copy",
+  "repo": "AgentEra/Agently",
+  "repo_url": "https://github.com/AgentEra/Agently.git",
+  "pr_number": 370,
+  "pr_url": "https://github.com/AgentEra/Agently/pull/370",
+  "base_sha": "b385ab2b8abfaf583d79ddbb1d5218646610a9da",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "agently/utils/StateData.py"
+  ],
+  "metric": "statedata__copy_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "agently/utils/StateData.py": [
+      "StateData._copy"
+    ]
+  },
+  "merged_pr_gain_x": 1.324
+}

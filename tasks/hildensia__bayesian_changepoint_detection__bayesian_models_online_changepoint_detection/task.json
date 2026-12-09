@@ -1,0 +1,24 @@
+{
+  "slug": "hildensia__bayesian_changepoint_detection__bayesian_models_online_changepoint_detection",
+  "repo": "hildensia/bayesian_changepoint_detection",
+  "repo_url": "https://github.com/hildensia/bayesian_changepoint_detection.git",
+  "pr_number": 114,
+  "pr_url": "https://github.com/hildensia/bayesian_changepoint_detection/pull/114",
+  "base_sha": "5b7edb662e8cdc94a53a05b30959c8296fcbfe07",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "bayesian_changepoint_detection/bayesian_models.py"
+  ],
+  "metric": "bayesian_models_online_changepoint_detection_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "bayesian_changepoint_detection/bayesian_models.py": [
+      "online_changepoint_detection"
+    ]
+  },
+  "merged_pr_gain_x": 1.059
+}

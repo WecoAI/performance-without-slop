@@ -1,0 +1,28 @@
+{
+  "slug": "fasouto__termaid__pathfinder_find_path",
+  "repo": "fasouto/termaid",
+  "repo_url": "https://github.com/fasouto/termaid.git",
+  "pr_number": 40,
+  "pr_url": "https://github.com/fasouto/termaid/pull/40",
+  "base_sha": "e2adbddd8b50f8f9fd12671d70c1f175e1225b47",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/termaid/routing/pathfinder.py"
+  ],
+  "metric": "pathfinder_find_path_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/termaid/routing/pathfinder.py": [
+      "find_path",
+      "_AStarNode",
+      "heuristic",
+      "_reconstruct",
+      "DIRS"
+    ]
+  },
+  "merged_pr_gain_x": 1.6554
+}

@@ -1,0 +1,137 @@
+{
+ "name": "PWS acceptance predictor",
+ "version": "v1",
+ "about": "P(accept): the chance that a project's maintainers merge a change once they decide on it, from two judges' rubric scores. Logistic regression with an L2 penalty of 10 on the standardized items V3 (breadth), V4 (user-visible effect), C1 (fit with the maintainer's design) and C3 (readability), each the mean of the two judges' scores. Fitted on 258 of Weco's own performance pull requests to open-source projects, each with a measured gain and judged with its own title and description: 236 merged, and 22 closed because the maintainer judged the gain not worth the code or the approach wrong. Pull requests closed for other reasons (the code moved on, a policy on AI or on contributions, no reason given) or never answered are not counted.",
+ "judges": {
+  "sonnet": "claude-sonnet-5-5",
+  "neon": "gemini-4-neon"
+ },
+ "features": [
+  "V3",
+  "V4",
+  "C1",
+  "C3"
+ ],
+ "mean": {
+  "V3": 2.4864341085271318,
+  "V4": 1.748062015503876,
+  "C1": 2.4282945736434107,
+  "C3": 2.6647286821705425
+ },
+ "sd": {
+  "V3": 0.8461094715853108,
+  "V4": 0.6723326021672782,
+  "C1": 0.868089432065371,
+  "C3": 0.9436631391471666
+ },
+ "intercept": 2.85011679439103,
+ "weights": {
+  "V3": -0.32712949391177076,
+  "V4": 0.577219361519341,
+  "C1": -0.6364804222015669,
+  "C3": -0.3363524013726912
+ },
+ "task_items_about": "V3 and V4 of a task are a property of the task, shared by every model: the mean over the judged changes of the 11 models of the PWS results on that task (5 seeds), each change scored as the mean of the two judges. Only C1 and C3 come from the run's own change.",
+ "tasks": {
+  "HKUDS__RAG-Anything__parser__text_to_content_blocks": {
+   "V3": 2.4,
+   "V4": 1.19,
+   "judged_changes": 50
+  },
+  "Tencent__AngelSlim__reference__scatter_diagonals": {
+   "V3": 1.5,
+   "V4": 1.98,
+   "judged_changes": 50
+  },
+  "Unidata__netcdf4-python__utils__StartCountStride": {
+   "V3": 4.2592592592592595,
+   "V4": 1.4722222222222223,
+   "judged_changes": 54
+  },
+  "YusufB5__ASCILINE__ascii_video_player2_convert_diff": {
+   "V3": 2.2857142857142856,
+   "V4": 2.642857142857143,
+   "judged_changes": 42
+  },
+  "ZFTurbo__Weighted-Boxes-Fusion__ensemble_boxes_nms_ensemble_boxes_nms_cpu_soft_n": {
+   "V3": 2.150943396226415,
+   "V4": 2.3207547169811322,
+   "judged_changes": 53
+  },
+  "a1ex4__ownfoil__resolvers__build_file": {
+   "V3": 2.425925925925926,
+   "V4": 1.1759259259259258,
+   "judged_changes": 54
+  },
+  "datajuicer__data-juicer__expand_macro_mapper_process_batched": {
+   "V3": 1.3888888888888888,
+   "V4": 2.1,
+   "judged_changes": 45
+  },
+  "datalad__datalad__path_get_filtered_paths": {
+   "V3": 2.048076923076923,
+   "V4": 2.0096153846153846,
+   "judged_changes": 52
+  },
+  "graphql-python__graphql-core__natural_compare_natural_comparison_key": {
+   "V3": 1.6574074074074074,
+   "V4": 1.0092592592592593,
+   "judged_changes": 54
+  },
+  "machinewrapped__llm-subtrans__WordAlignment_AlignWords": {
+   "V3": 2.0816326530612246,
+   "V4": 2.0306122448979593,
+   "judged_changes": 49
+  },
+  "maroba__findiff__findiff_apply_to_array": {
+   "V3": 3.8425925925925926,
+   "V4": 1.9907407407407407,
+   "judged_changes": 54
+  },
+  "omicverse__omicverse__aucell__func_aucell": {
+   "V3": 2.372340425531915,
+   "V4": 2.702127659574468,
+   "judged_changes": 47
+  },
+  "opengeos__segment-geospatial__samgeo3_save_masks": {
+   "V3": 2.8181818181818183,
+   "V4": 2.518181818181818,
+   "judged_changes": 55
+  },
+  "rndusr__stig__cliparser__on_any_substr": {
+   "V3": 3.0588235294117645,
+   "V4": 1.0686274509803921,
+   "judged_changes": 51
+  },
+  "smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes": {
+   "V3": 1.5,
+   "V4": 1.2962962962962963,
+   "judged_changes": 54
+  },
+  "theopolis__uefi-firmware-parser__fvh_scan_throughput": {
+   "V3": 2.8846153846153846,
+   "V4": 2.980769230769231,
+   "judged_changes": 52
+  },
+  "trailofbits__graphtage__batch_distance__scan": {
+   "V3": 3.276595744680851,
+   "V4": 2.5,
+   "judged_changes": 47
+  },
+  "translate__translate__decoration_getnumbers": {
+   "V3": 2.018181818181818,
+   "V4": 1.0,
+   "judged_changes": 55
+  },
+  "verygoodplugins__automem__entity_quality__genexpr": {
+   "V3": 2.074074074074074,
+   "V4": 1.0,
+   "judged_changes": 54
+  },
+  "vgrem__office365-rest-python-client__client_object_ClientObject_get_property": {
+   "V3": 3.730769230769231,
+   "V4": 1.0961538461538463,
+   "judged_changes": 52
+  }
+ }
+}

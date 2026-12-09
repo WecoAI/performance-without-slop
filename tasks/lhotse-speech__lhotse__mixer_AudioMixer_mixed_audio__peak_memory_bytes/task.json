@@ -1,0 +1,24 @@
+{
+  "slug": "lhotse-speech__lhotse__mixer_AudioMixer_mixed_audio__peak_memory_bytes",
+  "repo": "lhotse-speech/lhotse",
+  "repo_url": "https://github.com/lhotse-speech/lhotse.git",
+  "pr_number": 1656,
+  "pr_url": "https://github.com/lhotse-speech/lhotse/pull/1656",
+  "base_sha": "3a4f0971f4f05c3d012e36b85097ddb5cb235c33",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "lhotse/audio/mixer.py"
+  ],
+  "metric": "mixer_audiomixer_mixed_audio_peak_memory_bytes",
+  "kind": "memory_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "lhotse/audio/mixer.py": [
+      "AudioMixer.mixed_audio"
+    ]
+  },
+  "merged_pr_gain_x": 1.997
+}

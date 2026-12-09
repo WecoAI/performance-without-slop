@@ -1,0 +1,39 @@
+{
+ "slug": "SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes",
+ "repo": "SheffieldML/GPy",
+ "base_sha": "b616c842cd4a4d2ef91ae3d05eacabcd0069ded5",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes/bin/python",
+ "metric": "laplace_laplace__compute_b_statistics_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "direction": "minimize",
+ "goal": "minimize",
+ "deterministic": true,
+ "has_splits": false,
+ "min_improvement": 0.05,
+ "noise_limit": 0.01,
+ "target_files": [
+  "GPy/inference/latent_function_inference/laplace.py"
+ ],
+ "target_symbols": {
+  "GPy/inference/latent_function_inference/laplace.py": [
+   "Laplace._compute_B_statistics"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 0,
+ "rtol": 1e-09,
+ "atol": 1e-09,
+ "env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "deferred_slack": 20.0
+}

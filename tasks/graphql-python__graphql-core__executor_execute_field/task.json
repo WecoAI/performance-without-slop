@@ -1,0 +1,25 @@
+{
+  "slug": "graphql-python__graphql-core__executor_execute_field",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 299,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/299",
+  "base_sha": "f9bdf7c5c728a04bd3f27bfb8d394e9ac95751e2",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/execution/executor.py"
+  ],
+  "metric": "executor_execute_field_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/execution/executor.py": [
+      "Executor.execute_field",
+      "Executor.build_resolve_info"
+    ]
+  },
+  "merged_pr_gain_x": 1.114
+}

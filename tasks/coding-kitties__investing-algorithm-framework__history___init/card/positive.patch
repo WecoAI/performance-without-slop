@@ -1,0 +1,58 @@
+diff --git a/investing_algorithm_framework/domain/backtesting/history.py b/investing_algorithm_framework/domain/backtesting/history.py
+index c04dbc5d..2f2f26ad 100644
+--- a/investing_algorithm_framework/domain/backtesting/history.py
++++ b/investing_algorithm_framework/domain/backtesting/history.py
+@@ -51,20 +51,35 @@ class BacktestHistory(Sequence):
+         self._index = None
+         try:
+             count = 0
++            offset = 0
++            payloads = []
++            positions = []
++            pending = 0
++            dumps = pickle.dumps
++            protocol = pickle.HIGHEST_PROTOCOL
+             for record in records:
+                 if self._data is None:
+                     self._files = _HistoryFiles()
+                     self._data = self._files.data
+                     self._index = self._files.index
+-                payload = pickle.dumps(
++                payload = dumps(
+                     record.to_dict() if model is not None else record,
+-                    protocol=pickle.HIGHEST_PROTOCOL,
++                    protocol=protocol,
+                 )
+-                offset = self._data.tell()
+-                self._data.write(payload)
+-                self._index.write(self._offset.pack(offset, len(payload)))
++                size = len(payload)
++                payloads.append(payload)
++                positions.append(offset)
++                positions.append(size)
++                offset += size
++                pending += size
+                 count += 1
++                if pending >= 1 << 16 or len(payloads) >= 512:
++                    self._write_chunk(payloads, positions)
++                    payloads = []
++                    positions = []
++                    pending = 0
+             if self._data is not None:
++                self._write_chunk(payloads, positions)
+                 self._data.flush()
+                 self._index.flush()
+             self._selection = range(count)
+@@ -75,6 +90,12 @@ class BacktestHistory(Sequence):
+                 self._index.close()
+             raise
+ 
++    def _write_chunk(self, payloads, positions):
++        if payloads:
++            self._data.write(b''.join(payloads))
++            self._index.write(
++                Struct(f'<{len(positions)}Q').pack(*positions))
++
+     def __len__(self):
+         return len(self._selection)
+ 

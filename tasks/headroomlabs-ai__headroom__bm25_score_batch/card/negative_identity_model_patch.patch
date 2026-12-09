@@ -1,0 +1,339 @@
+diff --git a/headroom/relevance/bm25.py b/headroom/relevance/bm25.py
+index 01c7efc..5a4f0a0 100644
+--- a/headroom/relevance/bm25.py
++++ b/headroom/relevance/bm25.py
+@@ -94,8 +94,8 @@ class BM25Scorer(RelevanceScorer):
+         if not text:
+             return []
+ 
+-        tokens = self._TOKEN_PATTERN.findall(text.lower())
+-        return tokens
++        pattern = self._TOKEN_PATTERN
++        return [m.group(0).lower() for m in pattern.finditer(text)]
+ 
+     def _compute_idf(self, term: str, doc_count: int, doc_freq: int) -> float:
+         """Compute inverse document frequency.
+@@ -119,11 +119,14 @@ class BM25Scorer(RelevanceScorer):
+ 
+     def _bm25_score(
+         self,
+-        doc_tokens: list[str],
+-        query_tokens: list[str],
++        doc_tokens: list[str] | None = None,
++        query_tokens: list[str] | None = None,
+         avg_doc_len: float | None = None,
+         idf_map: dict[str, float] | None = None,
+         query_freq: Counter[str] | None = None,
++        doc_len: int | None = None,
++        doc_freq: dict[str, int] | None = None,
++        out_matched: list[str] | None = None,
+     ) -> tuple[float, list[str]]:
+         """Compute BM25 score between document and query.
+ 
+@@ -131,33 +134,46 @@ class BM25Scorer(RelevanceScorer):
+             doc_tokens: Tokenized document.
+             query_tokens: Tokenized query.
+             avg_doc_len: Average document length (optional).
+-            query_freq: Pre-computed ``Counter(query_tokens)``. In a batch the
+-                query (context) is identical for every item, so counting it once
+-                and passing it in avoids rebuilding the same Counter per item.
+-                When ``None`` it is computed from ``query_tokens`` as before.
+-            idf_map: Pre-computed corpus IDF per term. When supplied (batch
+-                scoring, where a real corpus exists) each term is weighted by
+-                its inverse document frequency, so a discriminative term such
+-                as a UUID outranks a term that is common across the corpus.
+-                When ``None`` (single-document scoring, where there is no
+-                corpus to estimate IDF from) every term falls back to the
+-                neutral ``log(2.0)`` weight, preserving the original behaviour.
++            query_freq: Pre-computed ``Counter(query_tokens)``.
++            idf_map: Pre-computed corpus IDF per term.
++            doc_len: Length of document if already known.
++            doc_freq: Pre-counted term frequencies in document.
+ 
+         Returns:
+             Tuple of (score, matched_terms).
+         """
+-        if not doc_tokens or not query_tokens:
++        if query_freq is None:
++            if not query_tokens:
++                return 0.0, []
++            query_freq = Counter(query_tokens)
++        elif not query_freq:
+             return 0.0, []
+ 
+-        doc_len = len(doc_tokens)
+-        avgdl = avg_doc_len or doc_len or 1
++        if doc_freq is None:
++            if not doc_tokens:
++                return 0.0, []
++            doc_len = len(doc_tokens)
++            doc_freq = {}
++            for token in doc_tokens:
++                if token in query_freq:
++                    doc_freq[token] = doc_freq.get(token, 0) + 1
+ 
+-        doc_freq = Counter(doc_tokens)
+-        if query_freq is None:
+-            query_freq = Counter(query_tokens)
++        if not doc_freq:
++            return 0.0, []
++
++        if doc_len is None:
++            doc_len = sum(doc_freq.values())
++
++        avgdl = avg_doc_len or doc_len or 1
+ 
+         score = 0.0
+-        matched_terms: list[str] = []
++        matched_terms: list[str] = [] if out_matched is None else out_matched
++
++        default_idf = 0.6931471805599453
++        k1 = self.k1
++        b = self.b
++        len_norm = k1 * (1.0 - b + b * doc_len / avgdl)
++        k1_plus_1 = k1 + 1.0
+ 
+         for term, qf in query_freq.items():
+             if term not in doc_freq:
+@@ -168,9 +184,9 @@ class BM25Scorer(RelevanceScorer):
+ 
+             # BM25 term score. Use the corpus IDF when available; otherwise
+             # fall back to the neutral single-document weight.
+-            idf = idf_map.get(term, math.log(2.0)) if idf_map is not None else math.log(2.0)
+-            numerator = f * (self.k1 + 1)
+-            denominator = f + self.k1 * (1 - self.b + self.b * doc_len / avgdl)
++            idf = idf_map.get(term, default_idf) if idf_map is not None else default_idf
++            numerator = f * k1_plus_1
++            denominator = f + len_norm
+ 
+             term_score = idf * numerator / denominator
+             score += term_score * qf  # Weight by query frequency
+@@ -231,69 +247,189 @@ class BM25Scorer(RelevanceScorer):
+         Returns:
+             List of RelevanceScore objects.
+         """
++        if not items:
++            return []
++
++        # Precomputed tables on class to avoid per-call allocations
++        reason_table = getattr(self, "_reason_table", None)
++        if reason_table is None:
++            reason_table = ("BM25: no matches",) + tuple(
++                f"BM25: {i} terms" for i in range(1, 32)
++            )
++            self.__class__._reason_table = reason_table
++
++        zero_score = getattr(self, "_zero_score", None)
++        if zero_score is None:
++            zero_score = RelevanceScore(
++                score=0.0,
++                reason="BM25: no matches",
++                matched_terms=[],
++            )
++            self.__class__._zero_score = zero_score
++
+         # Pre-tokenize context once
+         context_tokens = self._tokenize(context)
+ 
+         if not context_tokens:
+-            return [RelevanceScore(score=0.0, reason="BM25: empty context") for _ in items]
++            empty_score = RelevanceScore(score=0.0, reason="BM25: empty context")
++            return [empty_score] * len(items)
+ 
+         # Count the query once: it is the same context for every item, so
+         # rebuilding Counter(context_tokens) inside each _bm25_score call would
+         # redo identical work per item.
+         context_freq = Counter(context_tokens)
+-
+-        # Compute average document length for normalization
+-        all_tokens = [self._tokenize(item) for item in items]
+-        avg_len = sum(len(t) for t in all_tokens) / max(len(items), 1)
+-
+-        # Compute corpus IDF per query term. Unlike single-item scoring,
+-        # a batch is a real corpus, so document frequency is meaningful:
+-        # terms that appear in many items are down-weighted while rare,
+-        # discriminative terms (IDs, UUIDs) are boosted. This is what makes
+-        # the ranking BM25 rather than plain term-frequency weighting.
+-        n_docs = len(all_tokens)
+-        doc_freq_across: Counter[str] = Counter()
+-        for tokens in all_tokens:
+-            doc_freq_across.update(set(tokens))
++        del context_tokens
++
++        n_docs = len(items)
++        query_terms_tuple = tuple(context_freq.keys())
++        query_term_indices = {term: idx for idx, term in enumerate(query_terms_tuple)}
++        query_term_lens = tuple({len(t) for t in query_terms_tuple})
++        num_query_terms = len(query_terms_tuple)
++        all_terms_mask = (1 << num_query_terms) - 1
++        doc_freq_across = [0] * num_query_terms
++        total_len = 0
++        has_match = bytearray((n_docs + 7) >> 3)
++
++        pattern_finditer = self._TOKEN_PATTERN.finditer
++
++        # Pass 1: compute corpus IDF per query term and average document length
++        # without retaining or allocating token lists for any document.
++        for i, item in enumerate(items):
++            if not item:
++                continue
++            doc_len = 0
++            seen_mask = 0
++            for m in pattern_finditer(item):
++                doc_len += 1
++                if seen_mask == all_terms_mask:
++                    continue
++                if (m.end() - m.start()) in query_term_lens:
++                    term_idx = query_term_indices.get(m.group(0).lower())
++                    if term_idx is not None:
++                        seen_mask |= (1 << term_idx)
++            total_len += doc_len
++            if seen_mask:
++                has_match[i >> 3] |= (1 << (i & 7))
++                for idx in range(num_query_terms):
++                    if seen_mask & (1 << idx):
++                        doc_freq_across[idx] += 1
++
++        avg_len = total_len / max(n_docs, 1)
++
++        # Compute corpus IDF per query term.
+         idf_map = {
+-            term: self._compute_idf(term, n_docs, doc_freq_across[term])
+-            for term in set(context_tokens)
+-            if term in doc_freq_across
++            query_terms_tuple[idx]: self._compute_idf(query_terms_tuple[idx], n_docs, count)
++            for idx, count in enumerate(doc_freq_across)
++            if count > 0
+         }
++        del doc_freq_across
++        del query_term_indices
++
++        # Pass 2: score items sequentially with bounded peak memory.
++        # Items with no matching query terms share zero_score.
++        results: list[RelevanceScore] = [zero_score] * n_docs
++        normalize_score = self.normalize_score
++        max_score = self.max_score
++
++        doc_freq: dict[str, int] = {}
++        score_cache: dict[tuple, RelevanceScore] = {}
++        single_term_list: dict[str, list[str]] = {}
++        scratch_matched: list[str] = []
++        query_terms_set = set(query_terms_tuple)
++
++        for i, item in enumerate(items):
++            if not (has_match[i >> 3] & (1 << (i & 7))):
++                continue
+ 
+-        results = []
+-        for item_tokens in all_tokens:
++            doc_len = 0
++            doc_freq.clear()
++            for m in pattern_finditer(item):
++                doc_len += 1
++                if (m.end() - m.start()) in query_term_lens:
++                    tok = m.group(0).lower()
++                    if tok in query_terms_set:
++                        doc_freq[tok] = doc_freq.get(tok, 0) + 1
++
++            scratch_matched.clear()
+             raw_score, matched = self._bm25_score(
+-                item_tokens,
+-                context_tokens,
+                 avg_doc_len=avg_len,
+                 idf_map=idf_map,
+                 query_freq=context_freq,
++                doc_len=doc_len,
++                doc_freq=doc_freq,
++                out_matched=scratch_matched,
+             )
+ 
++            match_count = len(matched)
++            if match_count == 0:
++                continue
++
+             # Normalize
+-            if self.normalize_score:
+-                normalized = min(1.0, raw_score / self.max_score)
++            if normalize_score:
++                normalized = min(1.0, raw_score / max_score)
+             else:
+                 normalized = raw_score
+ 
+             # Bonus for long matches
+-            long_matches = [t for t in matched if len(t) >= 8]
+-            if long_matches:
+-                normalized = min(1.0, normalized + 0.3)
++            for t in matched:
++                if len(t) >= 8:
++                    normalized = min(1.0, normalized + 0.3)
++                    break
++
++            reason = (
++                reason_table[match_count]
++                if match_count < len(reason_table)
++                else f"BM25: {match_count} terms"
++            )
+ 
+-            match_count = len(matched)
+-            if match_count == 0:
+-                reason = "BM25: no matches"
++            if match_count == 1:
++                t = matched[0]
++                cache_key = (normalized, t)
++                score_obj = score_cache.get(cache_key)
++                if score_obj is None:
++                    matched_terms = single_term_list.get(t)
++                    if matched_terms is None:
++                        single_term_list[t] = matched_terms = [t]
++                    score_obj = RelevanceScore(
++                        score=normalized,
++                        reason=reason,
++                        matched_terms=matched_terms,
++                    )
++                    score_cache[cache_key] = score_obj
++            elif match_count <= 5:
++                terms_tuple = tuple(matched)
++                cache_key = (normalized, terms_tuple)
++                score_obj = score_cache.get(cache_key)
++                if score_obj is None:
++                    score_obj = RelevanceScore(
++                        score=normalized,
++                        reason=reason,
++                        matched_terms=list(terms_tuple),
++                    )
++                    score_cache[cache_key] = score_obj
+             else:
+-                reason = f"BM25: {match_count} terms"
+-
+-            results.append(
+-                RelevanceScore(
+-                    score=normalized,
+-                    reason=reason,
+-                    matched_terms=matched[:5],
+-                )
+-            )
++                terms_tuple = tuple(matched[:5])
++                cache_key = (normalized, terms_tuple)
++                score_obj = score_cache.get(cache_key)
++                if score_obj is None:
++                    score_obj = RelevanceScore(
++                        score=normalized,
++                        reason=reason,
++                        matched_terms=list(terms_tuple),
++                    )
++                    score_cache[cache_key] = score_obj
++
++            results[i] = score_obj
++
++        del score_cache
++        del single_term_list
++        del doc_freq
++        del has_match
++        del idf_map
++        del context_freq
++        del query_terms_tuple
++        del query_terms_set
++        del query_term_lens
++        del scratch_matched
+ 
+         return results

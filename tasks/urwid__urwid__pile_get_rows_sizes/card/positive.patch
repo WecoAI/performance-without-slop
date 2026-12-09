@@ -1,0 +1,46 @@
+--- a/urwid/widget/pile.py	2026-11-03 18:31:49.211319108 +0000
++++ b/urwid/widget/pile.py	2026-11-03 18:34:14.005870180 +0000
+@@ -905,25 +905,25 @@
+         # a row of weight 0, which a box or fixed Pile gives no rows,
+         # or a row sized as a flow or fixed widget, with a size argument of 1 or 0 items, that is 0 rows focused too.
+         # A weighted row 0 high for lack of room is not hidden: the focus row still gets a row.
+-        self._cache_hidden_weights = frozenset(
+-            i
+-            for i, (height, (_w, (height_type, amount))) in enumerate(zip(heights, self.contents, strict=False))
+-            if not height and len(size) != 1 and height_type == WHSettings.WEIGHT and not amount
+-        )
+-        self._cache_hidden_packs = frozenset(
+-            i
+-            for i, (height, (w, _options)) in enumerate(zip(heights, self.contents, strict=False))
+-            if not height
+-            and i not in self._cache_hidden_weights
+-            and len(size_args[i]) < 2
+-            and (
++        size_kind = len(size)
++        hidden_weights: set[int] = set()
++        hidden_packs: set[int] = set()
++        for i, (height, (w, (height_type, amount))) in enumerate(zip(heights, self.contents, strict=False)):
++            if height:
++                continue
++            if size_kind != 1 and height_type == WHSettings.WEIGHT and not amount:
++                hidden_weights.add(i)
++                continue
++            w_args = size_args[i]
++            if len(w_args) < 2 and (
+                 # sized with the call its layout path used: rows() in a flow or fixed Pile, pack() otherwise
+-                w.rows(size_args[i], True)  # type: ignore[arg-type,union-attr]
+-                if len(size) != 2 and size_args[i]
+-                else w.pack(size_args[i], True)[1]  # type: ignore[arg-type]
+-            )
+-            == 0
+-        )
++                w.rows(w_args, True)  # type: ignore[arg-type,union-attr]
++                if size_kind != 2 and w_args
++                else w.pack(w_args, True)[1]  # type: ignore[arg-type]
++            ) == 0:
++                hidden_packs.add(i)
++        self._cache_hidden_weights = frozenset(hidden_weights)
++        self._cache_hidden_packs = frozenset(hidden_packs)
+         return sizes
+ 
+     def _get_box_rows_sizes(

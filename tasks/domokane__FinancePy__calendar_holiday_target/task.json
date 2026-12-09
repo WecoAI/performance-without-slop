@@ -1,0 +1,25 @@
+{
+  "slug": "domokane__FinancePy__calendar_holiday_target",
+  "repo": "domokane/FinancePy",
+  "repo_url": "https://github.com/domokane/FinancePy.git",
+  "pr_number": 448,
+  "pr_url": "https://github.com/domokane/FinancePy/pull/448",
+  "base_sha": "0b0dc17ab3bcdaa0a21ae73b734f2641c9e5cf41",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "financepy/utils/calendar.py"
+  ],
+  "metric": "calendar_holiday_target_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "financepy/utils/calendar.py": [
+      "Calendar.holiday_target",
+      "Calendar.easter_monday"
+    ]
+  },
+  "merged_pr_gain_x": 2.608
+}

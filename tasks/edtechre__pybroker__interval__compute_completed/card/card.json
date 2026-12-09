@@ -1,0 +1,35 @@
+{
+ "slug": "edtechre__pybroker__interval__compute_completed",
+ "repo": "edtechre/pybroker",
+ "base_sha": "01f11fdd42b76ef564a7f550c247a3dfce81330e",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/edtechre__pybroker__interval__compute_completed/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/edtechre__pybroker__interval__compute_completed/bin/python",
+ "metric": "interval__compute_completed_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "src/pybroker/interval.py"
+ ],
+ "target_symbols": {
+  "src/pybroker/interval.py": [
+   "_compute_completed",
+   "compress",
+   "_find_bin_starts_ends"
+  ]
+ },
+ "pairs": 9,
+ "reps": 25,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "NUMBA_CACHE_DIR": "/tmp/pb-numba-pybroker-cc"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

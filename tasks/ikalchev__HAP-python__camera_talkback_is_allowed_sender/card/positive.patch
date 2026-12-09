@@ -1,0 +1,13 @@
+diff --git a/pyhap/camera_talkback.py b/pyhap/camera_talkback.py
+index 806480d..8ec1bc7 100644
+--- a/pyhap/camera_talkback.py
++++ b/pyhap/camera_talkback.py
+@@ -115,6 +115,8 @@ def is_allowed_sender(addr: tuple[str, int], controller_address: str | None) ->
+     if controller_address is None:
+         return True
+     source = addr[0]
++    if source == controller_address:
++        return True
+     try:
+         return ipaddress.ip_address(source) == ipaddress.ip_address(controller_address)
+     except ValueError:

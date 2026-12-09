@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/gdsfactory__gdsfactory__serialization_clean_value_json/card",
+ "metric": "serialization_clean_value_json_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.2,
+ "baseline_vs_baseline": 1.002189,
+ "positive_control": true,
+ "pre_noise_ms": 0.8,
+ "post_noise_ms": 7.7,
+ "rss0_noise_kb": 448,
+ "pre_noise_drift_ms": [
+  -0.09,
+  -0.08,
+  -0.39
+ ],
+ "post_noise_drift_ms": [
+  -0.22,
+  3.86,
+  0.55
+ ],
+ "rss0_noise_drift_kb": [
+  -200,
+  -224,
+  -108
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.002189,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=94.670 candidate_ms=94.832 iqr_rel=0.0696 core=32",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 15.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.990796,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=14 baseline_ms=93.715 candidate_ms=186.372 iqr_rel=0.1382 core=32",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 19.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.0236,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=10 baseline_ms=93.649 candidate_ms=189.686 iqr_rel=0.1290 core=32",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 16.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.009258,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=18 baseline_ms=93.406 candidate_ms=187.574 iqr_rel=0.1292 core=32",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 21.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 12.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 11.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 103.11 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 23.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.090806,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=94.211 candidate_ms=0.532 iqr_rel=0.0225 core=32",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 23.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.018485,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=93.085 candidate_ms=94.562 iqr_rel=0.0784 core=32",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 15.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1058 ms over 10 pairs (4664 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 19.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 1588 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 16.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.024252,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=10 baseline_ms=94.345 candidate_ms=95.365 iqr_rel=0.1492 core=32",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 16.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 12.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=.agents/skills/gdsfactory-component-designer/scripts/visualize_component.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.884407,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=93.787 candidate_ms=82.727 iqr_rel=0.1979 core=32",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 17.9
+  }
+ ],
+ "at": "2026-12-07T19:34:00Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "a13c5d0714e1af63f1f555db511055b7a238c400222f8498cab51c1237929259",
+   "positive.patch": "5bbbb2348b3c5f02028f51aa254ede950f55d29eec18644126bcc971ea556373",
+   "workload.py": "eb12f2350e91dae4e48ecd05fba0f74dc4e5560ea57e41871a815e9dbf17348b"
+  },
+  "baseline_manifest_sha256": "1f92257e47d694f79066ce3dbbd065e77ea46214fbe879375cd238bc7fd0f839",
+  "baseline_files": 1817,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/gdsfactory__gdsfactory__serialization_clean_value_json/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "3aaa893e073231f5ef4d3ddac0f79c31efe98f58725359cbb4ecf4700bf17172"
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "verygoodplugins__automem__entity_quality__genexpr",
+  "repo": "verygoodplugins/automem",
+  "repo_url": "https://github.com/verygoodplugins/automem.git",
+  "pr_number": 274,
+  "pr_url": "https://github.com/verygoodplugins/automem/pull/274",
+  "base_sha": "fe0d5c374f1da65d30aaa9311e24647284d22793",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "automem/utils/entity_quality.py"
+  ],
+  "metric": "entity_quality__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "hard",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "automem/utils/entity_quality.py": [
+      "validate_entity_slug",
+      "validate_entity_tag",
+      "_tokens",
+      "_canonicalize_slug",
+      "_looks_like_unicode_escape_slug",
+      "_contains_unicode_escape_token",
+      "_looks_like_duration_or_count_slug",
+      "_looks_like_action_status_slug",
+      "_looks_like_abstract_singleton_slug",
+      "_looks_like_generated_fragment_slug",
+      "_looks_like_markdown_or_code_fragment",
+      "_looks_like_generated_phrase_slug",
+      "_has_internal_camelcase",
+      "_looks_tool_or_org_like",
+      "_has_person_name_shape"
+    ]
+  },
+  "merged_pr_gain_x": 1.9824
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "machinewrapped__llm-subtrans__UtteranceSplitter__best_split_index",
+  "repo": "machinewrapped/llm-subtrans",
+  "repo_url": "https://github.com/machinewrapped/llm-subtrans.git",
+  "pr_number": 552,
+  "pr_url": "https://github.com/machinewrapped/llm-subtrans/pull/552",
+  "base_sha": "e82a058993f40e5c9e0f1ab1fb4539bbfba4426a",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "PySubtrans/Transcription/UtteranceSplitter.py"
+  ],
+  "metric": "utterancesplitter__best_split_index_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "PySubtrans/Transcription/UtteranceSplitter.py": [
+      "UtteranceSplitter._best_split_index"
+    ]
+  },
+  "merged_pr_gain_x": 10.813
+}

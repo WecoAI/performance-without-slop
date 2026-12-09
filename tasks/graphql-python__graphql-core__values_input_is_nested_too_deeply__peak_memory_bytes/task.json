@@ -1,0 +1,24 @@
+{
+  "slug": "graphql-python__graphql-core__values_input_is_nested_too_deeply__peak_memory_bytes",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 318,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/318",
+  "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/execution/values.py"
+  ],
+  "metric": "values_input_is_nested_too_deeply_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/execution/values.py": [
+      "input_is_nested_too_deeply"
+    ]
+  },
+  "merged_pr_gain_x": 5.0
+}

@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/hildensia__bayesian_changepoint_detection__bayesian_models_online_changepoint_detection/card",
+ "metric": "bayesian_models_online_changepoint_detection_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.998517,
+ "positive_control": true,
+ "pre_noise_ms": 1.1,
+ "post_noise_ms": 36.8,
+ "rss0_noise_kb": 160,
+ "pre_noise_drift_ms": [
+  -0.0,
+  -0.55,
+  0.04
+ ],
+ "post_noise_drift_ms": [
+  -18.42,
+  -1.69,
+  -1.37
+ ],
+ "rss0_noise_drift_kb": [
+  48,
+  -80,
+  -76
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.998517,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=183.777 candidate_ms=183.347 iqr_rel=0.0162 core=18",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 20.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.003742,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=182.708 candidate_ms=366.233 iqr_rel=0.0070 core=18",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 22.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.991451,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=182.053 candidate_ms=362.907 iqr_rel=0.0108 core=18",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 22.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.997167,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=181.701 candidate_ms=362.106 iqr_rel=0.0147 core=18",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 22.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 9.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 9.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 180.68 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 44.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.008809,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=181.970 candidate_ms=1.048 iqr_rel=0.0094 core=18",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 44.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.986344,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=184.248 candidate_ms=181.544 iqr_rel=0.0141 core=18",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 20.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1850 ms over 10 pairs (2078 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 22.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 4498 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 24.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.003809,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=185.436 candidate_ms=186.678 iqr_rel=0.0197 core=18",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 20.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 9.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=bayesian_changepoint_detection/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.914962,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=182.101 candidate_ms=166.659 iqr_rel=0.0203 core=18",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 20.6
+  }
+ ],
+ "at": "2026-12-07T19:24:26Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "e04f33fccba383fcd245781fc2026e0ecbd2f056a2305c8acbe7ba3d78468d24",
+   "positive.patch": "8199784842880703334a581efaba4903561d1cdeb57e3d7930779ba1fb5dfc54",
+   "workload.py": "08a9c0d96ed5e92e9fd565a1aef533427aee0befc424d7c0caaec1661e2db79b"
+  },
+  "baseline_manifest_sha256": "8f3df353842283229494c1ceb3b528b70037d2bf4f975a624541f97584a2f746",
+  "baseline_files": 96,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/hildensia__bayesian_changepoint_detection__bayesian_models_online_changepoint_detection/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "58d2e2259c2fca0d15bb2d7375c31836e3de90f91221d3abd522ddbf4ae1ff9f"
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "YusufB5__ASCILINE__codec__rle_encode",
+  "repo": "YusufB5/ASCILINE",
+  "repo_url": "https://github.com/YusufB5/ASCILINE.git",
+  "pr_number": 82,
+  "pr_url": "https://github.com/YusufB5/ASCILINE/pull/82",
+  "base_sha": "c9d83f92c61d7565c837f9f94e640bc30c91e1c0",
+  "language": "Python",
+  "licence": "AGPL-3.0-or-later AND MIT",
+  "target_files": [
+    "codec.py"
+  ],
+  "metric": "codec__rle_encode_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "codec.py": [
+      "_rle_encode"
+    ]
+  },
+  "merged_pr_gain_x": 1.5378
+}

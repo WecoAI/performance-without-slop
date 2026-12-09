@@ -1,0 +1,45 @@
+diff --git a/onnx/reference/ops/op_col2im.py b/onnx/reference/ops/op_col2im.py
+index 8733552..c03efa3 100644
+--- a/onnx/reference/ops/op_col2im.py
++++ b/onnx/reference/ops/op_col2im.py
+@@ -165,21 +165,28 @@ def col2im_naive_implementation(
+         dim_col.append(col)
+ 
+     kernel_size = np.prod(kernel_shape)
+-    col_size = np.prod(dim_col)
++    data_col = data_col.reshape((kernel_size, *dim_col))
+     for c_col in range(kernel_size):
+         offset = _get_indices(c_col, kernel_shape)
+ 
+-        for col in range(col_size):
+-            ind_col = _get_indices(col, dim_col)
+-            ind_im = []
+-            for i in range(n_dims):
+-                ind = (
+-                    ind_col[i] * strides[i] - new_pads[i, 0] + offset[i] * dilations[i]
+-                )
+-                ind_im.append(ind)
+-
+-            if not _is_out(ind_im, data_im.shape):
+-                data_im[tuple(ind_im)] += data_col[c_col, col]
++        # For a fixed kernel offset, the valid columns of every dimension map
++        # to a strided slice of the image without overlap.
++        slices_im = []
++        slices_col = []
++        for i in range(n_dims):
++            start = int(offset[i] * dilations[i] - new_pads[i, 0])
++            stride = int(strides[i])
++            size = int(image_shape[i])
++            first = -(start // stride) if start < 0 else 0
++            last = min(int(dim_col[i]), (size - 1 - start) // stride + 1)
++            if first >= last:
++                break
++            slices_col.append(slice(first, last))
++            slices_im.append(
++                slice(start + first * stride, start + (last - 1) * stride + 1, stride)
++            )
++        else:
++            data_im[tuple(slices_im)] += data_col[(c_col, *slices_col)]
+ 
+     return data_im
+ 

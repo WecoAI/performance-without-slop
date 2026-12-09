@@ -1,0 +1,24 @@
+diff --git a/src/pybroker/strategy.py b/src/pybroker/strategy.py
+index 93853a4..7e1c7b9 100644
+--- a/src/pybroker/strategy.py
++++ b/src/pybroker/strategy.py
+@@ -149,7 +149,18 @@ def _date_to_active_syms(
+     test_dates_set = frozenset(test_dates)
+     if not sym_exec_dates:
+         return {}, True
+-    aligned = all(dates == test_dates_set for dates in sym_exec_dates.values())
++    # Comparing frozensets of numpy scalars calls datetime64.__eq__ per
++    # element; comparing sorted arrays does the same check in C.
++    test_arr = np.sort(
++        np.fromiter(test_dates_set, "datetime64[ns]", len(test_dates_set))
++    )
++    aligned = all(
++        len(dates) == len(test_arr)
++        and np.array_equal(
++            np.sort(np.fromiter(dates, "datetime64[ns]", len(dates))), test_arr
++        )
++        for dates in sym_exec_dates.values()
++    )
+     if aligned:
+         return {}, True
+     date_to_syms: dict[np.datetime64, list[str]] = defaultdict(list)

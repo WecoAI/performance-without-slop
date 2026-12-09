@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Performance without Slop (PWS), please cite it as below."
+title: "Performance without Slop: How Good Are Agents at Shipping Mergeable Performance Optimizations?"
+type: software
+authors:
+  - family-names: "Xu"
+    given-names: "Dixing"
+  - family-names: "Jiang"
+    given-names: "Zhengyao"
+license: Apache-2.0
+repository-code: "https://github.com/WecoAI/performance-without-slop"
+url: "https://github.com/WecoAI/performance-without-slop"

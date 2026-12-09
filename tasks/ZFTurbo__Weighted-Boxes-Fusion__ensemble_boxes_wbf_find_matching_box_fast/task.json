@@ -1,0 +1,24 @@
+{
+  "slug": "ZFTurbo__Weighted-Boxes-Fusion__ensemble_boxes_wbf_find_matching_box_fast",
+  "repo": "ZFTurbo/Weighted-Boxes-Fusion",
+  "repo_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion.git",
+  "pr_number": 80,
+  "pr_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion/pull/80",
+  "base_sha": "9ac1e7c28de1ab36962d9321c06b2ad4b0441b9c",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "ensemble_boxes/ensemble_boxes_wbf.py"
+  ],
+  "metric": "ensemble_boxes_wbf_find_matching_box_fast_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "ensemble_boxes/ensemble_boxes_wbf.py": [
+      "find_matching_box_fast"
+    ]
+  },
+  "merged_pr_gain_x": 2.3386
+}

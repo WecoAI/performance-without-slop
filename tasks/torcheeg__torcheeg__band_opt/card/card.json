@@ -1,0 +1,36 @@
+{
+ "slug": "torcheeg__torcheeg__band_opt",
+ "repo": "torcheeg/torcheeg",
+ "base_sha": "776f28680d2d54f09bcd0d37e1d96669e4393e00",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/torcheeg__torcheeg__band_opt/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/torcheeg__torcheeg__band_opt/bin/python",
+ "metric": "band_opt_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "target_files": [
+  "torcheeg/transforms/numpy/band.py"
+ ],
+ "target_symbols": {
+  "torcheeg/transforms/numpy/band.py": [
+   "BandSkewness.opt"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 1e-09,
+ "atol": 1e-12,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "MPLBACKEND": "Agg"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

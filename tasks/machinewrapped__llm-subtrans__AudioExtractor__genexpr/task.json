@@ -1,0 +1,25 @@
+{
+  "slug": "machinewrapped__llm-subtrans__AudioExtractor__genexpr",
+  "repo": "machinewrapped/llm-subtrans",
+  "repo_url": "https://github.com/machinewrapped/llm-subtrans.git",
+  "pr_number": 548,
+  "pr_url": "https://github.com/machinewrapped/llm-subtrans/pull/548",
+  "base_sha": "10687712bea2e8b77511584b0bf14a674cd3eed7",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "PySubtrans/Transcription/AudioExtractor.py"
+  ],
+  "metric": "audioextractor__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "PySubtrans/Transcription/AudioExtractor.py": [
+      "AudioExtractor.IsSilent",
+      "_read_pcm16"
+    ]
+  },
+  "merged_pr_gain_x": 1.56
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "UKGovernmentBEIS__inspect_ai__media_extraction_linear",
+  "repo": "UKGovernmentBEIS/inspect_ai",
+  "repo_url": "https://github.com/UKGovernmentBEIS/inspect_ai.git",
+  "pr_number": 4628,
+  "pr_url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/4628",
+  "base_sha": "1ad13560866fbe70eb78bedbd09665612b4e096e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/inspect_ai/model/_model.py"
+  ],
+  "metric": "tool_result_media_as_user_message_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {},
+  "merged_pr_gain_x": 1.3968
+}

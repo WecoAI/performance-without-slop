@@ -1,0 +1,25 @@
+{
+  "slug": "PINA-org__PINA__operator_fast_grad",
+  "repo": "PINA-org/PINA",
+  "repo_url": "https://github.com/PINA-org/PINA.git",
+  "pr_number": 855,
+  "pr_url": "https://github.com/PINA-org/PINA/pull/855",
+  "base_sha": "cd5143bcc93e36525a7393e7bc64daedcddf8787",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "pina/_src/core/operator.py"
+  ],
+  "metric": "operator_fast_grad_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pina/_src/core/operator.py": [
+      "fast_grad",
+      "_scalar_grad"
+    ]
+  },
+  "merged_pr_gain_x": 1.487
+}

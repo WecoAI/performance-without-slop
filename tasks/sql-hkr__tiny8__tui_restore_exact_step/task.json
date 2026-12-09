@@ -1,0 +1,26 @@
+{
+  "slug": "sql-hkr__tiny8__tui_restore_exact_step",
+  "repo": "sql-hkr/tiny8",
+  "repo_url": "https://github.com/sql-hkr/tiny8.git",
+  "pr_number": 46,
+  "pr_url": "https://github.com/sql-hkr/tiny8/pull/46",
+  "base_sha": "6b1967776c31837754c9a2607bc2a6c50fe1febf",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/tiny8/tui.py"
+  ],
+  "metric": "tui_restore_exact_step_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/tiny8/tui.py": [
+      "CheckpointManager.restore_exact_step",
+      "CheckpointManager.detect_loop",
+      "CheckpointManager.record"
+    ]
+  },
+  "merged_pr_gain_x": 1.0965
+}

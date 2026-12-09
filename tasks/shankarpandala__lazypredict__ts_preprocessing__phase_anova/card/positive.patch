@@ -1,0 +1,22 @@
+diff --git a/lazypredict/ts_preprocessing.py b/lazypredict/ts_preprocessing.py
+index 7a548e4..9ff9c93 100644
+--- a/lazypredict/ts_preprocessing.py
++++ b/lazypredict/ts_preprocessing.py
+@@ -5,7 +5,7 @@ from typing import List, Optional, Tuple
+ 
+ import numpy as np
+ import pandas as pd
+-from scipy.stats import f as f_distribution
++from scipy.special import fdtrc
+ from sklearn.preprocessing import StandardScaler
+ 
+ logger = logging.getLogger("lazypredict")
+@@ -92,7 +92,7 @@ def _phase_anova(x: np.ndarray, period: int) -> Tuple[float, float]:
+         return 0.0, 1.0
+     ms_within = within / (n - period)
+     statistic = between / (period - 1) / ms_within
+-    p_value = float(f_distribution.sf(statistic, period - 1, n - period))
++    p_value = float(fdtrc(period - 1, n - period, statistic))
+     return p_value, (between - (period - 1) * ms_within) / total
+ 
+ 

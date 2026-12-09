@@ -1,0 +1,11 @@
+--- a/agently/utils/StateData.py
++++ b/agently/utils/StateData.py
+@@ -94,6 +94,8 @@
+ 
+     def _copy(self, origin: Any) -> Any:
+         try:
++            if origin is None or type(origin) in (str, int, float, bool, bytes, complex):
++                return origin
+             if isinstance(origin, dict):
+                 result = {}
+                 for key, value in origin.items():

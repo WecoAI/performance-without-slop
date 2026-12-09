@@ -1,0 +1,26 @@
+{
+  "slug": "graphql-python__graphql-core__natural_compare_natural_comparison_key",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 311,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/311",
+  "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/pyutils/natural_compare.py"
+  ],
+  "metric": "natural_compare_natural_comparison_key_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "hard",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/pyutils/natural_compare.py": [
+      "natural_comparison_key",
+      "_re_digits"
+    ]
+  },
+  "merged_pr_gain_x": 2.5039
+}

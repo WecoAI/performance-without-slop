@@ -1,0 +1,18 @@
+diff --git a/src/deeptime/markov/tools/estimation/dense/covariance.py b/src/deeptime/markov/tools/estimation/dense/covariance.py
+index d6c1481..11197d6 100644
+--- a/src/deeptime/markov/tools/estimation/dense/covariance.py
++++ b/src/deeptime/markov/tools/estimation/dense/covariance.py
+@@ -42,10 +42,10 @@ def tmatrix_cov(C, row=None):
+         ind = np.diag_indices(C.shape[0])
+         Z[:, ind[0], ind[1]] += alpha0[:, np.newaxis] * alpha
+ 
+-        """Covariance matrix"""
+-        cov = Z / norm[:, np.newaxis, np.newaxis]
++        """Covariance matrix, normalized in place to avoid a second (M, M, M) array"""
++        Z /= norm[:, np.newaxis, np.newaxis]
+ 
+-        return cov
++        return Z
+ 
+     else:
+         alpha = C[row, :] + 1.0

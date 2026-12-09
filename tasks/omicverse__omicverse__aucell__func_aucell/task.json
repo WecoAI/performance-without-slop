@@ -1,0 +1,27 @@
+{
+  "slug": "omicverse__omicverse__aucell__func_aucell",
+  "repo": "omicverse/omicverse",
+  "repo_url": "https://github.com/omicverse/omicverse.git",
+  "pr_number": 1025,
+  "pr_url": "https://github.com/omicverse/omicverse/pull/1025",
+  "base_sha": "d94cf1da2d71a44b8ce95436ff782064c56225b1",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "omicverse/es/_aucell.py"
+  ],
+  "metric": "aucell__func_aucell_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "medium",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "omicverse/es/_aucell.py": [
+      "_func_aucell",
+      "_auc",
+      "_validate_n_up"
+    ]
+  },
+  "merged_pr_gain_x": 2.4199
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "Tencent__AngelSlim__reference_flashprefill_reference_prefill",
+  "repo": "Tencent/AngelSlim",
+  "repo_url": "https://github.com/Tencent/AngelSlim.git",
+  "pr_number": 398,
+  "pr_url": "https://github.com/Tencent/AngelSlim/pull/398",
+  "base_sha": "eb4f5d6d77d6b0f671057b35f197f24a6b4312ef",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "angelslim/compressor/sparsity/algorithms/flashprefill/reference.py"
+  ],
+  "metric": "reference_flashprefill_reference_prefill_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "angelslim/compressor/sparsity/algorithms/flashprefill/reference.py": [
+      "flashprefill_reference_prefill"
+    ]
+  },
+  "merged_pr_gain_x": 1.313
+}

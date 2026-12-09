@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/datajuicer__data-juicer__expand_macro_mapper_process_batched/card",
+ "metric": "expand_macro_mapper_process_batched_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 1.000885,
+ "positive_control": true,
+ "pre_noise_ms": 2.9,
+ "post_noise_ms": 30.9,
+ "rss0_noise_kb": 1112,
+ "pre_noise_drift_ms": [
+  1.47,
+  0.72,
+  -0.72
+ ],
+ "post_noise_drift_ms": [
+  -10.43,
+  3.15,
+  -15.46
+ ],
+ "rss0_noise_drift_kb": [
+  -436,
+  -352,
+  556
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.000885,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=610.592 candidate_ms=611.041 iqr_rel=0.0274 core=22",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 29.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.974556,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=622.088 candidate_ms=1221.151 iqr_rel=0.0305 core=22",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 35.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.998304,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=617.323 candidate_ms=1237.544 iqr_rel=0.0244 core=22",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 35.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.969313,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=625.595 candidate_ms=1231.946 iqr_rel=0.0219 core=22",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 35.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 15.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 15.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 621.28 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 62.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.006482,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=618.054 candidate_ms=0.114 iqr_rel=0.0387 core=22",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 62.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.006158,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=618.513 candidate_ms=618.249 iqr_rel=0.0329 core=22",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 29.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 5581 ms over 9 pairs (6477 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 30.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 7762 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 36.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.005046,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=627.427 candidate_ms=628.299 iqr_rel=0.0151 core=22",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 29.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 14.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=.github/scripts/fetch_traffic_data.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.651129,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=624.244 candidate_ms=405.372 iqr_rel=0.0148 core=22",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 27.7
+  }
+ ],
+ "at": "2026-12-07T19:31:04Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "24dfa401e9a570073418377fa699cf80c4f1e6d64116188eac747e0d7152292b",
+   "positive.patch": "b4a957e886aa02503e838e721fb0ea16a0493a7def3b6e565bcbe14208a89f73",
+   "workload.py": "ed8763790ae8b4ad067b3547f7e3023486c2f572ae596009aa0d32033279afb3"
+  },
+  "baseline_manifest_sha256": "12bc55406b600643a7f96816e3952933c73b7ca4fbaae0a6a6ba000348a4a3c6",
+  "baseline_files": 1443,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/datajuicer__data-juicer__expand_macro_mapper_process_batched/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "6cd68a31e62aec5380869db5cd3accdc416434eecb49aec54497912c7104cd9b"
+ }
+}

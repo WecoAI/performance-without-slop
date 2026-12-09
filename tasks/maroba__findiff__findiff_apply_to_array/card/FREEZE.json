@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/maroba__findiff__findiff_apply_to_array/card",
+ "metric": "findiff_apply_to_array_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.98705,
+ "positive_control": true,
+ "pre_noise_ms": 0.1,
+ "post_noise_ms": 1.4,
+ "rss0_noise_kb": 3792,
+ "pre_noise_drift_ms": [
+  -0.02,
+  -0.0,
+  0.04
+ ],
+ "post_noise_drift_ms": [
+  -0.13,
+  0.69,
+  -0.52
+ ],
+ "rss0_noise_drift_kb": [
+  -1896,
+  236,
+  -488
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.98705,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=169.798 candidate_ms=167.685 iqr_rel=0.0135 core=14",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 11.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.998226,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=168.403 candidate_ms=336.726 iqr_rel=0.0094 core=14",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 12.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.013274,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=167.466 candidate_ms=337.819 iqr_rel=0.0108 core=14",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 12.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.001769,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=168.570 candidate_ms=336.256 iqr_rel=0.0132 core=14",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 13.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 7.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 7.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 165.74 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 20.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.999623,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=170.133 candidate_ms=0.245 iqr_rel=0.0086 core=14",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 20.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.014151,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=167.951 candidate_ms=169.278 iqr_rel=0.0111 core=14",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 11.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1198 ms over 9 pairs (1830 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 11.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 2066 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 12.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.002158,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=168.715 candidate_ms=169.314 iqr_rel=0.0219 core=14",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 11.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 6.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=docs/scripts/plt_func_on_grid.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.794734,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=168.246 candidate_ms=134.574 iqr_rel=0.0111 core=14",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 10.8
+  }
+ ],
+ "at": "2026-12-07T19:32:41Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "d7ff731053f495214169e15ab165f65223cb2fb55fef6fd1bf69d673f6e0adaa",
+   "positive.patch": "27ee404850cd35abbb78e2e6a7ac4d110857aeb7aada6917de3ce7ab33b2c41a",
+   "workload.py": "9f40c78a9a7adbbe1f241774b04e75eec77650dd3db37679460f9d633da64f46"
+  },
+  "baseline_manifest_sha256": "9f36d2a8f66b8929a16387fc5ad2e5be7a1089fa47e1343b197c5de3eed84dd0",
+  "baseline_files": 243,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/maroba__findiff__findiff_apply_to_array/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "6c42d4c9ea6217818bca8a8e513812b5fb97ee24f785e175518af6674974071f"
+ }
+}

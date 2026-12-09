@@ -1,0 +1,24 @@
+{
+  "slug": "SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes",
+  "repo": "SheffieldML/GPy",
+  "repo_url": "https://github.com/SheffieldML/GPy.git",
+  "pr_number": 1300,
+  "pr_url": "https://github.com/SheffieldML/GPy/pull/1300",
+  "base_sha": "b616c842cd4a4d2ef91ae3d05eacabcd0069ded5",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "GPy/inference/latent_function_inference/laplace.py"
+  ],
+  "metric": "laplace_laplace__compute_b_statistics_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "GPy/inference/latent_function_inference/laplace.py": [
+      "Laplace._compute_B_statistics"
+    ]
+  },
+  "merged_pr_gain_x": 2.659
+}

@@ -1,0 +1,12 @@
+--- a/book_to_skill/sanitize.py
++++ b/book_to_skill/sanitize.py
+@@ -229,6 +229,9 @@
+     :func:`fold_cjk_radicals`) because they are corrupted characters rather than
+     an attack, so they do not count toward the returned removal total.
+     """
++    if text.isascii():
++        return text, 0
++
+     kept: list[str] = []
+     removed = 0
+ 

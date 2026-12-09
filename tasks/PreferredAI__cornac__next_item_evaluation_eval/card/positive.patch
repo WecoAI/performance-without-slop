@@ -1,0 +1,49 @@
+diff --git a/cornac/eval_methods/next_item_evaluation.py b/cornac/eval_methods/next_item_evaluation.py
+index 4b83f57..b82dc21 100644
+--- a/cornac/eval_methods/next_item_evaluation.py
++++ b/cornac/eval_methods/next_item_evaluation.py
+@@ -148,6 +148,12 @@ def ranking_eval(
+             group_sizes[tuple(row)] += 1
+         max_cutoff = max(mt.k for mt in semantic_metrics)
+ 
++    num_eval_items = test_set.num_items
++    if exclude_unknowns:
++        num_eval_items = min(num_eval_items, train_set.num_items)
++    item_indices = np.arange(num_eval_items)
++    rank = model.rank_with_semantic_ids if semantic_metrics else model.rank
++
+     user_sessions = defaultdict(list)
+     session_ids = []
+     for [sid], [mapped_ids], [session_items] in tqdm(
+@@ -168,24 +174,14 @@ def ranking_eval(
+         for test_pos in range(start_pos, len(session_items), 1):
+             test_pos_items = session_items[test_pos]
+ 
+-            # binary mask for ground-truth positive items
+-            u_gt_pos_mask = np.zeros(test_set.num_items, dtype="int")
+-            u_gt_pos_mask[test_pos_items] = 1
+-
+-            # binary mask for ground-truth negative items, removing all positive items
+-            u_gt_neg_mask = np.ones(test_set.num_items, dtype="int")
+-            u_gt_neg_mask[test_pos_items] = 0
+-
+-            # filter items being considered for evaluation
+-            if exclude_unknowns:
+-                u_gt_pos_mask = u_gt_pos_mask[: train_set.num_items]
+-                u_gt_neg_mask = u_gt_neg_mask[: train_set.num_items]
+-
+-            u_gt_pos_items = np.nonzero(u_gt_pos_mask)[0]
+-            u_gt_neg_items = np.nonzero(u_gt_neg_mask)[0]
+-            item_indices = np.nonzero(u_gt_pos_mask + u_gt_neg_mask)[0]
++            # ground-truth positive/negative items among the items being considered
++            # for evaluation (all known items if exclude_unknowns)
++            u_gt_pos_mask = np.zeros(test_set.num_items, dtype="bool")
++            u_gt_pos_mask[test_pos_items] = True
++            u_gt_pos_mask = u_gt_pos_mask[:num_eval_items]
++            u_gt_pos_items = np.flatnonzero(u_gt_pos_mask)
++            u_gt_neg_items = np.flatnonzero(~u_gt_pos_mask)
+ 
+-            rank = model.rank_with_semantic_ids if semantic_metrics else model.rank
+             predictions = rank(
+                 user_idx,
+                 item_indices,

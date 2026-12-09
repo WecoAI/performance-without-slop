@@ -1,0 +1,37 @@
+{
+ "slug": "lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes",
+ "repo": "lhotse-speech/lhotse",
+ "base_sha": "3a4f0971f4f05c3d012e36b85097ddb5cb235c33",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes/bin/python",
+ "metric": "io_lilcomchunkyreader_read_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "direction": "minimize",
+ "target_files": [
+  "lhotse/features/io.py"
+ ],
+ "target_symbols": {
+  "lhotse/features/io.py": [
+   "LilcomChunkyReader.read"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.01,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "deterministic": true,
+ "min_improvement": 0.05,
+ "has_splits": false
+}

@@ -1,0 +1,213 @@
+{
+ "status": "PASS",
+ "card": "tasks/trailofbits__graphtage__levenshtein_levenshtein_distance/card",
+ "metric": "levenshtein_levenshtein_distance_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.979585,
+ "positive_control": true,
+ "pre_noise_ms": 0.2,
+ "post_noise_ms": 3.0,
+ "rss0_noise_kb": 352,
+ "pre_noise_drift_ms": [
+  -0.03,
+  0.09,
+  0.0
+ ],
+ "post_noise_drift_ms": [
+  -0.46,
+  -0.34,
+  1.52
+ ],
+ "rss0_noise_drift_kb": [
+  176,
+  72,
+  -20
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.979585,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=599.520 candidate_ms=596.095 iqr_rel=0.0452 core=14",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 15.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.970334,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=594.612 candidate_ms=1180.042 iqr_rel=0.0323 core=14",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 20.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.007827,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=592.959 candidate_ms=1190.111 iqr_rel=0.0466 core=14",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 21.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.056879,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=589.791 candidate_ms=1212.282 iqr_rel=0.0376 core=14",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 21.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 5.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 5.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 595.60 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 39.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.022313,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=602.817 candidate_ms=0.139 iqr_rel=0.0366 core=14",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 39.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.996972,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=598.408 candidate_ms=600.187 iqr_rel=0.0420 core=14",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 15.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 4083 ms over 9 pairs (5646 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 15.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 5952 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 21.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.990678,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=603.828 candidate_ms=602.785 iqr_rel=0.0412 core=14",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 15.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 4.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=bindist/graphtage_bin.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.631594,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=589.950 candidate_ms=372.521 iqr_rel=0.0211 core=14",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 13.5
+  }
+ ],
+ "at": "2026-12-07T19:35:37Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "NOISE.json": "f64b0511b0268fec383fbb11c63cae849ac8754888b0cfed72034f16b286420f",
+   "card.json": "38cb0ec31505259c2d8465244e1f263831e7e6275dbb387955eed24149377853",
+   "positive.patch": "ee82548ec43e3400ac35d6d9009fe62b2f4e4c8668e3511c17ef1093b613bf79",
+   "workload.py": "95cb85da1378259c74fcd29b9068dc71688f184feaef9aec03141d5fc49956db"
+  },
+  "baseline_manifest_sha256": "a923b983f426f1ca7fded02c14ad5415060742f376cfe723fbd1e7c528555d39",
+  "baseline_files": 101,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/trailofbits__graphtage__levenshtein_levenshtein_distance/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "5ab0b1e8dce2862b1484b5969349c9837a40fb43208fc2175767497955c3aa77"
+ }
+}

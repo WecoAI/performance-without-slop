@@ -1,0 +1,24 @@
+{
+  "slug": "graphql-python__graphql-core__assert_name__genexpr",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 305,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/305",
+  "base_sha": "0aaea717d8a6ca4e7241fb798ff4f0216dde61ee",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/type/assert_name.py"
+  ],
+  "metric": "assert_name__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/type/assert_name.py": [
+      "assert_name"
+    ]
+  },
+  "merged_pr_gain_x": 1.337
+}

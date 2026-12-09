@@ -1,0 +1,24 @@
+{
+  "slug": "Valen-Team__Valen__qwen__compile_shared",
+  "repo": "Valen-Team/Valen",
+  "repo_url": "https://github.com/Valen-Team/Valen.git",
+  "pr_number": 43,
+  "pr_url": "https://github.com/Valen-Team/Valen/pull/43",
+  "base_sha": "e47eb2b5e6af9d1c5b86f72bbac7fafcc31c8373",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "valen/data/compilers/qwen.py"
+  ],
+  "metric": "qwen__compile_shared_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "valen/data/compilers/qwen.py": [
+      "Compiler._compile_shared"
+    ]
+  },
+  "merged_pr_gain_x": 1.1
+}

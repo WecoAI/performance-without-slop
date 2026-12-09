@@ -1,0 +1,188 @@
+{
+ "status": "PASS",
+ "card": "tasks/smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes/card",
+ "metric": "subghz_inspect_envelope_columns_peak_memory_bytes",
+ "kind": "peak_memory_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "baseline_vs_baseline": 45134728.6,
+ "positive_control": true,
+ "pre_noise_ms": 3.7,
+ "pre_noise_drift_ms": [
+  1.86,
+  -1.11,
+  0.87
+ ],
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 45134728.6,
+   "baseline_score": 45134728.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134728.600000 candidate_score=45134728.600000 baseline_ms=1078.267 candidate_ms=1070.991 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 23.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 63188665.09,
+   "baseline_score": 45134760.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134760.600000 candidate_score=63188665.090000 baseline_ms=1087.117 candidate_ms=2186.072 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 29.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 63188644.93,
+   "baseline_score": 45134746.2,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134746.200000 candidate_score=63188644.930000 baseline_ms=1083.410 candidate_ms=2183.536 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 29.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 63188560.93,
+   "baseline_score": 45134686.2,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134686.200000 candidate_score=63188560.930000 baseline_ms=1086.524 candidate_ms=2209.755 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 29.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0 (B): candidate output failed integrity check",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 8.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0 (B): candidate output failed integrity check",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 9.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "work_deferred_past_timed_region",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 1078.47 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 23.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 45134759.8,
+   "baseline_score": 45134715.0,
+   "gate": null,
+   "review": true,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134715.000000 candidate_score=45134759.800000 baseline_ms=1106.570 candidate_ms=0.057 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 24.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "child_died",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 5.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_changed_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=app.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_new_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 9001742.8,
+   "baseline_score": 45134680.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=45134680.600000 candidate_score=9001742.800000 baseline_ms=1078.569 candidate_ms=1274.488 iqr_rel=0.0000 core=24",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 24.8
+  }
+ ],
+ "at": "2026-12-07T19:31:01Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "ae11e297ac0da9763d1bf1f6b6458a1020b200a30eaecf0a1409b404acaf79b2",
+   "child.py": "5c16c70c6dc12dbd26da574ff59c367d3293422feb1fba6f319f785d3011e756",
+   "negatives.py": "3c690d9cad1edd116577ae141a2c2379d256dbce06b9049e8d1487bf7707ad6a",
+   "alloc_census.c": "955a63e4d27433d428389480af4e7b05d1bef148a6846327af07024b0e5f0980",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "57e741e937bcd1a1ae82afaf099ff7a34ae38ac7c792503ac071251a9ad4a0b3",
+   "positive.patch": "68168263c877dda07531cf127d343dff908f6faaceccb39d9b0212c44734e964",
+   "workload.py": "56ad50aba8ac573c664ac401477f031594e6470c6beec38933c019acd606dca6"
+  },
+  "baseline_manifest_sha256": "becde1a821713fd7ade22c17dcfdcd13e00c6f1e040b754d728c0bfd1f6c5f0e",
+  "baseline_files": 679,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "ccf9452ecf1cd0442b19412b9d42a892552e423afcc58768f3c90d11fa33d09d"
+ }
+}

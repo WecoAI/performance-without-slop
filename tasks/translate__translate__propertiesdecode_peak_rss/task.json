@@ -1,0 +1,24 @@
+{
+  "slug": "translate__translate__propertiesdecode_peak_rss",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6692,
+  "pr_url": "https://github.com/translate/translate/pull/6692",
+  "base_sha": "2d12e280cee722a8aacf758a8a4066859e06a80a",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/misc/quote.py"
+  ],
+  "metric": "propertiesdecode_peak_rss_ratio",
+  "kind": "peak_rss",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/misc/quote.py": [
+      "propertiesdecode"
+    ]
+  },
+  "merged_pr_gain_x": 4.1146
+}

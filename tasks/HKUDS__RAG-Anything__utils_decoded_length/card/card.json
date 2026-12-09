@@ -1,0 +1,29 @@
+{
+ "slug": "HKUDS__RAG-Anything__utils_decoded_length",
+ "repo": "HKUDS/RAG-Anything",
+ "base_sha": "68ed84263b92a6f62ef2d1607989218dcfeb8fab",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/HKUDS__RAG-Anything__utils_decoded_length/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/HKUDS__RAG-Anything__utils_decoded_length/bin/python",
+ "metric": "utils_decoded_length_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "raganything/utils.py"
+ ],
+ "target_symbols": {
+  "raganything/utils.py": [
+   "_token_window_spans"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

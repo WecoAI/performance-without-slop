@@ -1,0 +1,36 @@
+{
+ "slug": "kurigram-org__kurigram__aes_ige__peak_memory_bytes",
+ "repo": "kurigram-org/kurigram",
+ "base_sha": "27c86005a72d0aa6082c46cb04ccb0a80bd5c25c",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/kurigram-org__kurigram__aes_ige__peak_memory_bytes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/kurigram-org__kurigram__aes_ige__peak_memory_bytes/bin/python",
+ "metric": "aes_ige_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "direction": "minimize",
+ "target_files": [
+  "pyrogram/crypto/aes.py"
+ ],
+ "target_symbols": {
+  "pyrogram/crypto/aes.py": [
+   "*"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.01,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 1800,
+ "metric_kind": "peak_memory_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "deterministic": false,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "aggregation": "median"
+}

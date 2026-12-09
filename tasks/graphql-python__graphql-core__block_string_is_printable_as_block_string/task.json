@@ -1,0 +1,24 @@
+{
+  "slug": "graphql-python__graphql-core__block_string_is_printable_as_block_string",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 313,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/313",
+  "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/language/block_string.py"
+  ],
+  "metric": "block_string_is_printable_as_block_string_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/language/block_string.py": [
+      "is_printable_as_block_string"
+    ]
+  },
+  "merged_pr_gain_x": 5.702
+}

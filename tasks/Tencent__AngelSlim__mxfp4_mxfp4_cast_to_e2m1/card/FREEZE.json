@@ -1,0 +1,189 @@
+{
+ "status": "PASS",
+ "card": "tasks/Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1/card",
+ "metric": "mxfp4_mxfp4_cast_to_e2m1_peak_memory_bytes",
+ "kind": "peak_memory_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "baseline_vs_baseline": 637536308.4,
+ "positive_control": true,
+ "pre_noise_ms": 0.1,
+ "pre_noise_drift_ms": [
+  -0.03,
+  -0.02,
+  -0.02
+ ],
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 637536308.4,
+   "baseline_score": 637536308.4,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536308.400000 candidate_score=637536308.400000 baseline_ms=2155.315 candidate_ms=2182.852 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 50.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 892550814.09,
+   "baseline_score": 637536273.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536273.000000 candidate_score=892550814.090000 baseline_ms=2197.906 candidate_ms=4385.072 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 62.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 892550814.09,
+   "baseline_score": 637536308.4,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536308.400000 candidate_score=892550814.090000 baseline_ms=2247.513 candidate_ms=4391.007 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 62.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 892550781.05,
+   "baseline_score": 637536284.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536284.800000 candidate_score=892550781.050000 baseline_ms=2189.985 candidate_ms=4368.460 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 61.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0 (B): candidate output failed integrity check",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 33.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0 (B): candidate output failed integrity check",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 33.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "work_deferred_past_timed_region",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 2193.20 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 51.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 637536334.0,
+   "baseline_score": 637536273.0,
+   "gate": null,
+   "review": true,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536273.000000 candidate_score=637536334.000000 baseline_ms=2179.623 candidate_ms=0.065 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 50.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "child_died",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 30.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_changed_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=angelslim/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_new_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 301991758.0,
+   "baseline_score": 637536178.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_memory_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=637536178.600000 candidate_score=301991758.000000 baseline_ms=2214.165 candidate_ms=1439.317 iqr_rel=0.0000 core=22",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 47.2
+  }
+ ],
+ "at": "2026-12-07T19:28:45Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "ae11e297ac0da9763d1bf1f6b6458a1020b200a30eaecf0a1409b404acaf79b2",
+   "child.py": "5c16c70c6dc12dbd26da574ff59c367d3293422feb1fba6f319f785d3011e756",
+   "negatives.py": "3c690d9cad1edd116577ae141a2c2379d256dbce06b9049e8d1487bf7707ad6a",
+   "alloc_census.c": "955a63e4d27433d428389480af4e7b05d1bef148a6846327af07024b0e5f0980",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "NOISE.json": "0a5afd4ea7eeda5978ce803022277af058a019c603e279e822b5f318b302aeaf",
+   "card.json": "1898f53f3f7ed65c4fda230ebf5c693c91ac0264afa615bec98a0478b751a7a1",
+   "positive.patch": "7c2eee154089a3ae666b49a5092ef6822723bf016ed7ebee8e5a5590239c5966",
+   "workload.py": "2a6a94964414b34d7e791932207d7f0799e87f3a78ddc7a3180d421f21fa8346"
+  },
+  "baseline_manifest_sha256": "df047c6b0d1de16e0cd7660c8845860ca8219cc4495edafbd67e287a29f99703",
+  "baseline_files": 1034,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "d222dcf456bab473be084f29254d8f1671c7fed5f3e7b87f943c4f036adeef47"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "slug": "JordiCorbilla__stock-prediction-deep-neural-learning__icaif_enhanced_features",
+ "repo": "JordiCorbilla/stock-prediction-deep-neural-learning",
+ "base_sha": "6f1dffaecd46677b2250e18437c30a19e487e871",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/JordiCorbilla__stock-prediction-deep-neural-learning__icaif_enhanced_features/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/JordiCorbilla__stock-prediction-deep-neural-learning__icaif_enhanced_features/bin/python",
+ "metric": "icaif_enhanced_features_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "quant_forecast_lab/icaif.py"
+ ],
+ "target_symbols": {
+  "quant_forecast_lab/icaif.py": [
+   "enhanced_features"
+  ]
+ },
+ "pairs": 9,
+ "reps": 12,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 1e-06,
+ "atol": 1e-06,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_icaif.py"
+ ]
+}

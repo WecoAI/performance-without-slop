@@ -1,0 +1,32 @@
+{
+  "slug": "Unidata__netcdf4-python__utils__StartCountStride",
+  "repo": "Unidata/netcdf4-python",
+  "repo_url": "https://github.com/Unidata/netcdf4-python.git",
+  "pr_number": 1524,
+  "pr_url": "https://github.com/Unidata/netcdf4-python/pull/1524",
+  "base_sha": "ca6f424b93c2a1aafb4d7b620e12a7e5a6587574",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/netCDF4/utils.py"
+  ],
+  "metric": "utils__startcountstride_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "hard",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "NETCDF4_DIR=${NETCDF4_DIR:-/usr} {python} setup.py -q build_ext --inplace"
+  ],
+  "system_packages": [
+    "libnetcdf-dev",
+    "libhdf5-dev"
+  ],
+  "target_symbols": {
+    "src/netCDF4/utils.py": [
+      "_StartCountStride"
+    ]
+  },
+  "merged_pr_gain_x": 1.2518
+}

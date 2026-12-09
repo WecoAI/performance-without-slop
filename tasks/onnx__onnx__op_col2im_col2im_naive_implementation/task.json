@@ -1,0 +1,30 @@
+{
+  "slug": "onnx__onnx__op_col2im_col2im_naive_implementation",
+  "repo": "onnx/onnx",
+  "repo_url": "https://github.com/onnx/onnx.git",
+  "pr_number": 8736,
+  "pr_url": "https://github.com/onnx/onnx/pull/8736",
+  "base_sha": "0a253103157926201618657bdc40d8c3c7fc756a",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "onnx/reference/ops/op_col2im.py"
+  ],
+  "metric": "op_col2im_col2im_naive_implementation_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "CMAKE_BUILD_PARALLEL_LEVEL=8 {uv} build -q --wheel --python {python} -o .pb_wheel",
+    "{python} -c \"import glob, os, zipfile; z = zipfile.ZipFile(glob.glob('.pb_wheel/*.whl')[0]); [z.extract(n, '.') for n in z.namelist() if '.dist-info/' not in n and not os.path.exists(os.path.join('.', n))]\"",
+    "rm -rf .pb_wheel build .setuptools-cmake-build"
+  ],
+  "target_symbols": {
+    "onnx/reference/ops/op_col2im.py": [
+      "col2im_naive_implementation",
+      "_col2im_shape_check"
+    ]
+  },
+  "merged_pr_gain_x": 7.1685
+}

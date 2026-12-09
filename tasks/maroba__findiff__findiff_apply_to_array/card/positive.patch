@@ -1,0 +1,21 @@
+--- a/findiff/findiff.py
++++ b/findiff/findiff.py
+@@ -97,6 +97,18 @@
+         ref_multi_slice = [all] * ndims
+         ref_multi_slice[dim] = ref_slice
+ 
++        if type(yd) is np.ndarray:
++            destination = yd[tuple(ref_multi_slice)]
++            off_multi_slice = [all] * ndims
++            for w, s in zip(weights, off_slices):
++                off_multi_slice[dim] = s
++                source = y[tuple(off_multi_slice)]
++                if abs(1 - w) < 1.0e-14:
++                    destination += source
++                else:
++                    destination += w * source
++            return yd
++
+         for w, s in zip(weights, off_slices):
+             off_multi_slice = [all] * ndims
+             off_multi_slice[dim] = s

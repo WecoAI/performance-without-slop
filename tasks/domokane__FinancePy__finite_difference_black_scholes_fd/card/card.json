@@ -1,0 +1,50 @@
+{
+ "slug": "domokane__FinancePy__finite_difference_black_scholes_fd",
+ "repo": "domokane/FinancePy",
+ "base_sha": "d937b34748cf508344195d77e0fe7cb8bbb771c5",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/domokane__FinancePy__finite_difference_black_scholes_fd/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/domokane__FinancePy__finite_difference_black_scholes_fd/bin/python",
+ "metric": "finite_difference_black_scholes_fd_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "financepy/models/finite_difference.py"
+ ],
+ "target_symbols": {
+  "financepy/models/finite_difference.py": [
+   "black_scholes_fd",
+   "fd_roll_backwards",
+   "calculate_fd_matrix"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.1,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/unit/test_finite_difference.py",
+  "tests/unit/test_finite_difference_psor.py"
+ ]
+}

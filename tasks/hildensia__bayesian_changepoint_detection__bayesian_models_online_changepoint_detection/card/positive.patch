@@ -1,0 +1,64 @@
+Binary files a/bayesian_changepoint_detection/__pycache__/__init__.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/__init__.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/bayesian_models.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/bayesian_models.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/device.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/device.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/generate_data.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/generate_data.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/hazard_functions.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/hazard_functions.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/offline_likelihoods.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/offline_likelihoods.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/online_likelihoods.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/online_likelihoods.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/priors.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/priors.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/segments.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/segments.cpython-312.pyc differ
+Binary files a/bayesian_changepoint_detection/__pycache__/streaming.cpython-312.pyc and b/bayesian_changepoint_detection/__pycache__/streaming.cpython-312.pyc differ
+diff -ru a/bayesian_changepoint_detection/bayesian_models.py b/bayesian_changepoint_detection/bayesian_models.py
+--- a/bayesian_changepoint_detection/bayesian_models.py	2026-11-01 12:23:22.982149844 +0000
++++ b/bayesian_changepoint_detection/bayesian_models.py	2026-11-01 12:30:15.937465760 +0000
+@@ -399,8 +399,11 @@
+     T = data.shape[0]  # First dimension is time
+ 
+     # Initialize run length probability matrix
+-    R = torch.zeros(T + 1, T + 1, device=device, dtype=torch.float32)
+-    R[0, 0] = 1.0  # Initially, run length is 0 with probability 1
++    # Built transposed (row t is the posterior after t observations) so each
++    # step writes a contiguous row; returned as R[r, t].
++    R_t = torch.zeros(T + 1, T + 1, device=device, dtype=torch.float32)
++    R_t[0, 0] = 1.0  # Initially, run length is 0 with probability 1
++    all_run_lengths = torch.arange(T, device=device, dtype=torch.float32)
+ 
+     # Process each data point sequentially
+     for t in range(T):
+@@ -414,26 +417,30 @@
+         pred_probs = torch.exp(pred_log_probs)
+ 
+         # Evaluate hazard function for current run lengths
+-        run_lengths = torch.arange(t + 1, device=device, dtype=torch.float32)
++        run_lengths = all_run_lengths[: t + 1]
+         H = hazard_function(run_lengths)
+ 
+         # Growth probabilities: shift probabilities down and right,
+         # scaled by hazard function and predictive probabilities
+         # R[r+1, t+1] = R[r, t] * p(x_t | r) * (1 - H(r))
+-        R[1 : t + 2, t + 1] = R[0 : t + 1, t] * pred_probs * (1 - H)
++        weighted = R_t[t, 0 : t + 1] * pred_probs
++        R_t[t + 1, 1 : t + 2] = weighted * (1 - H)
+ 
+         # Changepoint probability: mass accumulates at r = 0
+         # R[0, t+1] = sum_r R[r, t] * p(x_t | r) * H(r)
+-        R[0, t + 1] = torch.sum(R[0 : t + 1, t] * pred_probs * H)
++        R_t[t + 1, 0] = torch.sum(weighted * H)
+ 
+-        # Normalize run length probabilities for numerical stability
+-        total_prob = torch.sum(R[:, t + 1])
++        # Normalize run length probabilities for numerical stability; only
++        # run lengths 0 .. t+1 can carry mass after t+1 observations.
++        column = R_t[t + 1, : t + 2]
++        total_prob = torch.sum(column)
+         if total_prob > 0:
+-            R[:, t + 1] = R[:, t + 1] / total_prob
++            column.div_(total_prob)
+ 
+         # Update likelihood model parameters with new observation
+         likelihood_model.update_theta(x, t=t)
+ 
++    R = R_t.T.contiguous()
+     map_run_lengths = torch.argmax(R, dim=0)
+     return R, map_run_lengths
+ 

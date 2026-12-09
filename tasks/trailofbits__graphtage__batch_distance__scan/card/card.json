@@ -1,0 +1,42 @@
+{
+ "slug": "trailofbits__graphtage__batch_distance__scan",
+ "repo": "trailofbits/graphtage",
+ "base_sha": "afa9b34ce09327bcd37bb40e9e61ca97c1baa80d",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/trailofbits__graphtage__batch_distance__scan/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/trailofbits__graphtage__batch_distance__scan/bin/python",
+ "metric": "batch_distance__scan_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "graphtage/batch_distance.py"
+ ],
+ "target_symbols": {
+  "graphtage/batch_distance.py": [
+   "_scan"
+  ]
+ },
+ "pairs": 9,
+ "reps": 8,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "test/test_batch_distance.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/pythonpackage.yml: `uv run --frozen --extra dev pytest`. This is test/test_batch_distance.py, the test file of the target module."
+}

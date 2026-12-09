@@ -1,0 +1,195 @@
+diff --git a/cornac/eval_methods/next_item_evaluation.py b/cornac/eval_methods/next_item_evaluation.py
+index 4b83f57b..21e5f275 100644
+--- a/cornac/eval_methods/next_item_evaluation.py
++++ b/cornac/eval_methods/next_item_evaluation.py
+@@ -148,64 +148,81 @@ def ranking_eval(
+             group_sizes[tuple(row)] += 1
+         max_cutoff = max(mt.k for mt in semantic_metrics)
+ 
++    num_items = test_set.num_items
++    num_candidates = min(train_set.num_items, num_items) if exclude_unknowns else num_items
++    # ground-truth positives and negatives together always cover every candidate item
++    item_indices = np.arange(num_candidates, dtype=np.intp)
++    no_items = np.empty(0, dtype=np.intp)
++    user_indices, item_ids = test_set.uir_tuple[:2]
++    # test items are plain integer indices, so each query has a single positive item
++    single_items = isinstance(item_ids, np.ndarray) and item_ids.dtype.kind in "iu"
++
++    def ground_truth(test_pos_items):
++        if single_items and 0 <= test_pos_items < num_items:
++            if test_pos_items >= num_candidates:
++                return no_items.copy(), item_indices.copy()
++            return (item_indices[test_pos_items:test_pos_items + 1],
++                    np.concatenate((item_indices[:test_pos_items], item_indices[test_pos_items + 1:])))
++        # general case (e.g. several positives): build binary masks
++        u_gt_pos_mask = np.zeros(num_items, dtype="int")
++        u_gt_pos_mask[test_pos_items] = 1
++        u_gt_neg_mask = np.ones(num_items, dtype="int")
++        u_gt_neg_mask[test_pos_items] = 0
++        return (np.nonzero(u_gt_pos_mask[:num_candidates])[0],
++                np.nonzero(u_gt_neg_mask[:num_candidates])[0])
++
++    rank = model.rank_with_semantic_ids if semantic_metrics else model.rank
++    results = user_results if user_based else session_results
++    sessions = test_set.sessions
++    session_indices = test_set.session_indices
++    extra_data = test_set.extra_data
++    next_mode = mode == "next"
++
+     user_sessions = defaultdict(list)
+     session_ids = []
+-    for [sid], [mapped_ids], [session_items] in tqdm(
+-        test_set.si_iter(batch_size=1, shuffle=False),
+-        total=len(test_set.sessions),
++    # iterate sessions in their stored order, as test_set.si_iter(batch_size=1) does
++    for sid, mapped_ids in tqdm(
++        zip(np.array(list(sessions.keys())), sessions.values()),
++        total=len(sessions),
+         desc="Ranking",
+         disable=not verbose,
+         miniters=100,
+     ):
+-        if len(session_items) < 2:  # exclude all session with size smaller than 2
++        if len(mapped_ids) < 2:  # exclude all session with size smaller than 2
+             continue
+-        user_idx = test_set.uir_tuple[0][mapped_ids[0]]
++        session_items = [item_ids[i] for i in mapped_ids]
++        user_idx = user_indices[mapped_ids[0]]
+         if user_based:
+             user_sessions[user_idx].append(sid)
+         session_ids.append(sid)
++        key = user_idx if user_based else sid
+ 
+-        start_pos = 1 if mode == "next" else len(session_items) - 1
++        start_pos = 1 if next_mode else len(session_items) - 1
+         for test_pos in range(start_pos, len(session_items), 1):
+             test_pos_items = session_items[test_pos]
++            u_gt_pos_items, u_gt_neg_items = ground_truth(test_pos_items)
+ 
+-            # binary mask for ground-truth positive items
+-            u_gt_pos_mask = np.zeros(test_set.num_items, dtype="int")
+-            u_gt_pos_mask[test_pos_items] = 1
+-
+-            # binary mask for ground-truth negative items, removing all positive items
+-            u_gt_neg_mask = np.ones(test_set.num_items, dtype="int")
+-            u_gt_neg_mask[test_pos_items] = 0
+-
+-            # filter items being considered for evaluation
+-            if exclude_unknowns:
+-                u_gt_pos_mask = u_gt_pos_mask[: train_set.num_items]
+-                u_gt_neg_mask = u_gt_neg_mask[: train_set.num_items]
+-
+-            u_gt_pos_items = np.nonzero(u_gt_pos_mask)[0]
+-            u_gt_neg_items = np.nonzero(u_gt_neg_mask)[0]
+-            item_indices = np.nonzero(u_gt_pos_mask + u_gt_neg_mask)[0]
+-
+-            rank = model.rank_with_semantic_ids if semantic_metrics else model.rank
+             predictions = rank(
+                 user_idx,
+                 item_indices,
+                 history_items=session_items[:test_pos],
+                 history_mapped_ids=mapped_ids[:test_pos],
+-                sessions=test_set.sessions,
+-                session_indices=test_set.session_indices,
+-                extra_data=test_set.extra_data,
++                sessions=sessions,
++                session_indices=session_indices,
++                extra_data=extra_data,
+             )
+ 
+             item_rank, item_scores = predictions[:2]
+-            scores = []
+-            for mt in metrics:
+-                scores.append(mt.compute(
++            scores = [
++                mt.compute(
+                     gt_pos=u_gt_pos_items,
+                     gt_neg=u_gt_neg_items,
+                     pd_rank=item_rank,
+                     pd_scores=item_scores,
+                     item_indices=item_indices,
+-                ))
++                )
++                for mt in metrics
++            ]
+             if semantic_metrics:
+                 semantic_ids = np.asarray(predictions[2])
+                 if (semantic_ids.ndim != 2 or semantic_ids.shape[1] != catalog.shape[1] or
+@@ -219,11 +236,8 @@ def ranking_eval(
+                     distinct_count = len({tuple(row) for row in semantic_ids if tuple(row) in group_sizes})
+                 scores.extend(extra_scores)
+                 short_queries += distinct_count < max_cutoff
+-            for i, mt_score in enumerate(scores):
+-                if user_based:
+-                    user_results[i][user_idx].append(mt_score)
+-                else:
+-                    session_results[i][sid].append(mt_score)
++            for result, mt_score in zip(results, scores):
++                result[key].append(mt_score)
+ 
+     if short_queries:
+         warnings.warn(
+@@ -232,13 +246,14 @@ def ranking_eval(
+             "without increasing the decoding budget.")
+ 
+     # avg results of ranking metrics
++    user_ids = list(user_sessions.keys())
+     for i in range(result_count):
+         if user_based:
+-            user_ids = list(user_sessions.keys())
+             user_avg_results = [np.mean(user_results[i][user_idx]) for user_idx in user_ids]
+             avg_results.append(np.mean(user_avg_results))
+         else:
+-            session_result = [score for sid in session_ids for score in session_results[i][sid]]
++            # every evaluated session has scores, stored in session_ids order
++            session_result = [score for scores in session_results[i].values() for score in scores]
+             avg_results.append(np.mean(session_result))
+     return avg_results, user_results
+ 
+diff --git a/tests/cornac/eval_methods/test_next_item_evaluation.py b/tests/cornac/eval_methods/test_next_item_evaluation.py
+index 0f2a4f73..7d89866f 100644
+--- a/tests/cornac/eval_methods/test_next_item_evaluation.py
++++ b/tests/cornac/eval_methods/test_next_item_evaluation.py
+@@ -20,6 +20,7 @@
+ 
+ from cornac.data import FeatureModality, Reader
+ from cornac.eval_methods import NextItemEvaluation
++from cornac.eval_methods.next_item_evaluation import ranking_eval
+ from cornac.metrics import HitRatio, Recall
+ from cornac.models import SPop
+ 
+@@ -71,6 +72,34 @@ def test_evaluate(self):
+         self.assertEqual(result[0].metric_avg_results.get('HitRatio@5'), 3/4)
+         self.assertEqual(result[0].metric_avg_results.get('Recall@5'), 3/4)
+ 
++    def test_ranking_eval_ground_truth_paths(self):
++        # "d" is unknown to the training data, so exclude_unknowns drops it from the candidates
++        train_data = [("u1", "s1", "a", 1), ("u1", "s1", "b", 2), ("u2", "s2", "b", 3), ("u2", "s2", "c", 4)]
++        test_data = [("u1", "s3", "a", 5), ("u1", "s3", "d", 6), ("u2", "s4", "c", 7), ("u2", "s4", "b", 8)]
++        next_item_eval = NextItemEvaluation.from_splits(
++            train_data=train_data, test_data=test_data, fmt="USIT", exclude_unknowns=False
++        )
++        train_set, test_set = next_item_eval.train_set, next_item_eval.test_set
++        self.assertLess(train_set.num_items, test_set.num_items)
++        model = SPop()
++        model.fit(train_set)
++        metrics = [HitRatio(k=2), Recall(k=2)]
++        # SPop scores: train popularity a=0.5, b=1, c=0.5, d=0, plus 1 for each history item.
++        # s3: history [a], target d -> a=1.5, b=1, c=0.5, d=0, so d is not in the top 2.
++        # s4: history [c], target b -> c=1.5, b=1, a=0.5, d=0, so b is in the top 2.
++        # With exclude_unknowns, s3 has no positive item: HitRatio is 0 and Recall is 0/0 = NaN.
++        expected = {True: [0.5, np.nan], False: [0.5, 0.5]}
++        u_indices, i_indices, r_values = test_set.uir_tuple
++        for exclude_unknowns in (True, False):
++            # a list of item ids skips the single-item path and uses the binary masks
++            for item_ids in (i_indices, list(i_indices)):
++                test_set.uir_tuple = (u_indices, item_ids, r_values)
++                try:
++                    actual = ranking_eval(model, metrics, train_set, test_set, exclude_unknowns=exclude_unknowns)
++                finally:
++                    test_set.uir_tuple = (u_indices, i_indices, r_values)
++                np.testing.assert_array_equal(actual[0], expected[exclude_unknowns])
++
+ class TestFromTimestamps(unittest.TestCase):
+     def setUp(self):
+         # USIT: (user, session, item, timestamp). Rows interleaved across

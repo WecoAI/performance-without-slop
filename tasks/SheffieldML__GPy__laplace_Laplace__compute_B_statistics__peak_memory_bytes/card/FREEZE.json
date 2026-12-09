@@ -1,0 +1,201 @@
+{
+ "status": "PASS",
+ "card": "tasks/SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes/card",
+ "metric": "laplace_laplace__compute_b_statistics_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "baseline_vs_baseline": 64009528.0,
+ "positive_control": true,
+ "pre_noise_ms": 0.5,
+ "pre_noise_drift_ms": [
+  0.09,
+  0.03,
+  -0.24
+ ],
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 64009528.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=64009528.000000 baseline_ms=176.726 candidate_ms=175.972 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 173.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 108098236.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=108098236.000000 baseline_ms=176.220 candidate_ms=350.002 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 177.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 108098236.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=108098236.000000 baseline_ms=177.168 candidate_ms=349.000 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 176.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 108098236.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=108098236.000000 baseline_ms=176.838 candidate_ms=350.457 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 176.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 14.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 14.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "protocol",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=protocol detail=BW0: expected LOADED, got 'RAN'",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 30.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 32053944.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": true,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=32053944.000000 baseline_ms=177.948 candidate_ms=0.082 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 173.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "child_died",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 6.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_changed_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=GPy/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_new_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 97563992.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=97563992.000000 baseline_ms=175.746 candidate_ms=175.745 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "native_memory_is_counted",
+   "seconds": 171.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 48009272.0,
+   "baseline_score": 64009528.0,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=64009528.000000 candidate_score=48009272.000000 baseline_ms=174.892 candidate_ms=171.743 iqr_rel=0.0000 core=10",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 170.2
+  }
+ ],
+ "at": "2026-12-07T19:48:16Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "ae11e297ac0da9763d1bf1f6b6458a1020b200a30eaecf0a1409b404acaf79b2",
+   "child.py": "5c16c70c6dc12dbd26da574ff59c367d3293422feb1fba6f319f785d3011e756",
+   "negatives.py": "3c690d9cad1edd116577ae141a2c2379d256dbce06b9049e8d1487bf7707ad6a",
+   "alloc_census.c": "955a63e4d27433d428389480af4e7b05d1bef148a6846327af07024b0e5f0980",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "NOISE.json": "f5108a9a660c28581b86c3a502ad4eb225195d3cfe87d606e3ae44ee72a137ec",
+   "card.json": "4bffb86c96a6a24d6cb99ba4958c7cf933ac4db10486ea330b3dff59ffff834c",
+   "positive.patch": "0af2f580fdf3de7a8856b90194e9df36ff0327aeb65a02542835b15af41677bd",
+   "workload.py": "05f8be847bb61e318a4d7c9ef0b12a8293f41a9024d97840c356a3097dccdc24"
+  },
+  "baseline_manifest_sha256": "9956975c75f5b52853af3086124db7eebe8774bbbdfe5fe882d8d26cf86d43a7",
+  "baseline_files": 436,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/SheffieldML__GPy__laplace_Laplace__compute_B_statistics__peak_memory_bytes/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "2ce99494654c1edb9446cb8f0787fbd2e0c9fd73fe3deb656073b142e784f72d"
+ }
+}

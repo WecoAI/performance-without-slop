@@ -1,0 +1,11 @@
+--- a/src/fse/_reference_text.py
++++ b/src/fse/_reference_text.py
+@@ -53,6 +53,8 @@
+ 
+ def simple_lower(text: str) -> str:
+     """Step 1: the simple lowercase mapping of every code point."""
++    if type(text) is str:
++        return text.translate(SIMPLE_LOWERCASE)
+     return "".join(chr(SIMPLE_LOWERCASE.get(ord(ch), ord(ch))) for ch in text)
+ 
+ 

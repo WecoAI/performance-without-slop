@@ -1,0 +1,46 @@
+{
+ "slug": "urwid__urwid__pile_get_rows_sizes",
+ "repo": "urwid/urwid",
+ "base_sha": "a160c3cbfd909535c1801b023186d4a07b0ac112",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/urwid__urwid__pile_get_rows_sizes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/urwid__urwid__pile_get_rows_sizes/bin/python",
+ "metric": "pile_get_rows_sizes_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "urwid/widget/pile.py"
+ ],
+ "target_symbols": {
+  "urwid/widget/pile.py": [
+   "Pile.get_rows_sizes",
+   "Pile._get_flow_rows_sizes",
+   "Pile._get_box_rows_sizes",
+   "Pile._get_fixed_rows_sizes"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/widgets/test_pile.py"
+ ]
+}

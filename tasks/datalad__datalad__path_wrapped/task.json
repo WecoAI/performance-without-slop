@@ -1,0 +1,29 @@
+{
+  "slug": "datalad__datalad__path_wrapped",
+  "repo": "datalad/datalad",
+  "repo_url": "https://github.com/datalad/datalad.git",
+  "pr_number": 7979,
+  "pr_url": "https://github.com/datalad/datalad/pull/7979",
+  "base_sha": "4cdd58b243badec987ca270be5d552e5c12b7f2a",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "datalad/support/path.py",
+    "datalad/utils.py"
+  ],
+  "metric": "path_wrapped_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "datalad/support/path.py": [
+      "_get_unicode_robust_version",
+      "_get_parent_paths_check"
+    ],
+    "datalad/utils.py": [
+      "*"
+    ]
+  },
+  "merged_pr_gain_x": 2.708
+}

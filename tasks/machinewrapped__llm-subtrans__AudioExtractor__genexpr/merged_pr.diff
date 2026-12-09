@@ -1,0 +1,13 @@
+diff --git a/PySubtrans/Transcription/AudioExtractor.py b/PySubtrans/Transcription/AudioExtractor.py
+index a808e22b..596b99cc 100644
+--- a/PySubtrans/Transcription/AudioExtractor.py
++++ b/PySubtrans/Transcription/AudioExtractor.py
+@@ -169,7 +169,7 @@ def IsSilent(self, audio_bytes : bytes, threshold_db : float|None = None) -> boo
+         if not samples:
+             return True
+ 
+-        peak = max(abs(sample) for sample in samples)
++        peak = max(max(samples), -min(samples))
+         if peak == 0:
+             return True
+ 

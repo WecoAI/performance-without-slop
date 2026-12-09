@@ -1,0 +1,25 @@
+{
+  "slug": "theopolis__uefi-firmware-parser__fvh_scan_throughput",
+  "repo": "theopolis/uefi-firmware-parser",
+  "repo_url": "https://github.com/theopolis/uefi-firmware-parser.git",
+  "pr_number": 164,
+  "pr_url": "https://github.com/theopolis/uefi-firmware-parser/pull/164",
+  "base_sha": "e9c8cb48585f988a52dc8720d44d8bf6295cf621",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "uefi_firmware/utils.py"
+  ],
+  "metric": "fvh_scan_throughput_ratio",
+  "kind": "throughput",
+  "direction": "maximize",
+  "difficulty": "hard",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "uefi_firmware/utils.py": [
+      "search_firmware_volumes"
+    ]
+  },
+  "merged_pr_gain_x": 17.8209
+}

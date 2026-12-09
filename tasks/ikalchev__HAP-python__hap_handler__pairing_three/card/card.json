@@ -1,0 +1,48 @@
+{
+ "slug": "ikalchev__HAP-python__hap_handler__pairing_three",
+ "repo": "ikalchev/HAP-python",
+ "base_sha": "b3a1a8788210fab11adf7c8520ac0f00cd532f4d",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ikalchev__HAP-python__hap_handler__pairing_three/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ikalchev__HAP-python__hap_handler__pairing_three/bin/python",
+ "metric": "hap_handler__pairing_three_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "pyhap/hap_handler.py",
+  "pyhap/util.py"
+ ],
+ "target_symbols": {
+  "pyhap/hap_handler.py": [
+   "HAPServerHandler._pairing_three"
+  ],
+  "pyhap/util.py": [
+   "long_to_bytes"
+  ]
+ },
+ "pairs": 9,
+ "reps": 24,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_hap_handler.py",
+  "tests/test_util.py"
+ ]
+}

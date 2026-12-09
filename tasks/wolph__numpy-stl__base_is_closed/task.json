@@ -1,0 +1,25 @@
+{
+  "slug": "wolph__numpy-stl__base_is_closed",
+  "repo": "wolph/numpy-stl",
+  "repo_url": "https://github.com/wolph/numpy-stl.git",
+  "pr_number": 249,
+  "pr_url": "https://github.com/wolph/numpy-stl/pull/249",
+  "base_sha": "8c786f8a78ee5366a73f018acc8d05dbb9fa78f7",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "stl/base.py"
+  ],
+  "metric": "base_is_closed_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "stl/base.py": [
+      "BaseMesh.is_closed",
+      "BaseMesh.check"
+    ]
+  },
+  "merged_pr_gain_x": 1.3441
+}

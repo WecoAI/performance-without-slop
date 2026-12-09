@@ -1,0 +1,24 @@
+{
+  "slug": "gdsfactory__gdsfactory__serialization_clean_value_json",
+  "repo": "gdsfactory/gdsfactory",
+  "repo_url": "https://github.com/gdsfactory/gdsfactory.git",
+  "pr_number": 4906,
+  "pr_url": "https://github.com/gdsfactory/gdsfactory/pull/4906",
+  "base_sha": "727e64e67753810da456a9b8fcd9bfc09939c36b",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "gdsfactory/serialization.py"
+  ],
+  "metric": "serialization_clean_value_json_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "gdsfactory/serialization.py": [
+      "clean_value_json"
+    ]
+  },
+  "merged_pr_gain_x": 1.2594
+}

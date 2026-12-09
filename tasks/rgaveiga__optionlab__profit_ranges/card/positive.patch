@@ -1,0 +1,27 @@
+diff --git a/optionlab/profit.py b/optionlab/profit.py
+index acb0c69..09dd79d 100644
+--- a/optionlab/profit.py
++++ b/optionlab/profit.py
+@@ -63,14 +63,14 @@ def partition(segments, target):
+ 
+ def ranges(segments, target):
+     pieces, above, _ = partition(segments, target)
+-    groups = ([], [])
+-    for (lower, upper, _, _), success in zip(pieces, above):
+-        group = groups[0 if success else 1]
+-        if group and group[-1][1] == lower:
+-            group[-1] = (group[-1][0], float(upper))
+-        else:
+-            group.append((float(lower), float(upper)))
+-    return groups
++    groups = []
++    for mask in (above, ~above):
++        lower, upper = pieces[mask, 0], pieces[mask, 1]
++        breaks = np.flatnonzero(upper[:-1] != lower[1:])
++        starts = lower[np.concatenate(([0], breaks + 1))] if lower.size else lower
++        ends = upper[np.concatenate((breaks, [upper.size - 1]))] if upper.size else upper
++        groups.append(list(zip(starts.tolist(), ends.tolist())))
++    return tuple(groups)
+ 
+ 
+ def integrate(segments, m, v):

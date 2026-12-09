@@ -1,0 +1,13 @@
+diff --git a/src/fse/_reference_text.py b/src/fse/_reference_text.py
+index 041407233..74378bd0b 100644
+--- a/src/fse/_reference_text.py
++++ b/src/fse/_reference_text.py
+@@ -92,6 +92,8 @@ def _parts(u: str) -> Sequence[str]:
+     """Step 5b: the parts of a candidate after stripping."""
+     if u in CONTRACTIONS:
+         return CONTRACTIONS[u]
++    if type(u) is str and "'" not in u:
++        return (u,)
+     if u == "n't":
+         return ("not",)
+     if u.endswith("n't") and len(u) > 3 and u[-4] != "'":

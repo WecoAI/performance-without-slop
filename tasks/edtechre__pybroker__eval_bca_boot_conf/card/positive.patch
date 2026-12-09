@@ -1,0 +1,36 @@
+diff --git a/src/pybroker/eval.py b/src/pybroker/eval.py
+index fc1aca8..5e8eea2 100644
+--- a/src/pybroker/eval.py
++++ b/src/pybroker/eval.py
+@@ -234,16 +234,26 @@ def _bca_boot_conf_sharpe(
+     n = len(x)
+     if not n:
+         return BootConfIntervals(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+-    idx = np.zeros(n, dtype=np.int64)
+-    x_buff = np.zeros(n)
++    x_buff = np.empty(n)
+     boot = np.zeros(n_boot)
+     theta_hat = sharpe_ratio(x, None)
+     z0_count = 0
+     for i in range(n_boot):
+-        _fill_bootstrap_row(idx, n)
++        # Sum in sample order while gathering, matching np.mean's reduction.
++        total = 0.0
+         for j in range(n):
+-            x_buff[j] = x[idx[j]]
+-        param = sharpe_ratio(x_buff, None)
++            value = x[np.random.randint(0, n)]
++            x_buff[j] = value
++            total += value
++        mean = total / n
++        squared_diff = 0.0
++        for j in range(n):
++            diff = x_buff[j] - mean
++            squared_diff += diff * diff
++        std = (squared_diff / n) ** 0.5
++        param = 0.0
++        if std != 0:
++            param = mean / std
+         boot[i] = param
+         if param < theta_hat:
+             z0_count += 1

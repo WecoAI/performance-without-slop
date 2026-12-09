@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/vutran1710__PyrateLimiter__sqlite_bucket_SQLiteBucket__peek_timestamp/card",
+ "metric": "sqlite_bucket_sqlitebucket__peek_timestamp_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.08,
+ "baseline_vs_baseline": 1.019169,
+ "positive_control": true,
+ "pre_noise_ms": 0.4,
+ "post_noise_ms": 0.3,
+ "rss0_noise_kb": 64,
+ "pre_noise_drift_ms": [
+  0.1,
+  -0.2,
+  0.04
+ ],
+ "post_noise_drift_ms": [
+  0.01,
+  0.01,
+  0.16
+ ],
+ "rss0_noise_drift_kb": [
+  -32,
+  -12,
+  4
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.019169,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=302.963 candidate_ms=307.898 iqr_rel=0.0252 core=52",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 8.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.990779,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=305.555 candidate_ms=612.244 iqr_rel=0.0254 core=52",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 11.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.007472,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=301.683 candidate_ms=602.846 iqr_rel=0.0377 core=52",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 11.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.022247,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=302.768 candidate_ms=605.647 iqr_rel=0.0403 core=52",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 11.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 4.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 3.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 304.19 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 20.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.009035,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=301.801 candidate_ms=0.071 iqr_rel=0.0165 core=52",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 19.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.997258,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=304.658 candidate_ms=303.098 iqr_rel=0.0189 core=52",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 8.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 2661 ms over 9 pairs (3645 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 9.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 2817 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 11.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.022565,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=303.719 candidate_ms=310.299 iqr_rel=0.0345 core=52",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 9.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 3.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=benchmarks/compare_redis_weighted_put.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.320321,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=14 baseline_ms=294.976 candidate_ms=93.572 iqr_rel=0.0727 core=52",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 8.9
+  }
+ ],
+ "at": "2026-12-07T20:29:42Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "7634965394bcf05ae2d8c7e6848f1b1cb08061d42c47061df6b419d244fe0f7b",
+   "positive.patch": "4b74a9c5f19c4f246939975fdbd996d31cb59c18b9d009ae1090bbeef685d16b",
+   "workload.py": "3a2b761cc48e0229deba58ddfc8211ee8219f21c0b38ab68a1c1a65969f2cb95"
+  },
+  "baseline_manifest_sha256": "103f90331c3ac92c98c4b24004a13dd00a49612f418873a91faac0b546becef0",
+  "baseline_files": 91,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/vutran1710__PyrateLimiter__sqlite_bucket_SQLiteBucket__peek_timestamp/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "a6801cea01156e6d37eb43bf966b332522338b632b082e25dda64d06ce71601a"
+ }
+}

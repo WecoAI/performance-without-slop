@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/Blaizzy__mlx-audio__audio_io_write/card",
+ "metric": "audio_io_write_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.993902,
+ "positive_control": true,
+ "pre_noise_ms": 0.0,
+ "post_noise_ms": 11.7,
+ "rss0_noise_kb": 560,
+ "pre_noise_drift_ms": [
+  -0.0,
+  -0.01,
+  -0.01
+ ],
+ "post_noise_drift_ms": [
+  -5.87,
+  3.02,
+  -0.2
+ ],
+ "rss0_noise_drift_kb": [
+  200,
+  280,
+  -100
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.993902,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=142.730 candidate_ms=141.859 iqr_rel=0.0110 core=18",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 9.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.990964,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=142.675 candidate_ms=283.445 iqr_rel=0.0091 core=18",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 10.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.997472,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=141.670 candidate_ms=283.021 iqr_rel=0.0101 core=18",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 10.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.007564,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=142.499 candidate_ms=285.796 iqr_rel=0.0113 core=18",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 10.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 6.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 6.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 144.90 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 17.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.990116,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=143.397 candidate_ms=0.156 iqr_rel=0.0136 core=18",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 17.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.999802,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=142.204 candidate_ms=142.194 iqr_rel=0.0031 core=18",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 9.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1286 ms over 9 pairs (2172 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 10.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 2060 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 11.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.005149,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=143.634 candidate_ms=143.899 iqr_rel=0.0024 core=18",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 9.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 5.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=examples/higgs_audio_clone_demo.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.717819,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=142.364 candidate_ms=101.944 iqr_rel=0.0062 core=18",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 9.3
+  }
+ ],
+ "at": "2026-12-07T19:42:00Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "38dd4c7f2aaff461a9a9482d0f0a789721c89da5cf6280ad9bf434a21decb835",
+   "positive.patch": "b4fb6f8c2dee9928d0e305c2f1cbf13a95693ae4e3ade6e591b576e8051d8dfe",
+   "workload.py": "ae676fb8b331e924a19ac408e03088db864392b3e9a7f28f92a5ddb86c5b6e80"
+  },
+  "baseline_manifest_sha256": "76ca226671132e8c17c54cd8b4ac9375b4f2c1ef98d0f8ee2dff42fb32c8070e",
+  "baseline_files": 1127,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Blaizzy__mlx-audio__audio_io_write/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "ad8fcb80f185895e2f28ba79e06972c0b8ad210d2fd13bbd40839b9f77f52bca"
+ }
+}

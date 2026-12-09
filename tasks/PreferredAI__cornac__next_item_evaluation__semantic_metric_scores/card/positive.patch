@@ -1,0 +1,14 @@
+diff --git a/cornac/eval_methods/next_item_evaluation.py b/cornac/eval_methods/next_item_evaluation.py
+index 21e5f27..4e9b65b 100644
+--- a/cornac/eval_methods/next_item_evaluation.py
++++ b/cornac/eval_methods/next_item_evaluation.py
+@@ -46,8 +46,7 @@ def _semantic_metric_scores(predictions, target_sid, group_sizes, metrics):
+     sid_rank = None
+     expanded_before = 0
+     target_before = 0
+-    for row in predictions:
+-        sid = tuple(row)
++    for sid in map(tuple, np.asarray(predictions).tolist()):
+         if sid not in group_sizes or sid in seen:
+             continue
+         if sid == target_sid:

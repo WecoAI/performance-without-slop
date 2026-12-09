@@ -1,0 +1,24 @@
+{
+  "slug": "coding-kitties__investing-algorithm-framework__time_frame_from_string",
+  "repo": "coding-kitties/investing-algorithm-framework",
+  "repo_url": "https://github.com/coding-kitties/investing-algorithm-framework.git",
+  "pr_number": 638,
+  "pr_url": "https://github.com/coding-kitties/investing-algorithm-framework/pull/638",
+  "base_sha": "f8e82c748cb10b9b1704821089bb3edb48659c7e",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "investing_algorithm_framework/domain/models/time_frame.py"
+  ],
+  "metric": "time_frame_from_string_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "investing_algorithm_framework/domain/models/time_frame.py": [
+      "TimeFrame"
+    ]
+  },
+  "merged_pr_gain_x": 1.525
+}

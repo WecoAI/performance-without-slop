@@ -1,0 +1,26 @@
+{
+  "slug": "HKUDS__RAG-Anything__parser__text_to_content_blocks",
+  "repo": "HKUDS/RAG-Anything",
+  "repo_url": "https://github.com/HKUDS/RAG-Anything.git",
+  "pr_number": 448,
+  "pr_url": "https://github.com/HKUDS/RAG-Anything/pull/448",
+  "base_sha": "68ed84263b92a6f62ef2d1607989218dcfeb8fab",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "raganything/parser.py"
+  ],
+  "metric": "parser__text_to_content_blocks_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "raganything/parser.py": [
+      "Parser._text_to_content_blocks",
+      "Parser._markdown_image_matches"
+    ]
+  },
+  "merged_pr_gain_x": 2.1391
+}

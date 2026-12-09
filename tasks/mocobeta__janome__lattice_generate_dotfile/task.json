@@ -1,0 +1,27 @@
+{
+  "slug": "mocobeta__janome__lattice_generate_dotfile",
+  "repo": "mocobeta/janome",
+  "repo_url": "https://github.com/mocobeta/janome.git",
+  "pr_number": 153,
+  "pr_url": "https://github.com/mocobeta/janome/pull/153",
+  "base_sha": "8555f69ae36a6c31b718ef72c34ebd81128ebde6",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "src/janome/lattice.py"
+  ],
+  "metric": "lattice_generate_dotfile_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{python} -c \"import zipfile; zipfile.ZipFile('ipadic/sysdic.zip').extractall('src/janome')\""
+  ],
+  "target_symbols": {
+    "src/janome/lattice.py": [
+      "Lattice.generate_dotfile"
+    ]
+  },
+  "merged_pr_gain_x": 9.5147
+}

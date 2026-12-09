@@ -1,0 +1,24 @@
+{
+  "slug": "smittix__intercept__dsp_goertzel",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 405,
+  "pr_url": "https://github.com/smittix/intercept/pull/405",
+  "base_sha": "0263db57c159b58838a9325654087067e7d4d3b1",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/sstv/dsp.py"
+  ],
+  "metric": "dsp_goertzel_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "utils/sstv/dsp.py": [
+      "goertzel"
+    ]
+  },
+  "merged_pr_gain_x": 3.635
+}

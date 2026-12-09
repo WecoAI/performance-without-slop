@@ -1,0 +1,59 @@
+diff --git a/stl/base.py b/stl/base.py
+index 0460377..6302ddf 100644
+--- a/stl/base.py
++++ b/stl/base.py
+@@ -1166,11 +1166,49 @@ class BaseMesh(logger.Logged, abc.Mapping['_ToIndices', np.ndarray]):
+         # For each face, project every vertex onto the normal vector and make
+         # sure it isn't longer than the projection of the face itself.
+         # The dot product is a scaled projection: (a dot b) = |a||b| cos(angle)
+-        for i, normal_vector in enumerate(self.normals):
+-            face_projection = np.dot(self.v0[i], normal_vector)
+-            normal_vector_2d = np.expand_dims(normal_vector, axis=-1)
+-            all_vertex_projection = np.matmul(self.vectors, normal_vector_2d)
+-            if not np.all(all_vertex_projection <= face_projection):
++        # Faces sharing a normal only need one pass over all vertices: the
++        # largest vertex projection must not exceed the smallest face
++        # projection of the group.
++        normals = self.normals
++        vectors = self.vectors
++        if not len(normals):
++            return True
++        # Group by the exact bytes of each normal; sorting one void key per
++        # face is far cheaper than ``np.unique(..., axis=0)``.
++        rows = np.ascontiguousarray(normals).reshape(len(normals), -1)
++        raw = rows.view(np.uint32)
++        order = np.lexsort(
++            (
++                raw[:, 2],
++                (raw[:, 0].astype(np.uint64) << np.uint64(32)) | raw[:, 1],
++            )
++        )
++        bits = raw[order]
++        boundary = np.empty(len(order), dtype=np.bool_)
++        boundary[0] = True
++        np.any(bits[1:] != bits[:-1], axis=1, out=boundary[1:])
++        starts = np.flatnonzero(boundary)
++        first = order[starts]
++        matmul = np.matmul
++        flat = vectors.reshape(-1, 3)
++        # Each face's own projection, computed like ``np.dot(v0, normal)``.
++        face_all = matmul(vectors[:, :1, :], rows[:, :, None]).reshape(-1)
++        face_min = np.minimum.reduceat(face_all[order], starts)
++        count = len(starts)
++        # Project all vertices on a block of group normals with one matmul.
++        block = max(1, (1 << 21) // len(flat))
++        group_rows = rows[first]
++        for lo in range(0, count, block):
++            hi = lo + block
++            if hi > count:
++                hi = count
++            if hi - lo == 1:
++                # A single column takes the matrix-vector path, as before.
++                projection = matmul(vectors, group_rows[lo][:, None])
++                projection = projection.reshape(-1, 1)
++            else:
++                projection = matmul(flat, group_rows[lo:hi].T)
++            if (projection.max(axis=0) > face_min[lo:hi]).any():
+                 return False
+ 
+         return True

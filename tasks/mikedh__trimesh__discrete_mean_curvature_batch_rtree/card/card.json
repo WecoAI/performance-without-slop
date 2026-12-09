@@ -1,0 +1,47 @@
+{
+ "slug": "mikedh__trimesh__discrete_mean_curvature_batch_rtree",
+ "repo": "mikedh/trimesh",
+ "pr": "https://github.com/mikedh/trimesh/pull/2584",
+ "base_sha": "cdb90eb87678a56295ae8bb2fd0369f5910c4fe0",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/mikedh__trimesh__discrete_mean_curvature_batch_rtree/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/mikedh__trimesh__discrete_mean_curvature_batch_rtree/bin/python",
+ "metric": "discrete_mean_curvature_measure_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "trimesh/curvature.py"
+ ],
+ "target_symbols": {
+  "trimesh/curvature.py": [
+   "discrete_mean_curvature_measure"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.1,
+ "rtol": 1e-09,
+ "atol": 1e-12,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_curvature.py"
+ ]
+}

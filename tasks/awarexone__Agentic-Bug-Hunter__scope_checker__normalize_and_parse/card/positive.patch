@@ -1,0 +1,36 @@
+--- a/bughunter/tools/scope_checker.py
++++ b/bughunter/tools/scope_checker.py
+@@ -160,22 +160,20 @@
+         return None
+ 
+     labels = host.split(".")
+-    if any(label == "" for label in labels):
++    if "" in labels:
+         return None  # empty label: leading/trailing/double dot
+ 
+-    # Canonical dotted-quad IPv4.
+-    try:
+-        ip = ipaddress.ip_address(host)
++    # The ASCII gate above makes isdigit equivalent to [0-9]+ here.
++    # A canonical IPv4 address must end in a numeric label; domains need
++    # no speculative IP parse (and the resulting exceptions).
++    last = labels[-1]
++    if last.isdigit():
++        try:
++            ip = ipaddress.IPv4Address(host)
++        except ValueError:
++            return None  # alternate, incomplete, or invalid IPv4 encoding
+         return ("ip", ip, port, parsed.path or "/", scheme)
+-    except ValueError:
+-        pass
+-
+-    # Alternate / ambiguous IP encodings: a valid domain never has an
+-    # all-numeric or 0x-prefixed rightmost label. Decimal (2130706433),
+-    # hex (0x7f000001), octal, and short-form IPs land here. Refuse them
+-    # rather than risk any canonicalization confusion -> fail closed.
+-    last = labels[-1]
+-    if re.fullmatch(r"[0-9]+", last) or last.startswith("0x"):
++    if last.startswith("0x"):
+         return None
+ 
+     return ("domain", host, port, parsed.path or "/", scheme)

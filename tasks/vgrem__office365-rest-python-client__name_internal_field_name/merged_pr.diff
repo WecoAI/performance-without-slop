@@ -1,0 +1,20 @@
+diff --git a/office365/sharepoint/fields/name.py b/office365/sharepoint/fields/name.py
+index fcfc985de..32a2858b9 100644
+--- a/office365/sharepoint/fields/name.py
++++ b/office365/sharepoint/fields/name.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import re
++from functools import lru_cache
+ 
+ # Built-in SharePoint field titles that collide with a user column of the same
+ # name. ``FieldCollection.ensure`` looks fields up by *display name*
+@@ -36,6 +37,7 @@
+ )
+ 
+ 
++@lru_cache(maxsize=None)
+ def internal_field_name(name: str) -> str:
+     """Sanitize a display/column name into a SharePoint field internal name.
+ 

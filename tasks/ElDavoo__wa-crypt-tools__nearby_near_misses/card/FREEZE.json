@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/ElDavoo__wa-crypt-tools__nearby_near_misses/card",
+ "metric": "nearby_near_misses_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.2,
+ "baseline_vs_baseline": 0.996272,
+ "positive_control": true,
+ "pre_noise_ms": 0.4,
+ "post_noise_ms": 0.1,
+ "rss0_noise_kb": 160,
+ "pre_noise_drift_ms": [
+  0.17,
+  -0.2,
+  -0.21
+ ],
+ "post_noise_drift_ms": [
+  0.02,
+  -0.02,
+  -0.04
+ ],
+ "rss0_noise_drift_kb": [
+  36,
+  -80,
+  -72
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.996272,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=63.211 candidate_ms=62.546 iqr_rel=0.0237 core=56",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 2.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.979199,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=61.838 candidate_ms=123.219 iqr_rel=0.0149 core=56",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 3.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.995418,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=61.428 candidate_ms=123.158 iqr_rel=0.0202 core=56",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 3.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.986648,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=60.774 candidate_ms=120.782 iqr_rel=0.0172 core=56",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 3.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 1.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 1.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 61.77 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 4.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.982667,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=62.632 candidate_ms=0.240 iqr_rel=0.0469 core=56",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 4.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.00492,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=61.250 candidate_ms=61.538 iqr_rel=0.0237 core=56",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 2.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 453 ms over 9 pairs (789 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 2.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 569 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 3.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.010072,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=62.995 candidate_ms=62.231 iqr_rel=0.0290 core=56",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 2.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 1.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=.github/scripts/screen_issue.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=src/sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.435472,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=61.661 candidate_ms=26.761 iqr_rel=0.0274 core=56",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 2.1
+  }
+ ],
+ "at": "2026-12-07T20:27:37Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "6f5dc77a5962537c33c089e974aafbafd4e2fb664e0b34240b09a839bfc96cca",
+   "positive.patch": "576174bb4a09f654c02e310718cda76513fabaa544398d966071714b15115927",
+   "workload.py": "7dec84fd4dc4f6149f0f8f63b19d3b5ae62a55ddbe0877fc0e206d9664f130ec"
+  },
+  "baseline_manifest_sha256": "6ab9cdc384b55ce450a347b84e0d02ce25b516acc654645d389670e8d24e5999",
+  "baseline_files": 151,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ElDavoo__wa-crypt-tools__nearby_near_misses/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "f0e3ca92fb89429f508672e00cd2b7526a667d5019dae431f70f3b7794e73e78"
+ }
+}

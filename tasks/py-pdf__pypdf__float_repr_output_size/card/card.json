@@ -1,0 +1,32 @@
+{
+ "slug": "py-pdf__pypdf__float_repr_output_size",
+ "repo": "py-pdf/pypdf",
+ "base_sha": "0a73b1d27797e5dfc098153d0848cb98429ae66b",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/py-pdf__pypdf__float_repr_output_size/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/py-pdf__pypdf__float_repr_output_size/bin/python",
+ "metric": "float_repr_output_size_ratio",
+ "kind": "output_size",
+ "direction": "minimize",
+ "evaluator": "mm_eval",
+ "split": "heldout_b_multimetric",
+ "target_files": [
+  "pypdf/generic/_base.py"
+ ],
+ "target_symbols": {
+  "pypdf/generic/_base.py": [
+   "FloatObject.myrepr"
+  ]
+ },
+ "pairs": 9,
+ "min_sample_ms": 40,
+ "rtol": 1e-07,
+ "atol": 1e-12,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "reps": 2,
+ "noise_limit": 0.02,
+ "deferred_slack": 0.5
+}

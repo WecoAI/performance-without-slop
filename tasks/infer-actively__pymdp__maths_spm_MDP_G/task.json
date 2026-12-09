@@ -1,0 +1,24 @@
+{
+  "slug": "infer-actively__pymdp__maths_spm_MDP_G",
+  "repo": "infer-actively/pymdp",
+  "repo_url": "https://github.com/infer-actively/pymdp.git",
+  "pr_number": 462,
+  "pr_url": "https://github.com/infer-actively/pymdp/pull/462",
+  "base_sha": "c8be101c75b9531813de5e6b1b7141ea633a29e7",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "pymdp/legacy/maths.py"
+  ],
+  "metric": "maths_spm_mdp_g_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pymdp/legacy/maths.py": [
+      "*"
+    ]
+  },
+  "merged_pr_gain_x": 2.036
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "maroba__findiff__findiff_apply_to_array",
+  "repo": "maroba/findiff",
+  "repo_url": "https://github.com/maroba/findiff.git",
+  "pr_number": 118,
+  "pr_url": "https://github.com/maroba/findiff/pull/118",
+  "base_sha": "915f3767c8a26f175252e0a3a2cb0b02ce652e45",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "findiff/findiff.py"
+  ],
+  "metric": "findiff_apply_to_array_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "findiff/findiff.py": [
+      "_FinDiffBase.apply_to_array",
+      "_FinDiffBase.shift_slice",
+      "_FinDiffUniform._apply_central_coefs",
+      "_FinDiffUniform._apply_forward_coefs",
+      "_FinDiffUniform._apply_backward_coefs"
+    ]
+  },
+  "merged_pr_gain_x": 1.3328
+}

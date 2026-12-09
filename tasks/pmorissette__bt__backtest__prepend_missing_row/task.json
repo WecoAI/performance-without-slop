@@ -1,0 +1,24 @@
+{
+  "slug": "pmorissette__bt__backtest__prepend_missing_row",
+  "repo": "pmorissette/bt",
+  "repo_url": "https://github.com/pmorissette/bt.git",
+  "pr_number": 654,
+  "pr_url": "https://github.com/pmorissette/bt/pull/654",
+  "base_sha": "ae4d362a3ad2f53f4e231f3fc64378ac28b8f10f",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "bt/backtest.py"
+  ],
+  "metric": "backtest__prepend_missing_row_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "bt/backtest.py": [
+      "Backtest._prepend_missing_row"
+    ]
+  },
+  "merged_pr_gain_x": 1.3774
+}

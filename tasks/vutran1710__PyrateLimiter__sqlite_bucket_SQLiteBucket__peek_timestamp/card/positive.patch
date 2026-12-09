@@ -1,0 +1,30 @@
+--- a/pyrate_limiter/buckets/sqlite_bucket.py
++++ b/pyrate_limiter/buckets/sqlite_bucket.py
+@@ -159,11 +159,24 @@
+         Called from inside put()'s lock hold, so the Leaker cannot delete rows
+         between the verdict and the wait.
+         """
+-        cur = self.conn.execute(Queries.PEEK.format(table=self.table, count=offset))
++        offset = max(0, offset)
++        cur = self.conn.execute(Queries.COUNT_ALL.format(table=self.table))
++        count = cur.fetchone()[0]
++        cur.close()
++        if offset >= count:
++            return None
++        if offset > count // 2:
++            order = "ASC"
++            offset = count - 1 - offset
++        else:
++            order = "DESC"
++        cur = self.conn.execute(
++            f'SELECT item_timestamp FROM "{self.table}" '
++            f'ORDER BY item_timestamp {order} LIMIT 1 OFFSET {offset}'
++        )
+         row = cur.fetchone()
+         cur.close()
+-
+-        return None if row is None else int(row[1])
++        return None if row is None else int(row[0])
+ 
+     def leak(self, current_timestamp: Optional[int] = None) -> int:
+         """Leaking/clean up bucket"""

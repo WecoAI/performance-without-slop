@@ -1,0 +1,48 @@
+{
+ "slug": "PreferredAI__cornac__next_item_evaluation_eval",
+ "repo": "PreferredAI/cornac",
+ "base_sha": "8e81b0bf4e2cb995b9c35dfa3b5dac4a4fa67b57",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/PreferredAI__cornac__next_item_evaluation_eval/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/PreferredAI__cornac__next_item_evaluation_eval/bin/python",
+ "metric": "next_item_evaluation_eval_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "cornac/eval_methods/next_item_evaluation.py"
+ ],
+ "target_symbols": {
+  "cornac/eval_methods/next_item_evaluation.py": [
+   "ranking_eval",
+   "NextItemEvaluation.eval"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.1,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/cornac/eval_methods/test_next_item_evaluation.py"
+ ]
+}

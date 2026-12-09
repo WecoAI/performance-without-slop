@@ -1,0 +1,26 @@
+{
+  "slug": "ClawBio__ClawBio__dnasp_compute_ka_ks",
+  "repo": "ClawBio/ClawBio",
+  "repo_url": "https://github.com/ClawBio/ClawBio.git",
+  "pr_number": 734,
+  "pr_url": "https://github.com/ClawBio/ClawBio/pull/734",
+  "base_sha": "0dd6838830f81842ece8a2e7c9af4b809be21f61",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "skills/dnasp/dnasp.py"
+  ],
+  "metric": "dnasp_compute_ka_ks_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "skills/dnasp/dnasp.py": [
+      "compute_ka_ks",
+      "_classify_codon_pair",
+      "_count_syn_sites_codon"
+    ]
+  },
+  "merged_pr_gain_x": 2.2257
+}

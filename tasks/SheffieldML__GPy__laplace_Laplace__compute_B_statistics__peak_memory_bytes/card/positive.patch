@@ -1,0 +1,18 @@
+--- a/GPy/inference/latent_function_inference/laplace.py
++++ b/GPy/inference/latent_function_inference/laplace.py
+@@ -361,6 +361,7 @@
+         W_12 = np.sqrt(W)
+         B = np.eye(K.shape[0]) + W_12 * K * W_12.T
+         L = jitchol(B)
++        del B
+ 
+         LiW12, _ = dtrtrs(L, np.diagflat(W_12), lower=1, trans=0)
+         K_Wi_i = np.dot(LiW12.T, LiW12)  # R = W12BiW12, in R&W p 126, eq 5.25
+@@ -374,6 +375,7 @@
+         # compute vital matrices
+         C = np.dot(LiW12, K)
+         Ki_W_i = K - C.T.dot(C)
++        del C, LiW12
+ 
+         I_KW_i = np.eye(K.shape[0]) - np.dot(K, K_Wi_i)
+         logdet_I_KW = 2 * np.sum(np.log(np.diag(L)))

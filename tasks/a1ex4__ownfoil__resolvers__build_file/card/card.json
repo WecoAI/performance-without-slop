@@ -1,0 +1,42 @@
+{
+ "slug": "a1ex4__ownfoil__resolvers__build_file",
+ "repo": "a1ex4/ownfoil",
+ "base_sha": "a9ac7479f7b54cd52731b24947ac0631cb77ba5f",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/a1ex4__ownfoil__resolvers__build_file/baseline",
+ "import_root": "app",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/a1ex4__ownfoil__resolvers__build_file/bin/python",
+ "metric": "resolvers__build_file_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "app/gql/resolvers.py"
+ ],
+ "target_symbols": {
+  "app/gql/resolvers.py": [
+   "_build_file",
+   "_iso"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OWNFOIL_CONFIG_DIR": "{tmp}/config"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests"
+ ],
+ "test_cmd_source": "CI .github/workflows/test.yml: `uv run pytest tests -v`."
+}

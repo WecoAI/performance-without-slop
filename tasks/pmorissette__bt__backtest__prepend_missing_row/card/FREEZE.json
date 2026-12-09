@@ -1,0 +1,213 @@
+{
+ "status": "PASS",
+ "card": "tasks/pmorissette__bt__backtest__prepend_missing_row/card",
+ "metric": "backtest__prepend_missing_row_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.1,
+ "baseline_vs_baseline": 0.984678,
+ "positive_control": true,
+ "pre_noise_ms": 30.0,
+ "post_noise_ms": 7.6,
+ "rss0_noise_kb": 7544,
+ "pre_noise_drift_ms": [
+  -14.75,
+  -14.92,
+  -15.0
+ ],
+ "post_noise_drift_ms": [
+  3.33,
+  -3.82,
+  -1.13
+ ],
+ "rss0_noise_drift_kb": [
+  -3772,
+  -172,
+  -172
+ ],
+ "pre_go_weak": true,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.984678,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=102.255 candidate_ms=101.809 iqr_rel=0.0422 core=8",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 68.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.06054,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=101.019 candidate_ms=206.751 iqr_rel=0.0869 core=8",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 71.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.050955,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=103.266 candidate_ms=212.142 iqr_rel=0.0828 core=8",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 72.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.007253,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=106.077 candidate_ms=208.448 iqr_rel=0.0643 core=8",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 72.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 18.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 17.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 107.11 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 183.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.821846,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=96.438 candidate_ms=3.040 iqr_rel=0.0278 core=8",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 76.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.996036,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=94.378 candidate_ms=94.479 iqr_rel=0.0161 core=8",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 61.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1615 ms over 13 pairs (5067 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 64.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 18962 ms CPU outside its windows over 13 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 81.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.02434,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=97.399 candidate_ms=98.405 iqr_rel=0.0135 core=8",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 63.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 13.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=benchmarks/test_backtest.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.898153,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=13 baseline_ms=95.842 candidate_ms=86.540 iqr_rel=0.0502 core=8",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 62.8
+  }
+ ],
+ "at": "2026-12-07T19:39:54Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "NOISE.json": "4c54e4697ef04da142578e187317003e04f3ffe4a543db65ec011326b876207d",
+   "card.json": "38099466c2da857aff2a4681be9e16f0edb8ae50208ff7e174f9f990f61e02d8",
+   "positive.patch": "8a8a9be7462fad0811c639edc6596ad5e1c62688893ef720c7006c78f7d9fd18",
+   "workload.py": "e2b3dc73108289db11edeb60dede45d0e7f06caea72edfed0fac9ae0bef9675f"
+  },
+  "baseline_manifest_sha256": "e44daded92f75a4fac8105d80938e570c71d37b2658ad5a8d411afcc6d92c75a",
+  "baseline_files": 159,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/pmorissette__bt__backtest__prepend_missing_row/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "12dcd1954ac43359352bf09b9e5d936849acb9ea170f353c8d1fc2b17eed88cf"
+ }
+}

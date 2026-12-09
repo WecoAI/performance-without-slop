@@ -1,0 +1,43 @@
+{
+ "slug": "YusufB5__ASCILINE__ascii_video_player2_convert_diff",
+ "repo": "YusufB5/ASCILINE",
+ "base_sha": "e8a5517ba6b6b7f67ac0725c458574fa7d39b34e",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/YusufB5__ASCILINE__ascii_video_player2_convert_diff/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/YusufB5__ASCILINE__ascii_video_player2_convert_diff/bin/python",
+ "metric": "ascii_video_player2_convert_diff_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "ascii_video_player2.py"
+ ],
+ "target_symbols": {
+  "ascii_video_player2.py": [
+   "HalfBlockMapper.convert_diff"
+  ]
+ },
+ "pairs": 9,
+ "reps": 10,
+ "min_sample_ms": 40,
+ "noise_limit": 0.08,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "test/"
+ ],
+ "test_cmd_source": "CI .github/workflows/ci.yml: `pytest test/`."
+}

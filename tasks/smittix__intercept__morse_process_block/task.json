@@ -1,0 +1,25 @@
+{
+  "slug": "smittix__intercept__morse_process_block",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 426,
+  "pr_url": "https://github.com/smittix/intercept/pull/426",
+  "base_sha": "947d7eff14dc948416559de13b26fa7771bd87d9",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/morse.py"
+  ],
+  "metric": "morse_process_block_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "utils/morse.py": [
+      "MorseDecoder.process_block",
+      "GoertzelFilter.magnitude"
+    ]
+  },
+  "merged_pr_gain_x": 1.4984
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "wolph__numpy-stl__base_BaseMesh_is_convex",
+  "repo": "wolph/numpy-stl",
+  "repo_url": "https://github.com/wolph/numpy-stl.git",
+  "pr_number": 255,
+  "pr_url": "https://github.com/wolph/numpy-stl/pull/255",
+  "base_sha": "3f64e7729d6f9e8ed75f2d789278ab975d80a4bf",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "stl/base.py"
+  ],
+  "metric": "base_is_convex_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "stl/base.py": [
+      "BaseMesh.is_convex"
+    ]
+  },
+  "merged_pr_gain_x": 14.2207
+}

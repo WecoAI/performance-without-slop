@@ -1,0 +1,26 @@
+{
+  "slug": "ikalchev__HAP-python__hds_encode_alloc_count",
+  "repo": "ikalchev/HAP-python",
+  "repo_url": "https://github.com/ikalchev/HAP-python.git",
+  "pr_number": 552,
+  "pr_url": "https://github.com/ikalchev/HAP-python/pull/552",
+  "base_sha": "b63caf14cdc75f5cc88846562d371ec822a29334",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "pyhap/hds_protocol.py"
+  ],
+  "metric": "hds_encode_alloc_count_ratio",
+  "kind": "alloc_count",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyhap/hds_protocol.py": [
+      "encode",
+      "_encode_int",
+      "_encode_length_prefixed"
+    ]
+  },
+  "merged_pr_gain_x": 2.3529
+}

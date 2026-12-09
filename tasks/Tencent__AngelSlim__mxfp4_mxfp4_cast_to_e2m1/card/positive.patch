@@ -1,0 +1,20 @@
+--- a/angelslim/compressor/quant/modules/mxfp4/mxfp4.py
++++ b/angelslim/compressor/quant/modules/mxfp4/mxfp4.py
+@@ -46,16 +46,9 @@
+ def mxfp4_cast_to_e2m1(value: torch.Tensor) -> torch.Tensor:
+     """Round pre-scaled values to E2M1 using round-half-to-even."""
+     bounds = _E2M1_BOUNDS.to(device=value.device, dtype=value.dtype)
+-    tie_round_up = torch.tensor(
+-        [False, True, False, True, False, True, False],
+-        device=value.device,
+-    )
+     magnitude = value.abs()
+     ordinal = torch.searchsorted(bounds, magnitude, out_int32=True).to(torch.uint8)
+-    round_up = torch.any(
+-        (magnitude.unsqueeze(-1) == bounds) & tie_round_up,
+-        dim=-1,
+-    )
++    round_up = (magnitude == 0.75) | (magnitude == 1.75) | (magnitude == 3.5)
+     sign = (value < 0).to(torch.uint8) << 3
+     return (sign | (ordinal + round_up.to(torch.uint8))).to(torch.uint8)
+ 

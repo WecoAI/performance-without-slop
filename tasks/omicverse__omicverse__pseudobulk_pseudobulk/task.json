@@ -1,0 +1,25 @@
+{
+  "slug": "omicverse__omicverse__pseudobulk_pseudobulk",
+  "repo": "omicverse/omicverse",
+  "repo_url": "https://github.com/omicverse/omicverse.git",
+  "pr_number": 1026,
+  "pr_url": "https://github.com/omicverse/omicverse/pull/1026",
+  "base_sha": "d94cf1da2d71a44b8ce95436ff782064c56225b1",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "omicverse/single/_pseudobulk.py"
+  ],
+  "metric": "pseudobulk_pseudobulk_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "omicverse/single/_pseudobulk.py": [
+      "pseudobulk",
+      "_get_matrix"
+    ]
+  },
+  "merged_pr_gain_x": 8.439
+}

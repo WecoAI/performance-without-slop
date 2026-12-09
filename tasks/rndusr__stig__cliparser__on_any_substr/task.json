@@ -1,0 +1,26 @@
+{
+  "slug": "rndusr__stig__cliparser__on_any_substr",
+  "repo": "rndusr/stig",
+  "repo_url": "https://github.com/rndusr/stig.git",
+  "pr_number": 298,
+  "pr_url": "https://github.com/rndusr/stig/pull/298",
+  "base_sha": "b8a373d76e8d8b9d3c502f2e2936ebd334437a5c",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "stig/utils/cliparser.py"
+  ],
+  "metric": "cliparser__on_any_substr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "stig/utils/cliparser.py": [
+      "_on_any_substr",
+      "_parse"
+    ]
+  },
+  "merged_pr_gain_x": 1.564
+}

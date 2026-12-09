@@ -1,0 +1,25 @@
+{
+  "slug": "trailofbits__graphtage__batch_distance__scan",
+  "repo": "trailofbits/graphtage",
+  "repo_url": "https://github.com/trailofbits/graphtage.git",
+  "pr_number": 218,
+  "pr_url": "https://github.com/trailofbits/graphtage/pull/218",
+  "base_sha": "afa9b34ce09327bcd37bb40e9e61ca97c1baa80d",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "graphtage/batch_distance.py"
+  ],
+  "metric": "batch_distance__scan_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "medium",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "graphtage/batch_distance.py": [
+      "_scan"
+    ]
+  },
+  "merged_pr_gain_x": 2.5043
+}

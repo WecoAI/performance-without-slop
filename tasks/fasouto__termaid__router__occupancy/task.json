@@ -1,0 +1,28 @@
+{
+  "slug": "fasouto__termaid__router__occupancy",
+  "repo": "fasouto/termaid",
+  "repo_url": "https://github.com/fasouto/termaid.git",
+  "pr_number": 39,
+  "pr_url": "https://github.com/fasouto/termaid/pull/39",
+  "base_sha": "e2adbddd8b50f8f9fd12671d70c1f175e1225b47",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/termaid/routing/router.py"
+  ],
+  "metric": "router__occupancy_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/termaid/routing/router.py": [
+      "_occupancy",
+      "_cell_axes",
+      "_path_axes",
+      "route_edges",
+      "RoutedEdge"
+    ]
+  },
+  "merged_pr_gain_x": 1.226
+}

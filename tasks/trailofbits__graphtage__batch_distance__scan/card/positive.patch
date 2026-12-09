@@ -1,0 +1,24 @@
+--- a/graphtage/batch_distance.py
++++ b/graphtage/batch_distance.py
+@@ -258,6 +258,7 @@
+     previous = np.tile(column_index, (pairs, 1))
+     current = np.empty_like(previous)
+     result = np.zeros(pairs, dtype=np.int64)
++    first_finished = int(short_lengths.min())
+     for i in range(1, rows + 1):
+         substitution = (short[:, i - 1][:, None] != long).astype(np.int32)
+         current[:, 0] = i
+@@ -265,9 +266,10 @@
+         current -= column_index
+         np.minimum.accumulate(current, axis=1, out=current)
+         current += column_index
+-        finished = short_lengths == i
+-        if finished.any():
+-            result[finished] = current[finished, long_lengths[finished]]
++        if i >= first_finished:
++            finished = short_lengths == i
++            if finished.any():
++                result[finished] = current[finished, long_lengths[finished]]
+         previous, current = current, previous
+     return result
+ 

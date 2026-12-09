@@ -1,0 +1,11 @@
+--- a/src/wa_crypt_tools/lib/key/nearby.py	2026-10-27 07:06:36.986930715 +0000
++++ b/src/wa_crypt_tools/lib/key/nearby.py	2026-10-27 07:06:37.000996058 +0000
+@@ -177,7 +177,7 @@
+             candidate = swap(key, changes)
+             if candidate in seen or len(candidate) != KEY_LENGTH:
+                 continue
+-            if any(d not in HEX_DIGITS for d in candidate):
++            if candidate.strip(HEX_DIGITS):
+                 continue
+             seen.add(candidate)
+             yield candidate

@@ -1,0 +1,26 @@
+--- a/tfts/training/trainer.py
++++ b/tfts/training/trainer.py
+@@ -641,11 +641,19 @@
+         accum_steps = self.gradient_accumulation_steps
+         step = 0
+ 
++        step_fn = getattr(self, "_step_fn", None)
++        if step_fn is None:
++
++            def _step(x, y):
++                with tf.GradientTape() as tape:
++                    y_pred = _output_tensor(self.model(x, training=True))
++                    loss = self.loss_fn(y, y_pred)
++                return y_pred, loss, tape.gradient(loss, self.model.trainable_variables)
++
++            step_fn = self._step_fn = tf.function(_step)
++
+         for step, (x_train, y_train) in enumerate(train_loader):
+-            with tf.GradientTape() as tape:
+-                y_pred = _output_tensor(self.model(x_train, training=True))
+-                loss = self.loss_fn(y_train, y_pred)
+-            grads = tape.gradient(loss, self.model.trainable_variables)
++            y_pred, loss, grads = step_fn(x_train, y_train)
+ 
+             # Accumulate gradients over micro-batches before applying an update.
+             if accum_grads is None:

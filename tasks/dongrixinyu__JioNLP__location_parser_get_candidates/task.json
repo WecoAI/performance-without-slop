@@ -1,0 +1,27 @@
+{
+  "slug": "dongrixinyu__JioNLP__location_parser_get_candidates",
+  "repo": "dongrixinyu/JioNLP",
+  "repo_url": "https://github.com/dongrixinyu/JioNLP.git",
+  "pr_number": 321,
+  "pr_url": "https://github.com/dongrixinyu/JioNLP/pull/321",
+  "base_sha": "58128b2d6149e874b8614ef94811fa9d4916b2fa",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "jionlp/gadget/location_parser.py"
+  ],
+  "metric": "location_parser_get_candidates_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{python} -c 'import jionlp'"
+  ],
+  "target_symbols": {
+    "jionlp/gadget/location_parser.py": [
+      "LocationParser.get_candidates"
+    ]
+  },
+  "merged_pr_gain_x": 1.583
+}

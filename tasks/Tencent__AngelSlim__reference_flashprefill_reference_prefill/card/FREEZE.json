@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/Tencent__AngelSlim__reference_flashprefill_reference_prefill/card",
+ "metric": "reference_flashprefill_reference_prefill_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.06,
+ "baseline_vs_baseline": 1.003232,
+ "positive_control": true,
+ "pre_noise_ms": 0.8,
+ "post_noise_ms": 9.4,
+ "rss0_noise_kb": 1000,
+ "pre_noise_drift_ms": [
+  -0.19,
+  0.02,
+  0.41
+ ],
+ "post_noise_drift_ms": [
+  3.78,
+  2.12,
+  4.71
+ ],
+ "rss0_noise_drift_kb": [
+  -456.0,
+  500,
+  116
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.003232,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=596.349 candidate_ms=600.203 iqr_rel=0.0213 core=28",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 25.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.020415,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=599.383 candidate_ms=1210.507 iqr_rel=0.0188 core=28",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 29.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.004265,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=591.048 candidate_ms=1208.369 iqr_rel=0.0313 core=28",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 29.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.011943,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=592.733 candidate_ms=1198.569 iqr_rel=0.0322 core=28",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 30.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 17.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 17.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 590.80 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 44.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.998946,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=21 baseline_ms=599.106 candidate_ms=1.182 iqr_rel=0.0258 core=28",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 45.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.000381,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=589.855 candidate_ms=591.446 iqr_rel=0.0325 core=28",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 25.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 4131 ms over 7 pairs (4378 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 25.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 4742 ms CPU outside its windows over 7 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 30.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.001399,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=597.337 candidate_ms=594.392 iqr_rel=0.0098 core=28",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 26.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 16.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=angelslim/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.764157,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=7 baseline_ms=590.558 candidate_ms=459.009 iqr_rel=0.0558 core=28",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 24.7
+  }
+ ],
+ "at": "2026-12-07T19:26:02Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "c52cf1ba12289d565ef4c4f739da867e29ff765d5319b9dceea30099524ae032",
+   "positive.patch": "ebc41a948008ae0bcebdcca6de9718034fe1016485e3e54d5a08a59edde1c4f7",
+   "workload.py": "296bc0b1273eb2c3fb917890f8ec05af0e2719ad3e3dac54884f27a8bbdeb0a9"
+  },
+  "baseline_manifest_sha256": "df04933c29e55891d8b30a0cbe79439c85911bc97a2f31ab3b6b882599deb731",
+  "baseline_files": 1034,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Tencent__AngelSlim__reference_flashprefill_reference_prefill/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "edf566e458155083f5777948ac3be0dc2f5cd68b9090e7c1fc3e89b6aa927ec9"
+ }
+}

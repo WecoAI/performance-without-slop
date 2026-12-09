@@ -1,0 +1,28 @@
+{
+  "slug": "vgrem__office365-rest-python-client__values_to_xml",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1074,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1074",
+  "base_sha": "8d75256733dd752af6eec71362e0a8974c671c4b",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/sharepoint/listitems/caml/values.py"
+  ],
+  "metric": "values_to_xml_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/sharepoint/listitems/caml/values.py": [
+      "Value",
+      "to_xml",
+      "_format",
+      "value_type",
+      "infer_value_type"
+    ]
+  },
+  "merged_pr_gain_x": 1.7032
+}

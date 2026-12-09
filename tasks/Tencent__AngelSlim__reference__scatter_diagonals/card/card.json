@@ -1,0 +1,45 @@
+{
+ "slug": "Tencent__AngelSlim__reference__scatter_diagonals",
+ "repo": "Tencent/AngelSlim",
+ "base_sha": "44a066419a5d6293143092dfb08b3147e0b50ac2",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/Tencent__AngelSlim__reference__scatter_diagonals/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Tencent__AngelSlim__reference__scatter_diagonals/bin/python",
+ "metric": "reference__scatter_diagonals_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "angelslim/compressor/sparsity/algorithms/minference/reference.py"
+ ],
+ "target_symbols": {
+  "angelslim/compressor/sparsity/algorithms/minference/reference.py": [
+   "_scatter_diagonals",
+   "vertical_and_slash_attention"
+  ]
+ },
+ "pairs": 9,
+ "reps": 2,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/sparse/test_algorithms_integration.py",
+  "-k",
+  "vertical_and_slash_diagonal_alignment"
+ ],
+ "test_cmd_source": "No pytest job in the workflows at this commit (code-format only). The workload mirrors tests/sparse/test_algorithms_integration.py::test_vertical_and_slash_diagonal_alignment."
+}

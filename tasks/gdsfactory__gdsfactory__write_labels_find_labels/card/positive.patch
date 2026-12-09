@@ -1,0 +1,28 @@
+--- a/gdsfactory/labels/write_labels.py
++++ b/gdsfactory/labels/write_labels.py
+@@ -37,12 +37,22 @@
+     # Load the layout
+     gdspath = str(gdspath)
+     layout = pya.Layout()
+-    layout.read(gdspath)
++    try:
++        layer_label = gf.get_layer_tuple(layer_label)
++    except Exception:
++        # Preserve file-read and top-cell errors before invalid-layer errors.
++        layout.read(gdspath)
++        layout.top_cell()
++        raise
++
++    layer_map = pya.LayerMap()
++    layer_map.map(pya.LayerInfo(*layer_label), 0)
++    options = pya.LoadLayoutOptions()
++    options.set_layer_map(layer_map, False)
++    layout.read(gdspath, options)
+ 
+     # Get the top cell and the units, and find out the index of the layer
+     topcell = layout.top_cell()
+-
+-    layer_label = gf.get_layer_tuple(layer_label)
+ 
+     # Extract locations
+     iterator = topcell.begin_shapes_rec(layout.layer(*layer_label))

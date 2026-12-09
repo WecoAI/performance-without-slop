@@ -1,0 +1,29 @@
+{
+  "slug": "a1ex4__ownfoil__resolvers__build_file",
+  "repo": "a1ex4/ownfoil",
+  "repo_url": "https://github.com/a1ex4/ownfoil.git",
+  "pr_number": 399,
+  "pr_url": "https://github.com/a1ex4/ownfoil/pull/399",
+  "base_sha": "a9ac7479f7b54cd52731b24947ac0631cb77ba5f",
+  "language": "Python",
+  "licence": "AGPL-3.0",
+  "target_files": [
+    "app/gql/resolvers.py"
+  ],
+  "metric": "resolvers__build_file_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "hard",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "mkdir -p app/data"
+  ],
+  "target_symbols": {
+    "app/gql/resolvers.py": [
+      "_build_file",
+      "_iso"
+    ]
+  },
+  "merged_pr_gain_x": 2.1483
+}

@@ -1,0 +1,37 @@
+--- a/financepy/products/bonds/bond.py
++++ b/financepy/products/bonds/bond.py
+@@ -1170,16 +1170,16 @@
+         n_flows = len(self.cpn_dts)
+         cpn_amount = self.cpn / self.freq
+ 
+-        # 3. Iterate through all potential flows
++        # 3. Collect all future flows
++        flows = []
++        pmt_dts = []
++
+         for i in range(n_flows):
+             cpn_dt = self.cpn_dts[i]
+-            pmt_dt = self.payment_dts[i]
+ 
+             # Only consider flows where the coupon date is in the future
+             if cpn_dt > settle_dt:
+ 
+-                df = discount_curve.df(pmt_dt)
+-
+                 # Check for ex-dividend status on the next immediate coupon
+                 # This is only relevant for the first future coupon encountered
+                 is_first_future_cpn = cpn_dt == self._ncd
+@@ -1194,6 +1194,13 @@
+                 if i == n_flows - 1:
+                     flow += 1.0  # Normalized to par=1.0 for now
+ 
++                flows.append(flow)
++                pmt_dts.append(self.payment_dts[i])
++
++        # Discount the flows with a single vectorised curve call
++        if pmt_dts:
++            dfs = discount_curve.df(pmt_dts)
++            for flow, df in zip(flows, dfs.tolist()):
+                 px_pv += flow * df
+ 
+         # 4. Re-base to settlement date

@@ -1,0 +1,37 @@
+{
+ "slug": "datajuicer__data-juicer__expand_macro_mapper_process_batched",
+ "repo": "datajuicer/data-juicer",
+ "base_sha": "687f71e0afa8d62807c26ae9c1aa96dd46581eab",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/datajuicer__data-juicer__expand_macro_mapper_process_batched/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/datajuicer__data-juicer__expand_macro_mapper_process_batched/bin/python",
+ "metric": "expand_macro_mapper_process_batched_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "data_juicer/ops/mapper/expand_macro_mapper.py"
+ ],
+ "target_symbols": {
+  "data_juicer/ops/mapper/expand_macro_mapper.py": [
+   "ExpandMacroMapper"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/ops/mapper/test_expand_macro_mapper.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/unit-test.yml runs the unit tests. This is the expand_macro_mapper test file the workload mirrors."
+}

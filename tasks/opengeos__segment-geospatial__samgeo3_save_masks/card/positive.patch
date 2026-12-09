@@ -1,0 +1,11 @@
+--- a/samgeo/samgeo3.py
++++ b/samgeo/samgeo3.py
+@@ -2624,7 +2624,7 @@
+             mask_bool = mask_np > 0
+ 
+             # Calculate mask size
+-            mask_size = np.sum(mask_bool)
++            mask_size = np.count_nonzero(mask_bool)
+ 
+             # Filter by size
+             if mask_size < min_size:

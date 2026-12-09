@@ -1,0 +1,48 @@
+diff --git a/src/linecast/_png.py b/src/linecast/_png.py
+index 9b7f653b..2b3dc12a 100644
+--- a/src/linecast/_png.py
++++ b/src/linecast/_png.py
+@@ -198,13 +198,36 @@ def _unfilter_paeth(row, prev, bpp):
+         app = res.append
+         a = c = 0
+         for v, b in zip(row[ch::bpp], prev[ch::bpp]):
+-            pa = b - c
+-            pb = a - c
+-            pc = pa + pb
+-            if pa < 0:
+-                pa = -pa
+-            if pb < 0:
+-                pb = -pb
++            # with c outside the span of a and b the prediction is
++            # whichever of the two lies farther from it; only a c
++            # strictly between them needs the three distances
++            if a <= b:
++                if c >= b:
++                    a = (v + a) & 0xFF
++                    app(a)
++                    c = b
++                    continue
++                if c <= a:
++                    a = (v + b) & 0xFF
++                    app(a)
++                    c = b
++                    continue
++                pa = b - c
++                pb = c - a
++            elif c >= a:
++                a = (v + b) & 0xFF
++                app(a)
++                c = b
++                continue
++            elif c <= b:
++                a = (v + a) & 0xFF
++                app(a)
++                c = b
++                continue
++            else:
++                pa = c - b
++                pb = a - c
++            pc = pa - pb
+             if pc < 0:
+                 pc = -pc
+             if pa <= pb and pa <= pc:

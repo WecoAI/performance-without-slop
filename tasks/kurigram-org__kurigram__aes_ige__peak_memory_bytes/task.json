@@ -1,0 +1,27 @@
+{
+  "slug": "kurigram-org__kurigram__aes_ige__peak_memory_bytes",
+  "repo": "kurigram-org/kurigram",
+  "repo_url": "https://github.com/kurigram-org/kurigram.git",
+  "pr_number": 570,
+  "pr_url": "https://github.com/kurigram-org/kurigram/pull/570",
+  "base_sha": "27c86005a72d0aa6082c46cb04ccb0a80bd5c25c",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "pyrogram/crypto/aes.py"
+  ],
+  "metric": "aes_ige_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "prepare": [
+    "{python} -c 'from compiler.api.compiler import start as a; from compiler.errors.compiler import start as b; a(); b()'"
+  ],
+  "target_symbols": {
+    "pyrogram/crypto/aes.py": [
+      "*"
+    ]
+  },
+  "merged_pr_gain_x": 4.545
+}

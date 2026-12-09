@@ -1,0 +1,24 @@
+{
+  "slug": "mikedh__trimesh__discrete_mean_curvature_batch_rtree",
+  "repo": "mikedh/trimesh",
+  "repo_url": "https://github.com/mikedh/trimesh.git",
+  "pr_number": 2584,
+  "pr_url": "https://github.com/mikedh/trimesh/pull/2584",
+  "base_sha": "cdb90eb87678a56295ae8bb2fd0369f5910c4fe0",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "trimesh/curvature.py"
+  ],
+  "metric": "discrete_mean_curvature_measure_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "trimesh/curvature.py": [
+      "discrete_mean_curvature_measure"
+    ]
+  },
+  "merged_pr_gain_x": 4.4964
+}

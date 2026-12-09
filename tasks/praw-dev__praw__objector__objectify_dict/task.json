@@ -1,0 +1,24 @@
+{
+  "slug": "praw-dev__praw__objector__objectify_dict",
+  "repo": "praw-dev/praw",
+  "repo_url": "https://github.com/praw-dev/praw.git",
+  "pr_number": 2247,
+  "pr_url": "https://github.com/praw-dev/praw/pull/2247",
+  "base_sha": "ca62a423619f12141acf927d6bee6b176ce107db",
+  "language": "Python",
+  "licence": "BSD-2-Clause",
+  "target_files": [
+    "praw/objector.py"
+  ],
+  "metric": "objector__objectify_dict_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "praw/objector.py": [
+      "Objector._objectify_dict"
+    ]
+  },
+  "merged_pr_gain_x": 1.2771
+}

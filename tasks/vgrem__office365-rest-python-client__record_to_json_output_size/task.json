@@ -1,0 +1,24 @@
+{
+  "slug": "vgrem__office365-rest-python-client__record_to_json_output_size",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1073,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1073",
+  "base_sha": "8f55ba3a9903f426a35c2e33b977a7e2696bd91f",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/runtime/converters/json_file.py"
+  ],
+  "metric": "record_to_json_output_size_ratio",
+  "kind": "output_size",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/runtime/converters/json_file.py": [
+      "record_to_json"
+    ]
+  },
+  "merged_pr_gain_x": 1.6325
+}

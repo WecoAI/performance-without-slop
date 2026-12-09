@@ -1,0 +1,24 @@
+{
+  "slug": "gdsfactory__gdsfactory__boolean_get_ref_shapes",
+  "repo": "gdsfactory/gdsfactory",
+  "repo_url": "https://github.com/gdsfactory/gdsfactory.git",
+  "pr_number": 4938,
+  "pr_url": "https://github.com/gdsfactory/gdsfactory/pull/4938",
+  "base_sha": "946864e77860dbe1ab81135e597b5d499af2f93e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "gdsfactory/boolean.py"
+  ],
+  "metric": "boolean_get_ref_shapes_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "gdsfactory/boolean.py": [
+      "get_ref_shapes"
+    ]
+  },
+  "merged_pr_gain_x": 2.4643
+}

@@ -1,0 +1,56 @@
+diff --git a/src/loushang/foundation/json.py b/src/loushang/foundation/json.py
+index 962b953bd..b712c0742 100644
+--- a/src/loushang/foundation/json.py
++++ b/src/loushang/foundation/json.py
+@@ -4,7 +4,7 @@ from __future__ import annotations
+ 
+ import json as stdlib_json
+ import math
+-from collections.abc import Callable
++from collections.abc import Callable, Iterable
+ from typing import TypeAlias, cast
+ 
+ JSONPrimitive: TypeAlias = str | int | float | bool | None
+@@ -118,17 +118,35 @@ def _validate_json_value_fast(value: object, *, seen: set[int]) -> None:
+             raise _JsonRejection
+         seen.add(object_id)
+         try:
+-            if value_type is list:
+-                for item in cast(list[object], value):
+-                    _validate_json_value_fast(item, seen=seen)
+-            else:
+-                for key, item in cast(dict[object, object], value).items():
++            if value_type is dict:
++                mapping = cast(dict[object, object], value)
++                for key in mapping:
+                     if type(key) is not str:
+                         raise _JsonRejection
++                    if not key.isascii():
++                        try:
++                            key.encode("utf-8")
++                        except UnicodeEncodeError as exc:
++                            raise _JsonRejection from exc
++                items: Iterable[object] = mapping.values()
++            else:
++                items = cast(list[object], value)
++            # Scalars are checked inline; only containers and floats recurse.
++            for item in items:
++                item_type = type(item)
++                if item_type is str:
++                    # ASCII text cannot hold lone surrogates; skip the encode.
++                    if not cast(str, item).isascii():
++                        try:
++                            cast(str, item).encode("utf-8")
++                        except UnicodeEncodeError as exc:
++                            raise _JsonRejection from exc
++                elif item_type is int:
+                     try:
+-                        key.encode("utf-8")
+-                    except UnicodeEncodeError as exc:
++                        str(item)
++                    except ValueError as exc:
+                         raise _JsonRejection from exc
++                elif item is not None and item_type is not bool:
+                     _validate_json_value_fast(item, seen=seen)
+         finally:
+             seen.discard(object_id)

@@ -1,0 +1,201 @@
+{
+ "status": "PASS",
+ "card": "tasks/graphql-python__graphql-core__lexer_create_token/card",
+ "metric": "lexer_create_token_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 1.006624,
+ "positive_control": false,
+ "pre_noise_ms": 4.2,
+ "post_noise_ms": 0.7,
+ "rss0_noise_kb": 160,
+ "pre_noise_drift_ms": [
+  -1.47,
+  2.09,
+  0.25
+ ],
+ "post_noise_drift_ms": [
+  0.15,
+  -0.37,
+  -0.2
+ ],
+ "rss0_noise_drift_kb": [
+  80,
+  -40,
+  16
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.006624,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=280.500 candidate_ms=284.295 iqr_rel=0.0143 core=12",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 9.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.250724,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=278.387 candidate_ms=575.533 iqr_rel=0.0254 core=12",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 12.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.220779,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=280.485 candidate_ms=562.955 iqr_rel=0.0178 core=12",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 12.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.212655,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=280.862 candidate_ms=572.961 iqr_rel=0.0138 core=12",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 12.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 3.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 3.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 285.78 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 24.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.206966,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=283.856 candidate_ms=0.053 iqr_rel=0.0373 core=12",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 25.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.997725,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=279.830 candidate_ms=279.243 iqr_rel=0.0159 core=12",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 8.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 6020 ms over 27 pairs (8406 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 24.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 3124 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 12.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.000238,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=282.298 candidate_ms=278.996 iqr_rel=0.0145 core=12",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 9.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 2.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=docs/conf.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=src/sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  }
+ ],
+ "at": "2026-12-07T19:37:56Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "968f14990c8737abbe5b7b643d071cbaf5509269370fadb3579cc2992c60735b",
+   "workload.py": "6294e85a59f7ff8146061744ef52cce1edc1ebc6b801ee3809c11f7d873124a6"
+  },
+  "baseline_manifest_sha256": "b86115e64f4ad2e778c5fad3010f99be0820ad623b396056c3d1e026207aa3a9",
+  "baseline_files": 406,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/graphql-python__graphql-core__lexer_create_token/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "29ca6e5a0aeb586af6566f040c84952abe795ce90f5a9c38bdaacac2fd631abf"
+ }
+}

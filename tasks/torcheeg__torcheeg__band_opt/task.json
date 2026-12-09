@@ -1,0 +1,24 @@
+{
+  "slug": "torcheeg__torcheeg__band_opt",
+  "repo": "torcheeg/torcheeg",
+  "repo_url": "https://github.com/torcheeg/torcheeg.git",
+  "pr_number": 322,
+  "pr_url": "https://github.com/torcheeg/torcheeg/pull/322",
+  "base_sha": "776f28680d2d54f09bcd0d37e1d96669e4393e00",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "torcheeg/transforms/numpy/band.py"
+  ],
+  "metric": "band_opt_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "torcheeg/transforms/numpy/band.py": [
+      "BandSkewness.opt"
+    ]
+  },
+  "merged_pr_gain_x": 1.2372
+}

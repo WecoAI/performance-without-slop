@@ -1,0 +1,32 @@
+{
+  "slug": "oborchers__Fast_Sentence_Embeddings__reference_text_tokenize_fse_words",
+  "repo": "oborchers/Fast_Sentence_Embeddings",
+  "repo_url": "https://github.com/oborchers/Fast_Sentence_Embeddings.git",
+  "pr_number": 166,
+  "pr_url": "https://github.com/oborchers/Fast_Sentence_Embeddings/pull/166",
+  "base_sha": "84176528eaf6bdf17bec1c3fdd3230177c36ce70",
+  "language": "Python",
+  "licence": "GPL-3.0-only",
+  "target_files": [
+    "src/fse/_reference_text.py"
+  ],
+  "metric": "reference_text_tokenize_fse_words_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "SETUPTOOLS_SCM_PRETEND_VERSION=0.1.dev1 {python} setup.py build_ext --inplace",
+    "rm -rf build"
+  ],
+  "target_symbols": {
+    "src/fse/_reference_text.py": [
+      "tokenize_fse_words",
+      "simple_lower",
+      "_token_chars",
+      "_runs",
+      "_parts"
+    ]
+  },
+  "merged_pr_gain_x": 1.3949
+}

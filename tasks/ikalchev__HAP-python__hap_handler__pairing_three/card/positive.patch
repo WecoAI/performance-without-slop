@@ -1,0 +1,22 @@
+--- a/pyhap/util.py
++++ b/pyhap/util.py
+@@ -72,16 +72,9 @@
+     :return: ``long int`` in ``bytes`` format.
+     :rtype: bytes
+     """
+-    byteList = []
+-    x = 0
+-    off = 0
+-    while x != n:
+-        b = (n >> off) & 0xFF
+-        byteList.append(b)
+-        x = x | (b << off)
+-        off += 8
+-    byteList.reverse()
+-    return bytes(byteList)
++    # Retain the integer-operation validation before serializing in C.
++    value = n >> 0
++    return value.to_bytes((value.bit_length() + 7) // 8, "big")
+ 
+ 
+ def generate_mac():

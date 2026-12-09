@@ -1,0 +1,24 @@
+{
+  "slug": "vutran1710__PyrateLimiter__sqlite_bucket_SQLiteBucket__peek_timestamp",
+  "repo": "vutran1710/PyrateLimiter",
+  "repo_url": "https://github.com/vutran1710/PyrateLimiter.git",
+  "pr_number": 333,
+  "pr_url": "https://github.com/vutran1710/PyrateLimiter/pull/333",
+  "base_sha": "2bea783d5b1962758310db1497ee65c727b65761",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "pyrate_limiter/buckets/sqlite_bucket.py"
+  ],
+  "metric": "sqlite_bucket_sqlitebucket__peek_timestamp_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyrate_limiter/buckets/sqlite_bucket.py": [
+      "SQLiteBucket._peek_timestamp"
+    ]
+  },
+  "merged_pr_gain_x": 1.9759
+}

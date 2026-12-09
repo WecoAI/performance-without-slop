@@ -1,0 +1,24 @@
+{
+  "slug": "Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1",
+  "repo": "Tencent/AngelSlim",
+  "repo_url": "https://github.com/Tencent/AngelSlim.git",
+  "pr_number": 394,
+  "pr_url": "https://github.com/Tencent/AngelSlim/pull/394",
+  "base_sha": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "angelslim/compressor/quant/modules/mxfp4/mxfp4.py"
+  ],
+  "metric": "mxfp4_mxfp4_cast_to_e2m1_peak_memory_bytes",
+  "kind": "peak_memory_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "angelslim/compressor/quant/modules/mxfp4/mxfp4.py": [
+      "mxfp4_cast_to_e2m1"
+    ]
+  },
+  "merged_pr_gain_x": 9.5
+}

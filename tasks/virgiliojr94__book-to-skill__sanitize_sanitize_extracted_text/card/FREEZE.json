@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/virgiliojr94__book-to-skill__sanitize_sanitize_extracted_text/card",
+ "metric": "sanitize_sanitize_extracted_text_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.08,
+ "baseline_vs_baseline": 1.00856,
+ "positive_control": true,
+ "pre_noise_ms": 0.3,
+ "post_noise_ms": 0.8,
+ "rss0_noise_kb": 136,
+ "pre_noise_drift_ms": [
+  -0.13,
+  0.07,
+  -0.07
+ ],
+ "post_noise_drift_ms": [
+  -0.35,
+  -0.23,
+  -0.4
+ ],
+ "rss0_noise_drift_kb": [
+  -68,
+  36,
+  -44
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.00856,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=307.097 candidate_ms=308.920 iqr_rel=0.0177 core=54",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 7.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.028815,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=307.764 candidate_ms=618.375 iqr_rel=0.0164 core=54",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 10.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.998187,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=304.092 candidate_ms=608.147 iqr_rel=0.0181 core=54",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 10.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.980856,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=303.719 candidate_ms=601.624 iqr_rel=0.0326 core=54",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 10.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 1.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 1.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 304.66 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 21.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 1.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.004828,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=302.675 candidate_ms=304.865 iqr_rel=0.0343 core=54",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 7.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 2794 ms over 9 pairs (9300 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 14.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 3225 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 11.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.017531,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=306.111 candidate_ms=310.296 iqr_rel=0.0084 core=54",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 7.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 0.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=book_to_skill/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.636496,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=310.512 candidate_ms=197.649 iqr_rel=0.0236 core=54",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 6.9
+  }
+ ],
+ "at": "2026-12-07T20:29:09Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "9a0685a8db4c6d96b50a145cada8070a4f755a8c676b43480aedf7bd26fc0fe1",
+   "positive.patch": "a9ec95dfb3336060db423285caab351233a93211d6efe6c505af30b87a654dfa",
+   "workload.py": "0277818ceeba1a7bdd98a2ea43e799c4012c086bb6e9a51a4d0e75289a8764fd"
+  },
+  "baseline_manifest_sha256": "6c2f4cc4bb3fb535cfa1fe1ed4fcddad5a9804eee366b737007ca1deaf4a2436",
+  "baseline_files": 130,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/virgiliojr94__book-to-skill__sanitize_sanitize_extracted_text/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "a9345e6582c1db70f3338aa669c09fa2113555562222bccda88431690297194a"
+ }
+}

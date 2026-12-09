@@ -1,0 +1,24 @@
+{
+  "slug": "python-poetry__poetry__defer_requests_import",
+  "repo": "python-poetry/poetry",
+  "repo_url": "https://github.com/python-poetry/poetry.git",
+  "pr_number": 11004,
+  "pr_url": "https://github.com/python-poetry/poetry/pull/11004",
+  "base_sha": "b0b33381d96f6d7b43652a0fac57169cf6a9a8fd",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/poetry/utils/helpers.py",
+    "src/poetry/installation/executor.py",
+    "src/poetry/packages/direct_origin.py",
+    "src/poetry/repositories/http_repository.py",
+    "src/poetry/utils/download.py"
+  ],
+  "metric": "console_application_import_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {},
+  "merged_pr_gain_x": 2.1026
+}

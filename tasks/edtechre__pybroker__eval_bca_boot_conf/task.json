@@ -1,0 +1,29 @@
+{
+  "slug": "edtechre__pybroker__eval_bca_boot_conf",
+  "repo": "edtechre/pybroker",
+  "repo_url": "https://github.com/edtechre/pybroker.git",
+  "pr_number": 346,
+  "pr_url": "https://github.com/edtechre/pybroker/pull/346",
+  "base_sha": "01f11fdd42b76ef564a7f550c247a3dfce81330e",
+  "language": "Python",
+  "licence": "Apache-2.0 with Commons Clause",
+  "target_files": [
+    "src/pybroker/eval.py"
+  ],
+  "metric": "eval_bca_boot_conf_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/pybroker/eval.py": [
+      "bca_boot_conf",
+      "_bca_boot_conf_sharpe",
+      "_fill_bootstrap_row",
+      "_jackknife_sharpe",
+      "_bca_intervals_from_boot",
+      "_bca_clamp"
+    ]
+  },
+  "merged_pr_gain_x": 3.468
+}

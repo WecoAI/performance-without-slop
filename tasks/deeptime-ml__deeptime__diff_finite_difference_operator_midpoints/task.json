@@ -1,0 +1,30 @@
+{
+  "slug": "deeptime-ml__deeptime__diff_finite_difference_operator_midpoints",
+  "repo": "deeptime-ml/deeptime",
+  "repo_url": "https://github.com/deeptime-ml/deeptime.git",
+  "pr_number": 339,
+  "pr_url": "https://github.com/deeptime-ml/deeptime/pull/339",
+  "base_sha": "ab34cae2066e127f77a665341ce61974bb5bc606",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "src/deeptime/util/diff.py"
+  ],
+  "metric": "diff_finite_difference_operator_midpoints_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{uv} build -q --wheel --python {python} -o .pb_wheel",
+    "{python} -c \"import glob, os, zipfile; z = zipfile.ZipFile(glob.glob('.pb_wheel/*.whl')[0]); [z.extract(n, 'src') for n in z.namelist() if '.dist-info/' not in n and not os.path.exists(os.path.join('src', n))]\"",
+    "rm -rf .pb_wheel build"
+  ],
+  "target_symbols": {
+    "src/deeptime/util/diff.py": [
+      "finite_difference_operator_midpoints",
+      "finite_difference_coefficients"
+    ]
+  },
+  "merged_pr_gain_x": 13.8889
+}

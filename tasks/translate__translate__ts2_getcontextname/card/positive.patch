@@ -1,0 +1,21 @@
+diff --git a/translate/storage/ts2.py b/translate/storage/ts2.py
+index abb2ff3..3ffadad 100644
+--- a/translate/storage/ts2.py
++++ b/translate/storage/ts2.py
+@@ -287,10 +287,12 @@ class tsunit(lisa.LISAunit):
+             if self._context:
+                 return self._context
+             return None
+-        context = parent.find("name")
+-        if context is None:
+-            return None
+-        return context.text
++        # Element.find() looks ahead for further matches, which walks every
++        # message in the context; <name> is normally the first child.
++        for child in parent:
++            if child.tag == "name":
++                return child.text
++        return None
+ 
+     def setcontext(self, value) -> None:  # ty:ignore[invalid-method-override]
+         self._invalidate_store_indexes()

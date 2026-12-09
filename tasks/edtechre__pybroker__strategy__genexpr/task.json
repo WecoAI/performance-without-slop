@@ -1,0 +1,25 @@
+{
+  "slug": "edtechre__pybroker__strategy__genexpr",
+  "repo": "edtechre/pybroker",
+  "repo_url": "https://github.com/edtechre/pybroker.git",
+  "pr_number": 353,
+  "pr_url": "https://github.com/edtechre/pybroker/pull/353",
+  "base_sha": "01f11fdd42b76ef564a7f550c247a3dfce81330e",
+  "language": "Python",
+  "licence": "Apache-2.0 with Commons Clause",
+  "target_files": [
+    "src/pybroker/strategy.py"
+  ],
+  "metric": "strategy__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/pybroker/strategy.py": [
+      "_date_to_active_syms",
+      "BacktestMixin"
+    ]
+  },
+  "merged_pr_gain_x": 1.439
+}

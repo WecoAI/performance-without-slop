@@ -1,0 +1,15 @@
+--- a/gdsfactory/serialization.py
++++ b/gdsfactory/serialization.py
+@@ -94,6 +94,12 @@
+         serialize_function_as_dict: serialize function as dict. False serializes as string.
+         serialization_max_digits: maximum number of digits for float serialization.
+     """
++    value_type = type(value)
++    if value_type is str and value.isascii():
++        return value
++    if value_type is int or value_type is bool or value is None:
++        return value
++
+     from gdsfactory.cross_section import CrossSection
+     from gdsfactory.path import Path
+ 

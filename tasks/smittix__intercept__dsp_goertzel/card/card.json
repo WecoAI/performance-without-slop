@@ -1,0 +1,33 @@
+{
+ "slug": "smittix__intercept__dsp_goertzel",
+ "repo": "smittix/intercept",
+ "base_sha": "0263db57c159b58838a9325654087067e7d4d3b1",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/smittix__intercept__dsp_goertzel/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__dsp_goertzel/bin/python",
+ "metric": "dsp_goertzel_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "utils/sstv/dsp.py"
+ ],
+ "target_symbols": {
+  "utils/sstv/dsp.py": [
+   "goertzel"
+  ]
+ },
+ "pairs": 9,
+ "reps": 2,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 1e-09,
+ "atol": 1e-06,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

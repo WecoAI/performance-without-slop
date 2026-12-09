@@ -1,0 +1,13 @@
+diff --git a/utils/sstv/dsp.py b/utils/sstv/dsp.py
+index e37dff1a..8f381591 100644
+--- a/utils/sstv/dsp.py
++++ b/utils/sstv/dsp.py
+@@ -47,7 +47,7 @@ def goertzel(samples: np.ndarray, target_freq: float, sample_rate: int = SAMPLE_
+     s1 = 0.0
+     s2 = 0.0
+ 
+-    for sample in samples:
++    for sample in samples.tolist():
+         s0 = sample + coeff * s1 - s2
+         s2 = s1
+         s1 = s0

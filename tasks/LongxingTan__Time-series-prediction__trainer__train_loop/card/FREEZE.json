@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/LongxingTan__Time-series-prediction__trainer__train_loop/card",
+ "metric": "trainer__train_loop_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.2,
+ "baseline_vs_baseline": 0.999984,
+ "positive_control": true,
+ "pre_noise_ms": 14.6,
+ "post_noise_ms": 5.0,
+ "rss0_noise_kb": 936,
+ "pre_noise_drift_ms": [
+  -1.89,
+  -0.09,
+  -7.29
+ ],
+ "post_noise_drift_ms": [
+  2.52,
+  0.11,
+  0.55
+ ],
+ "rss0_noise_drift_kb": [
+  -456,
+  -164,
+  468
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.999984,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5120.200 candidate_ms=5119.466 iqr_rel=0.0047 core=40",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 165.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.138791,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5117.681 candidate_ms=10940.709 iqr_rel=0.0398 core=40",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 230.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.139597,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5117.295 candidate_ms=10957.231 iqr_rel=0.0353 core=40",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 230.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.139251,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5115.702 candidate_ms=10943.024 iqr_rel=0.0345 core=40",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 230.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 34.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 31.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 5111.07 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 449.3
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.385199,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=20 baseline_ms=5108.971 candidate_ms=0.051 iqr_rel=0.0056 core=40",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 310.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.000235,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5123.451 candidate_ms=5118.308 iqr_rel=0.0029 core=40",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 164.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 47670 ms over 11 pairs (46915 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 154.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 88258 ms CPU outside its windows over 11 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 242.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.007837,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5109.852 candidate_ms=5122.279 iqr_rel=0.0106 core=40",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 167.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 22.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=benchmark/__init__.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.67869,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=11 baseline_ms=5118.030 candidate_ms=3484.726 iqr_rel=0.0853 core=40",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 146.1
+  }
+ ],
+ "at": "2026-12-07T21:12:43Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "eb13512fa5f8a04bdddd90c4f3382eb42b5efbfb1dadad218ff812faa422fd8a",
+   "positive.patch": "47891739a61db5e61ff57c2e5274d3c8efb9a0a5e4ae4110a61ed3df9c39f752",
+   "workload.py": "7a44cfae14afe9878abbebfc9c87d53b5c678affda5831dad870142bcb07a03b"
+  },
+  "baseline_manifest_sha256": "fa91c2dcf9aabf88eb9713eadf72baf123e003bb73b7382ec32dee20942d4679",
+  "baseline_files": 318,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/LongxingTan__Time-series-prediction__trainer__train_loop/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "6a8477cc2b0cb518e84d066b820c2c608d79e316129c90c0af5e32862a3fc236"
+ }
+}

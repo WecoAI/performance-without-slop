@@ -1,0 +1,29 @@
+{
+  "slug": "omicverse__omicverse__perturb__run_sctenifoldknk",
+  "repo": "omicverse/omicverse",
+  "repo_url": "https://github.com/omicverse/omicverse.git",
+  "pr_number": 1023,
+  "pr_url": "https://github.com/omicverse/omicverse/pull/1023",
+  "base_sha": "10a595cb226e681f8386b0e66a94f2faa652fdd2",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "omicverse/single/_perturb.py"
+  ],
+  "metric": "perturb__run_sctenifoldknk_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "omicverse/single/_perturb.py": [
+      "_run_sctenifoldknk",
+      "_tensor_to_graph",
+      "_diff_grn",
+      "_delta_from_grn",
+      "_apply_perturbation_to_graph",
+      "_expression_matrix"
+    ]
+  },
+  "merged_pr_gain_x": 1.32
+}

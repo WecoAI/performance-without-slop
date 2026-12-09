@@ -1,0 +1,31 @@
+{
+ "slug": "dongrixinyu__JioNLP__dictionary_loader_china_location_loader",
+ "repo": "dongrixinyu/JioNLP",
+ "base_sha": "13de3f2fdad7d6deacfedd559674b6bfa1fc508b",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/dongrixinyu__JioNLP__dictionary_loader_china_location_loader/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/dongrixinyu__JioNLP__dictionary_loader_china_location_loader/bin/python",
+ "metric": "dictionary_loader_china_location_loader_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "jionlp/dictionary/dictionary_loader.py"
+ ],
+ "target_symbols": {
+  "jionlp/dictionary/dictionary_loader.py": [
+   "china_location_loader"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "generative-computing__mellea__schema_converter__genexpr",
+  "repo": "generative-computing/mellea",
+  "repo_url": "https://github.com/generative-computing/mellea.git",
+  "pr_number": 1823,
+  "pr_url": "https://github.com/generative-computing/mellea/pull/1823",
+  "base_sha": "d7ce5c849e12625ada838fbce413d52ee79b995b",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "cli/serve/schema_converter.py"
+  ],
+  "metric": "schema_converter__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "cli/serve/schema_converter.py": [
+      "json_schema_to_pydantic"
+    ]
+  },
+  "merged_pr_gain_x": 4.2863
+}

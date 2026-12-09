@@ -1,0 +1,25 @@
+{
+  "slug": "YusufB5__ASCILINE__ascii_video_player2_convert_diff",
+  "repo": "YusufB5/ASCILINE",
+  "repo_url": "https://github.com/YusufB5/ASCILINE.git",
+  "pr_number": 83,
+  "pr_url": "https://github.com/YusufB5/ASCILINE/pull/83",
+  "base_sha": "e8a5517ba6b6b7f67ac0725c458574fa7d39b34e",
+  "language": "Python",
+  "licence": "AGPL-3.0-or-later AND MIT",
+  "target_files": [
+    "ascii_video_player2.py"
+  ],
+  "metric": "ascii_video_player2_convert_diff_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "medium",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "ascii_video_player2.py": [
+      "HalfBlockMapper.convert_diff"
+    ]
+  },
+  "merged_pr_gain_x": 1.883
+}

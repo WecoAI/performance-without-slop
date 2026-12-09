@@ -1,0 +1,15 @@
+--- a/GPy/likelihoods/gaussian.py
++++ b/GPy/likelihoods/gaussian.py
+@@ -323,10 +323,9 @@
+         """
+         orig_shape = gp.shape
+         gp = gp.flatten()
+-        # orig_shape = gp.shape
+-        gp = gp.flatten()
++        scale = np.sqrt(self.variance)
+         Ysim = np.array(
+-            [np.random.normal(self.gp_link.transf(gpj), scale=np.sqrt(self.variance), size=1) for gpj in gp]
++            [np.random.normal(self.gp_link.transf(gpj), scale=scale, size=1) for gpj in gp]
+         )
+         return Ysim.reshape(orig_shape)
+ 

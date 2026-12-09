@@ -1,0 +1,28 @@
+{
+  "slug": "graphql-python__graphql-core__lexer_create_token",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 307,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/307",
+  "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/language/lexer.py",
+    "src/graphql/language/ast.py"
+  ],
+  "metric": "lexer_create_token_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/language/lexer.py": [
+      "*"
+    ],
+    "src/graphql/language/ast.py": [
+      "Token.__init__"
+    ]
+  },
+  "merged_pr_gain_x": 1.079
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "gdsfactory__gdsfactory__write_labels_find_labels",
+  "repo": "gdsfactory/gdsfactory",
+  "repo_url": "https://github.com/gdsfactory/gdsfactory.git",
+  "pr_number": 4921,
+  "pr_url": "https://github.com/gdsfactory/gdsfactory/pull/4921",
+  "base_sha": "5970b5b214e1e71149c03f9b2526f990cae06f2c",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "gdsfactory/labels/write_labels.py"
+  ],
+  "metric": "write_labels_find_labels_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "gdsfactory/labels/write_labels.py": [
+      "find_labels"
+    ]
+  },
+  "merged_pr_gain_x": 1.351
+}

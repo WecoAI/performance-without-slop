@@ -1,0 +1,24 @@
+{
+  "slug": "JordiCorbilla__stock-prediction-deep-neural-learning__icaif_enhanced_features",
+  "repo": "JordiCorbilla/stock-prediction-deep-neural-learning",
+  "repo_url": "https://github.com/JordiCorbilla/stock-prediction-deep-neural-learning.git",
+  "pr_number": 29,
+  "pr_url": "https://github.com/JordiCorbilla/stock-prediction-deep-neural-learning/pull/29",
+  "base_sha": "6f1dffaecd46677b2250e18437c30a19e487e871",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "quant_forecast_lab/icaif.py"
+  ],
+  "metric": "icaif_enhanced_features_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "quant_forecast_lab/icaif.py": [
+      "enhanced_features"
+    ]
+  },
+  "merged_pr_gain_x": 7.077
+}

@@ -1,0 +1,105 @@
+{
+ "status": "PASS",
+ "score": 147324928.0,
+ "baseline_score": 147324928.0,
+ "candidate_score": 147324928.0,
+ "delta": 0.0,
+ "rel_improve": 0.0,
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "split": "dev",
+ "iqr_rel": 0.0,
+ "changed_files": [],
+ "baseline_ms": 26279.720962,
+ "candidate_ms": 25753.812798,
+ "kind": "peak_memory_bytes",
+ "pairs": 3,
+ "bench_core": 36,
+ "oracle_core": 37,
+ "samples": [
+  {
+   "seed": 822355285,
+   "split": "dev",
+   "A": {
+    "wall_ms": 26279.720962,
+    "post_ms": 2.643451,
+    "cpu_ms": 26270.0,
+    "peak_kb": 101924,
+    "hwm_kb": 201540,
+    "hwm_after_ran_kb": 200800,
+    "hwm_sampled_kb": 201540,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 104370176.0
+   },
+   "B": {
+    "wall_ms": 25753.812798,
+    "post_ms": 2.541451,
+    "cpu_ms": 25750.0,
+    "peak_kb": 101928,
+    "hwm_kb": 201556,
+    "hwm_after_ran_kb": 200984,
+    "hwm_sampled_kb": 201556,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 104374272.0
+   }
+  },
+  {
+   "seed": 407134384,
+   "split": "dev",
+   "B": {
+    "wall_ms": 25396.469167,
+    "post_ms": 2.35515,
+    "cpu_ms": 25390.0,
+    "peak_kb": 47276,
+    "hwm_kb": 201688,
+    "hwm_after_ran_kb": 200916,
+    "hwm_sampled_kb": 201688,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 48410624.0
+   },
+   "A": {
+    "wall_ms": 26506.507856,
+    "post_ms": 2.495502,
+    "cpu_ms": 26510.0,
+    "peak_kb": 47072,
+    "hwm_kb": 201672,
+    "hwm_after_ran_kb": 200904,
+    "hwm_sampled_kb": 201672,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 48201728.0
+   }
+  },
+  {
+   "seed": 514074599,
+   "split": "dev",
+   "A": {
+    "wall_ms": 25987.874482,
+    "post_ms": 2.180709,
+    "cpu_ms": 25720.0,
+    "peak_kb": 28488,
+    "hwm_kb": 201676,
+    "hwm_after_ran_kb": 201124,
+    "hwm_sampled_kb": 201676,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 29171712.0
+   },
+   "B": {
+    "wall_ms": 26237.526658,
+    "post_ms": 2.31145,
+    "cpu_ms": 26229.999999999996,
+    "peak_kb": 27700,
+    "hwm_kb": 215048,
+    "hwm_after_ran_kb": 214544,
+    "hwm_sampled_kb": 215048,
+    "peak_alloc_bytes": 0,
+    "metric": 147324928.0,
+    "vmhwm_rise_bytes": 28364800.0
+   }
+  }
+ ]
+}

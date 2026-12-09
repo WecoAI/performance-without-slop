@@ -1,0 +1,24 @@
+{
+  "slug": "lululu811__zettaranc-skill__brick_calculate_brick_value",
+  "repo": "lululu811/zettaranc-skill",
+  "repo_url": "https://github.com/lululu811/zettaranc-skill.git",
+  "pr_number": 36,
+  "pr_url": "https://github.com/lululu811/zettaranc-skill/pull/36",
+  "base_sha": "338c2b3e203f906705556b1de3e0a932d8cfa0b7",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "modules/indicators/price_patterns/brick.py"
+  ],
+  "metric": "brick_calculate_brick_value_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "modules/indicators/price_patterns/brick.py": [
+      "calculate_brick_value"
+    ]
+  },
+  "merged_pr_gain_x": 2.2826
+}

@@ -1,0 +1,18 @@
+cache/
+runs/
+changes/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+harbor-tasks*/
+jobs/
+# output of the README examples
+try/
+one/
+my-prompts/
+runs.csv

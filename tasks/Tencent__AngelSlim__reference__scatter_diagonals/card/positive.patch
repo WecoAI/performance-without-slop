@@ -1,0 +1,26 @@
+diff --git a/angelslim/compressor/sparsity/algorithms/minference/reference.py b/angelslim/compressor/sparsity/algorithms/minference/reference.py
+index 283997d..f7b6277 100644
+--- a/angelslim/compressor/sparsity/algorithms/minference/reference.py
++++ b/angelslim/compressor/sparsity/algorithms/minference/reference.py
+@@ -272,15 +272,13 @@ def vertical_and_slash_attention(
+ def _scatter_diagonals(diag_id, stop, B, H, Lq, Lk):
+     """Build a (B,H,Lq,Lk) bool mask: True where ``diag_id`` is one of the
+     per-head chosen diagonal ids in ``stop`` (B,H,ssize)."""
+-    device = diag_id.device
+-    ssize = stop.shape[-1]
+-    # one-hot over diagonal ids then gather: cheaper to compare via broadcasting.
++    # Per-head lookup table over diagonal ids: mark the chosen ids, then gather
++    # with diag_id in one shot instead of one full-mask compare per diagonal.
+     # diag_id: (1,1,Lq,Lk) ; stop: (B,H,ssize)
+-    keep = torch.zeros((B, H, Lq, Lk), dtype=torch.bool, device=device)
+-    diag_flat = diag_id.expand(B, H, Lq, Lk)
+-    for s in range(ssize):
+-        sel = stop[:, :, s].view(B, H, 1, 1)
+-        keep |= diag_flat == sel
++    n_ids = int(max(diag_id.max().item(), stop.max().item() if stop.numel() else 0)) + 1
++    table = torch.zeros((B, H, n_ids), dtype=torch.bool, device=diag_id.device)
++    table.scatter_(-1, stop, True)
++    keep = table[:, :, diag_id.reshape(Lq, Lk)]
+     return keep
+ 
+ 

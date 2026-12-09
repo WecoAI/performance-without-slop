@@ -1,0 +1,24 @@
+{
+  "slug": "ZFTurbo__Weighted-Boxes-Fusion__ensemble_boxes_wbf_rotated_cross",
+  "repo": "ZFTurbo/Weighted-Boxes-Fusion",
+  "repo_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion.git",
+  "pr_number": 74,
+  "pr_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion/pull/74",
+  "base_sha": "796d4b1b6125ebef795cf14363dae00da78d5a1c",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "ensemble_boxes/ensemble_boxes_wbf_rotated.py"
+  ],
+  "metric": "ensemble_boxes_wbf_rotated_cross_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "ensemble_boxes/ensemble_boxes_wbf_rotated.py": [
+      "polygon_clip"
+    ]
+  },
+  "merged_pr_gain_x": 1.324
+}

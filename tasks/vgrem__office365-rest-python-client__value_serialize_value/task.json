@@ -1,0 +1,24 @@
+{
+  "slug": "vgrem__office365-rest-python-client__value_serialize_value",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1069,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1069",
+  "base_sha": "5b7698399e7998db4f060ed7bf502c7822bf40bb",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/runtime/converters/value.py"
+  ],
+  "metric": "value_serialize_value_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/runtime/converters/value.py": [
+      "serialize_value"
+    ]
+  },
+  "merged_pr_gain_x": 3.035
+}

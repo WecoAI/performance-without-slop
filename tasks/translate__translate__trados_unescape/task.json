@@ -1,0 +1,24 @@
+{
+  "slug": "translate__translate__trados_unescape",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6731,
+  "pr_url": "https://github.com/translate/translate/pull/6731",
+  "base_sha": "71a4795a61f520c4f956fe610acb44683c758bc8",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/storage/trados.py"
+  ],
+  "metric": "trados_unescape_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/storage/trados.py": [
+      "unescape"
+    ]
+  },
+  "merged_pr_gain_x": 1.213
+}

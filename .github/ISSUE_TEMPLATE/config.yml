@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/WecoAI/performance-without-slop/blob/main/SECURITY.md
+    about: A way out of a sandbox or a way to forge a score is reported privately, not in an issue.
+  - name: Send us your project
+    url: https://github.com/WecoAI/performance-without-slop/blob/main/CONTRIBUTING.md#if-you-maintain-an-open-source-project
+    about: Maintainers can send their project's link to contact@weco.ai and we will try our pipeline on it.

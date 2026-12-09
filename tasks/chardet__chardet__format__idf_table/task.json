@@ -1,0 +1,27 @@
+{
+  "slug": "chardet__chardet__format__idf_table",
+  "repo": "chardet/chardet",
+  "repo_url": "https://github.com/chardet/chardet.git",
+  "pr_number": 415,
+  "pr_url": "https://github.com/chardet/chardet/pull/415",
+  "base_sha": "865f09baa68378850af723db73707fb1bf3e084d",
+  "language": "Python",
+  "licence": "0BSD",
+  "target_files": [
+    "src/chardet/models/_format.py"
+  ],
+  "metric": "format__idf_table_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "printf \"__version__ = version = '0.1.dev1+g865f09baa'\\n\" > src/chardet/_version.py"
+  ],
+  "target_symbols": {
+    "src/chardet/models/_format.py": [
+      "_idf_table"
+    ]
+  },
+  "merged_pr_gain_x": 1.7292
+}

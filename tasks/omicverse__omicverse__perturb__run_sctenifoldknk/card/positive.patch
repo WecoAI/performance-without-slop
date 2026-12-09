@@ -1,0 +1,36 @@
+diff --git a/omicverse/single/_perturb.py b/omicverse/single/_perturb.py
+index 0e882bf..ca05e9c 100644
+--- a/omicverse/single/_perturb.py
++++ b/omicverse/single/_perturb.py
+@@ -2152,13 +2152,14 @@ def _tensor_to_graph(tensor, *, gene_names: Iterable[str]):
+     else:
+         thresh = abs_arr.max() / 200.0
+     rows, cols = np.where(abs_arr > thresh)
++    off_diag = rows != cols
++    rows, cols = rows[off_diag], cols[off_diag]
+     G = nx.DiGraph()
+-    for g in genes:
+-        G.add_node(g)
+-    for r, c in zip(rows.tolist(), cols.tolist()):
+-        if r == c:
+-            continue
+-        G.add_edge(genes[r], genes[c], weight=float(arr[r, c]))
++    G.add_nodes_from(genes)
++    G.add_weighted_edges_from(
++        (genes[r], genes[c], w)
++        for r, c, w in zip(rows.tolist(), cols.tolist(), arr[rows, cols].astype(float).tolist())
++    )
+     return G
+ 
+ 
+@@ -2310,8 +2311,8 @@ def _delta_from_grn(grn_base, grn_pert, *, targets, mode, fold_change) -> pd.Dat
+     all_nodes = sorted(set(grn_base.nodes) | set(grn_pert.nodes))
+     rows = []
+     for g in all_nodes:
+-        in_b = sum(float(d.get("weight", 1.0)) for _, _, d in grn_base.in_edges(g, data=True))
+-        in_p = sum(float(d.get("weight", 1.0)) for _, _, d in grn_pert.in_edges(g, data=True))
++        in_b = sum(float(d.get("weight", 1.0)) for d in grn_base.pred[g].values()) if g in grn_base else 0
++        in_p = sum(float(d.get("weight", 1.0)) for d in grn_pert.pred[g].values()) if g in grn_pert else 0
+         delta = in_p - in_b
+         log2_fc = np.log2((in_p + 1e-6) / (in_b + 1e-6))
+         rows.append((g, in_b, in_p, delta, log2_fc))

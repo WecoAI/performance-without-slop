@@ -1,0 +1,24 @@
+{
+  "slug": "bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes",
+  "repo": "bojieli/ai-agent-book",
+  "repo_url": "https://github.com/bojieli/ai-agent-book.git",
+  "pr_number": 1217,
+  "pr_url": "https://github.com/bojieli/ai-agent-book/pull/1217",
+  "base_sha": "dbc046eb896ac4e39aa19c7774c8bf49583b89a6",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "chapter3/sparse-embedding/bm25_engine.py"
+  ],
+  "metric": "bm25_engine_textprocessor_tokenize_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "chapter3/sparse-embedding/bm25_engine.py": [
+      "TextProcessor.tokenize"
+    ]
+  },
+  "merged_pr_gain_x": 10.9907
+}

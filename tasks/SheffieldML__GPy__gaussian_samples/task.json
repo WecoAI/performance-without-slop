@@ -1,0 +1,29 @@
+{
+  "slug": "SheffieldML__GPy__gaussian_samples",
+  "repo": "SheffieldML/GPy",
+  "repo_url": "https://github.com/SheffieldML/GPy.git",
+  "pr_number": 1272,
+  "pr_url": "https://github.com/SheffieldML/GPy/pull/1272",
+  "base_sha": "dc38124abf746b98a61a9b65ca06033193dc2eb8",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "GPy/likelihoods/gaussian.py"
+  ],
+  "metric": "gaussian_samples_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{uv} build -q --wheel --python {python} -o .pb_wheel",
+    "{python} -c \"import glob, os, zipfile; z = zipfile.ZipFile(glob.glob('.pb_wheel/*.whl')[0]); [z.extract(n, '.') for n in z.namelist() if '.dist-info/' not in n and not os.path.exists(os.path.join('.', n))]\"",
+    "rm -rf .pb_wheel build/lib.*"
+  ],
+  "target_symbols": {
+    "GPy/likelihoods/gaussian.py": [
+      "Gaussian.samples"
+    ]
+  },
+  "merged_pr_gain_x": 80.103
+}

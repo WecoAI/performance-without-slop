@@ -1,0 +1,11 @@
+--- a/src/chardet/models/_format.py
++++ b/src/chardet/models/_format.py
+@@ -280,6 +280,8 @@
+     in no model score 1 (unknown, neutral).
+     """
+     num_models = len(models)
++    if num_models == 0:
++        return b"\x01" * 65536
+     doc_freq = [0] * 65536
+     for bigrams in models.values():
+         for b1, b2 in bigrams:

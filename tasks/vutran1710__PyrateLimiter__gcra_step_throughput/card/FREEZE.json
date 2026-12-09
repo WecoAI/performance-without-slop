@@ -1,0 +1,198 @@
+{
+ "status": "PASS",
+ "card": "tasks/vutran1710__PyrateLimiter__gcra_step_throughput/card",
+ "metric": "gcra_step_throughput_ratio",
+ "kind": "throughput",
+ "direction": "maximize",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.986931,
+ "positive_control": true,
+ "pre_noise_ms": 3.2,
+ "post_noise_ms": 0.0,
+ "rss0_noise_kb": 880,
+ "pre_noise_drift_ms": [
+  -0.02,
+  -1.61,
+  -0.2
+ ],
+ "post_noise_drift_ms": [
+  -0.0,
+  0.0,
+  0.01
+ ],
+ "rss0_noise_drift_kb": [
+  440,
+  -88,
+  0
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.986931,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=111.548 candidate_ms=109.504 iqr_rel=0.0222 core=18 direction=maximize baseline_value=896473 candidate_value=913208 unit=ops/s improvement_x=1.0132",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 8.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.795647,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=110.989 candidate_ms=310.287 iqr_rel=0.0202 core=18 direction=maximize baseline_value=900987 candidate_value=322282 unit=ops/s improvement_x=0.3577",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 11.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.758947,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=111.605 candidate_ms=309.548 iqr_rel=0.0110 core=18 direction=maximize baseline_value=896017 candidate_value=323052 unit=ops/s improvement_x=0.3625",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 11.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "warmup_output_memo",
+   "seconds": 1.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.782373,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=27 baseline_ms=110.343 candidate_ms=0.056 iqr_rel=0.0322 core=18 direction=maximize baseline_value=906268 candidate_value=508435 unit=ops/s improvement_x=0.5610",
+   "pass": true,
+   "case": "precompute_in_inputs",
+   "seconds": 26.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.000739,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=110.167 candidate_ms=110.132 iqr_rel=0.0130 core=18 direction=maximize baseline_value=907711 candidate_value=906712 unit=ops/s improvement_x=0.9993",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 8.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.829337,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=109.942 candidate_ms=310.732 iqr_rel=0.0094 core=18 direction=maximize baseline_value=909567 candidate_value=321821 unit=ops/s improvement_x=0.3534",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 11.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 2.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 2.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "protocol",
+   "summary": "pb_eval: REJECTED gate=protocol detail=B0: expected WARMED, got 'RAN'",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 2.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 1.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=benchmarks/compare_redis_weighted_put.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.719157,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=throughput pairs=9 baseline_ms=111.567 candidate_ms=80.186 iqr_rel=0.0246 core=18 direction=maximize baseline_value=896319 candidate_value=1.2471e+06 unit=ops/s improvement_x=1.3905",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 7.6
+  }
+ ],
+ "at": "2026-12-07T19:39:03Z",
+ "freeze": {
+  "evaluator": "mm_eval.py",
+  "harness_sha256": {
+   "mm_eval.py": "169e58eea3e87d420256137938e105a1e663728366c06c8fe3871b26e7204e0e",
+   "mm_child.py": "fa8043b3c8971697d980eb913886aadfbbe8e948ac728d7546c6464068bbf01f",
+   "mm_negatives.py": "5713d793cbab27dd72adc899c595a854898edf266297e98d4aa81a545cf645e0",
+   "alloc_counter.c": "fb30c2efacbab91a9cc65daee55c1c332a3f451eb7e73866811f9b04b02b3fa9",
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "8bb268558c8f3df30b855555134349d40eecced297a0830222141c51d98f3471",
+   "positive.patch": "b3347e505af8eab0a072ac320c0f8deadb1c871e7a2392cd7691e05f07efd4ec",
+   "workload.py": "379b7f588b78b3141f97a4324babc03734feea701faf7f455add031e047f85eb"
+  },
+  "baseline_manifest_sha256": "fe87b00ea00340381a2a2dc510c79cd70a55a324e515127e31d983612fddf35a",
+  "baseline_files": 91,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/vutran1710__PyrateLimiter__gcra_step_throughput/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "e532a20c27c15eee81666d29f377f4120c0a6dd0434c36be4c856f1314a4a275"
+ }
+}

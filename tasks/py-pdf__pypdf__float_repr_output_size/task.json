@@ -1,0 +1,24 @@
+{
+  "slug": "py-pdf__pypdf__float_repr_output_size",
+  "repo": "py-pdf/pypdf",
+  "repo_url": "https://github.com/py-pdf/pypdf.git",
+  "pr_number": 2213,
+  "pr_url": "https://github.com/py-pdf/pypdf/pull/2213",
+  "base_sha": "0a73b1d27797e5dfc098153d0848cb98429ae66b",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "pypdf/generic/_base.py"
+  ],
+  "metric": "float_repr_output_size_ratio",
+  "kind": "output_size",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pypdf/generic/_base.py": [
+      "FloatObject.myrepr"
+    ]
+  },
+  "merged_pr_gain_x": 1.5894
+}

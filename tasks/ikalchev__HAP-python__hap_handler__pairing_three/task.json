@@ -1,0 +1,28 @@
+{
+  "slug": "ikalchev__HAP-python__hap_handler__pairing_three",
+  "repo": "ikalchev/HAP-python",
+  "repo_url": "https://github.com/ikalchev/HAP-python.git",
+  "pr_number": 505,
+  "pr_url": "https://github.com/ikalchev/HAP-python/pull/505",
+  "base_sha": "b3a1a8788210fab11adf7c8520ac0f00cd532f4d",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "pyhap/hap_handler.py",
+    "pyhap/util.py"
+  ],
+  "metric": "hap_handler__pairing_three_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyhap/hap_handler.py": [
+      "HAPServerHandler._pairing_three"
+    ],
+    "pyhap/util.py": [
+      "long_to_bytes"
+    ]
+  },
+  "merged_pr_gain_x": 1.1833
+}

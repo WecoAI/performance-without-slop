@@ -1,0 +1,24 @@
+{
+  "slug": "ashuttl__linecast__png__unfilter_paeth",
+  "repo": "ashuttl/linecast",
+  "repo_url": "https://github.com/ashuttl/linecast.git",
+  "pr_number": 150,
+  "pr_url": "https://github.com/ashuttl/linecast/pull/150",
+  "base_sha": "e3a9c7369bab51330bee21aa98c8cb195bc05939",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/linecast/_png.py"
+  ],
+  "metric": "png__unfilter_paeth_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/linecast/_png.py": [
+      "_unfilter_paeth"
+    ]
+  },
+  "merged_pr_gain_x": 1.358
+}

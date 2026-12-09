@@ -1,0 +1,31 @@
+diff --git a/omicverse/es/_aucell.py b/omicverse/es/_aucell.py
+index 690eccf..e7340d2 100644
+--- a/omicverse/es/_aucell.py
++++ b/omicverse/es/_aucell.py
+@@ -72,13 +72,19 @@ def _func_aucell(
+     nsrc = starts.size
+     n_up = _validate_n_up(nvar, n_up)
+     es = np.zeros(shape=(nobs, nsrc))
+-    for i in tqdm(range(mat.shape[0]), disable=not verbose):
+-        if isinstance(mat, sps.csr_matrix):
+-            row = mat[i].toarray()[0]
+-        else:
+-            row = mat[i]
+-        row = sts.rankdata(a=-row, method="ordinal")
+-        es[i] = _auc(row=row, cnct=cnct, starts=starts, offsets=offsets, n_up=n_up, nsrc=nsrc)
++    # Rank cells in blocks: a stable argsort of -x gives the same ordinal
++    # ranks as ``scipy.stats.rankdata(-x, method="ordinal")``.
++    bsize = max(1, 2**20 // max(nvar, 1))
++    pos = np.arange(1, nvar + 1, dtype=np.float64)
++    for srt in tqdm(range(0, nobs, bsize), disable=not verbose):
++        bmat = mat[srt : srt + bsize]
++        if isinstance(bmat, sps.csr_matrix):
++            bmat = bmat.toarray()
++        order = np.argsort(-np.asarray(bmat), axis=1, kind="stable")
++        ranks = np.empty(order.shape, dtype=np.float64)
++        np.put_along_axis(ranks, order, pos[None, :], axis=1)
++        for k in range(ranks.shape[0]):
++            es[srt + k] = _auc(row=ranks[k], cnct=cnct, starts=starts, offsets=offsets, n_up=n_up, nsrc=nsrc)
+     return es, None
+ 
+ 

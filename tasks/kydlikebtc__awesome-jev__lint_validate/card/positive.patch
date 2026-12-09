@@ -1,0 +1,88 @@
+diff --git a/scripts/lint.py b/scripts/lint.py
+index 6c96484..d1c6904 100644
+--- a/scripts/lint.py
++++ b/scripts/lint.py
+@@ -275,59 +275,65 @@ def type_ok(value: Any, expected: str) -> bool:
+ 
+ def validate(value: Any, schema: dict, path: str) -> Findings:
+     """Walk `schema` against `value` and return every mismatch as an error."""
+-    report = Report()
++    errors: list[str] = []
++    _validate(value, schema, path, errors)
++    return Findings(tuple(errors), ())
++
++
++def _validate(value: Any, schema: dict, path: str, errors: list[str]) -> None:
++    """validate(), appending `where: message` lines to `errors` instead of
++    building a Findings for every nested value."""
+     if "type" in schema and not type_ok(value, schema["type"]):
+-        report.err(path, f"expected {schema['type']}, got {type(value).__name__}")
+-        return report.findings()
++        errors.append(f"{path}: expected {schema['type']}, got {type(value).__name__}")
++        return
+ 
+     if "enum" in schema and value not in schema["enum"]:
+         allowed = ", ".join(map(str, schema["enum"]))
+-        report.err(path, f"{value!r} is not one of: {allowed}")
++        errors.append(f"{path}: {value!r} is not one of: {allowed}")
+ 
+     if isinstance(value, str):
+         if "minLength" in schema and len(value) < schema["minLength"]:
+-            report.err(path, f"shorter than minLength {schema['minLength']}")
++            errors.append(f"{path}: shorter than minLength {schema['minLength']}")
+         if "maxLength" in schema and len(value) > schema["maxLength"]:
+-            report.err(path, f"{len(value)} chars exceeds maxLength {schema['maxLength']}")
++            errors.append(f"{path}: {len(value)} chars exceeds maxLength {schema['maxLength']}")
+         if "pattern" in schema and not re.search(schema["pattern"], value):
+-            report.err(path, f"{value!r} does not match {schema['pattern']}")
++            errors.append(f"{path}: {value!r} does not match {schema['pattern']}")
+         if schema.get("format") == "uri" and not URI_RE.match(value):
+-            report.err(path, f"{value!r} is not a URI")
++            errors.append(f"{path}: {value!r} is not a URI")
+ 
+     if isinstance(value, (int, float)) and not isinstance(value, bool):
+         if "minimum" in schema and value < schema["minimum"]:
+-            report.err(path, f"{value} below minimum {schema['minimum']}")
++            errors.append(f"{path}: {value} below minimum {schema['minimum']}")
+         if "maximum" in schema and value > schema["maximum"]:
+-            report.err(path, f"{value} above maximum {schema['maximum']}")
++            errors.append(f"{path}: {value} above maximum {schema['maximum']}")
+ 
+     if isinstance(value, list):
+         if "minItems" in schema and len(value) < schema["minItems"]:
+-            report.err(path, f"needs at least {schema['minItems']} item(s)")
++            errors.append(f"{path}: needs at least {schema['minItems']} item(s)")
+         if "maxItems" in schema and len(value) > schema["maxItems"]:
+-            report.err(path, f"has {len(value)} items, max {schema['maxItems']}")
++            errors.append(f"{path}: has {len(value)} items, max {schema['maxItems']}")
+         if schema.get("uniqueItems"):
+             seen: list[Any] = []
+             for item in value:
+                 if item in seen:
+-                    report.err(path, f"duplicate item {item!r}")
++                    errors.append(f"{path}: duplicate item {item!r}")
+                 seen.append(item)
+         if "items" in schema:
+             for i, item in enumerate(value):
+-                report.add(validate(item, schema["items"], f"{path}[{i}]"))
++                _validate(item, schema["items"], f"{path}[{i}]", errors)
+ 
+     if isinstance(value, dict):
+         props = schema.get("properties", {})
+         for key in schema.get("required", []):
+             if key not in value:
+-                report.err(path, f"missing required field {key!r}")
++                errors.append(f"{path}: missing required field {key!r}")
+         if schema.get("additionalProperties") is False:
+             for key in value:
+                 if key not in props:
+-                    report.err(path, f"unknown field {key!r}")
++                    errors.append(f"{path}: unknown field {key!r}")
+         for key, sub in props.items():
+             if key in value:
+-                report.add(validate(value[key], sub, f"{path}.{key}"))
+-    return report.findings()
++                _validate(value[key], sub, f"{path}.{key}", errors)
+ 
+ 
+ # --------------------------------------------------------------------------

@@ -1,0 +1,45 @@
+{
+ "slug": "ClawBio__ClawBio__dnasp_compute_ka_ks",
+ "repo": "ClawBio/ClawBio",
+ "base_sha": "0dd6838830f81842ece8a2e7c9af4b809be21f61",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ClawBio__ClawBio__dnasp_compute_ka_ks/baseline",
+ "import_root": "skills/dnasp",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ClawBio__ClawBio__dnasp_compute_ka_ks/bin/python",
+ "metric": "dnasp_compute_ka_ks_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "skills/dnasp/dnasp.py"
+ ],
+ "target_symbols": {
+  "skills/dnasp/dnasp.py": [
+   "compute_ka_ks",
+   "_classify_codon_pair",
+   "_count_syn_sites_codon"
+  ]
+ },
+ "pairs": 9,
+ "reps": 4,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "skills/dnasp/tests/test_dnasp.py",
+  "tests/test_dnasp_dispatcher_flags.py"
+ ]
+}

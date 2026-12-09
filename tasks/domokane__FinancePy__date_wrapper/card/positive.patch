@@ -1,0 +1,13 @@
+diff --git a/financepy/utils/date.py b/financepy/utils/date.py
+index c8cc6c8b..fe441e7f 100644
+--- a/financepy/utils/date.py
++++ b/financepy/utils/date.py
+@@ -179,6 +179,8 @@ def vectorisation_helper(func):
+     """Decorator to allow a function to be vectorised over an iterable"""
+ 
+     def wrapper(self_, other):
++        if type(other) is Date:
++            return func(self_, other)
+         if isinstance(other, Iterable):
+             # Store the type of other, then cast the output to be the same type
+             output_type = type(other)

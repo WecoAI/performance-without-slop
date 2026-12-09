@@ -1,0 +1,36 @@
+{
+ "slug": "graphql-python__graphql-core__lexer_create_token",
+ "repo": "graphql-python/graphql-core",
+ "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/graphql-python__graphql-core__lexer_create_token/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/graphql-python__graphql-core__lexer_create_token/bin/python",
+ "metric": "lexer_create_token_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "src/graphql/language/lexer.py",
+  "src/graphql/language/ast.py"
+ ],
+ "target_symbols": {
+  "src/graphql/language/lexer.py": [
+   "*"
+  ],
+  "src/graphql/language/ast.py": [
+   "Token.__init__"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "card_fix_20261126": "src/graphql/language/lexer.py: symbol scope widened to '*' so the merged PR's module-level constant is in scope"
+}

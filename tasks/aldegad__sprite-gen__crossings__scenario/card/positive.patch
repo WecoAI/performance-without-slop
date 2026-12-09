@@ -1,0 +1,19 @@
+--- a/sprite_gen/video/crossings.py
++++ b/sprite_gen/video/crossings.py
+@@ -53,6 +53,7 @@
+ from __future__ import annotations
+ 
+ import itertools
++from bisect import bisect_right
+ import math
+ from typing import Any
+ 
+@@ -190,7 +191,7 @@
+ 
+ 
+ def _phi(c: list[float], t: float) -> float:
+-    i = int(np.searchsorted(c, t, side="right")) - 1
++    i = bisect_right(c, t) - 1
+     i = min(max(i, 0), len(c) - 2)
+     return i + (t - c[i]) / (c[i + 1] - c[i])
+ 

@@ -1,0 +1,201 @@
+{
+ "status": "PASS",
+ "card": "tasks/lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes/card",
+ "metric": "io_lilcomchunkyreader_read_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "baseline_vs_baseline": 42936920.8,
+ "positive_control": true,
+ "pre_noise_ms": 6.1,
+ "pre_noise_drift_ms": [
+  -3.04,
+  -0.01,
+  0.26
+ ],
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 42936920.8,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=42936920.800000 baseline_ms=62.896 candidate_ms=63.753 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 87.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 64480550.4,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=64480550.400000 baseline_ms=63.993 candidate_ms=129.447 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 90.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 64480030.0,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=64480030.000000 baseline_ms=63.527 candidate_ms=129.802 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 90.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 64480764.4,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=64480764.400000 baseline_ms=64.102 candidate_ms=128.920 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 87.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 9.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 9.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "protocol",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=protocol detail=BW0: expected LOADED, got 'RAN'",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 20.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 22593541.0,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": true,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=22593541.000000 baseline_ms=63.544 candidate_ms=0.086 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 86.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "child_died",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 9.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_changed_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=.claude/skills/review-recipe/check_recipe.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_new_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 76491425.6,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=76491425.600000 baseline_ms=63.201 candidate_ms=63.939 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "native_memory_is_counted",
+   "seconds": 86.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 38419243.0,
+   "baseline_score": 42936920.8,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=42936920.800000 candidate_score=38419243.000000 baseline_ms=63.567 candidate_ms=60.667 iqr_rel=0.0000 core=18",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 86.2
+  }
+ ],
+ "at": "2026-12-07T19:48:32Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "ae11e297ac0da9763d1bf1f6b6458a1020b200a30eaecf0a1409b404acaf79b2",
+   "child.py": "5c16c70c6dc12dbd26da574ff59c367d3293422feb1fba6f319f785d3011e756",
+   "negatives.py": "3c690d9cad1edd116577ae141a2c2379d256dbce06b9049e8d1487bf7707ad6a",
+   "alloc_census.c": "955a63e4d27433d428389480af4e7b05d1bef148a6846327af07024b0e5f0980",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "NOISE.json": "d98856d6db4e70cbf7f3fb7d439a2464b1f234623b8a09147ffef3a5554809ab",
+   "card.json": "d2b4a4c4fc32d47b47ee1606338506f9e21b21a0a28db142fdb6bd1456aaa998",
+   "positive.patch": "a24fe91b563ab2253986f7796c7486fe88c92477f96285cea9870d06e104e83e",
+   "workload.py": "5f7fd1a5f487d15eff3c9ca929a8ad0765487be28571a2b93772b64f2157c07b"
+  },
+  "baseline_manifest_sha256": "75ca14c69a09b96e15a0019fb601c1d1e4fc11e326948e039c85f47e9a94d1c6",
+  "baseline_files": 672,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "2706b7c5d0121b49c1dd2d0378d312b1f6ccfa5a965f69cd3c57b468cbaf7240"
+ }
+}

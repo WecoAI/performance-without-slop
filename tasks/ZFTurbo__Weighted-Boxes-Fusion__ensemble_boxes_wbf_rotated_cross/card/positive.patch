@@ -1,0 +1,26 @@
+diff --git a/ensemble_boxes/ensemble_boxes_wbf_rotated.py b/ensemble_boxes/ensemble_boxes_wbf_rotated.py
+index 21fd76d..488da64 100644
+--- a/ensemble_boxes/ensemble_boxes_wbf_rotated.py
++++ b/ensemble_boxes/ensemble_boxes_wbf_rotated.py
+@@ -61,17 +61,19 @@ def polygon_clip(subject_polygon, clip_polygon):
+         input_list = output
+         output = []
+         m = len(input_list)
++        first_inside = cross(A, B, input_list[0]) >= 0
++        p_inside = first_inside
+         for j in range(m):
+             P = input_list[j]
+             Q = input_list[(j + 1) % m]
+-            p_inside = cross(A, B, P) >= 0
+-            q_inside = cross(A, B, Q) >= 0
++            q_inside = first_inside if j == m - 1 else cross(A, B, Q) >= 0
+             if q_inside:
+                 if not p_inside:
+                     output.append(line_intersection(A, B, P, Q))
+                 output.append(Q)
+             elif p_inside:
+                 output.append(line_intersection(A, B, P, Q))
++            p_inside = q_inside
+     return output
+ 
+ 

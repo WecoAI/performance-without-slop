@@ -1,0 +1,58 @@
+diff --git a/office365/runtime/converters/csv_reader.py b/office365/runtime/converters/csv_reader.py
+index 4d6df0735..74c71ec57 100644
+--- a/office365/runtime/converters/csv_reader.py
++++ b/office365/runtime/converters/csv_reader.py
+@@ -55,29 +55,38 @@ def coerce_records(
+     raises, so a typo cannot silently drop the column it meant to type.
+     """
+     converters = resolve_converters(item_type, coerce, allow_unknown)
++    # How a key's cells are handled depends only on the key: decide it once per header.
++    # A plan is (skip, warn, nested, collection, converter).
++    plans: dict[str, tuple] = {}
+     coerced: list[dict[str, Any]] = []
+     for record in records:
+         item: dict[str, Any] = {}
+         for key, raw in record.items():
+-            if not _is_importable(key):
++            plan = plans.get(key)
++            if plan is None:
++                converter = converters.get(key)
++                if not _is_importable(key):
++                    plan = (True, False, False, False, None)
++                elif "/" in key:
++                    known = allow_unknown or declared_type(item_type, key.split("/", 1)[0]) is not None
++                    plan = (False, not known, True, False, converter)
++                else:
++                    declared = declared_type(item_type, key)
++                    known = allow_unknown or declared is not None
++                    collection = declared is not None and _is_collection(declared)
++                    plan = (False, not known, False, collection, converter)
++                plans[key] = plan
++            skip, warn, nested, collection, converter = plan
++            if skip or raw is None:
+                 continue
+-            if raw is None:
+-                continue
+-            converter = converters.get(key)
+-            if "/" in key:
+-                nav = key.split("/", 1)[0]
+-                if declared_type(item_type, nav) is None and not allow_unknown:
+-                    warnings.warn(f"Skipping unknown column '{key}'", stacklevel=2)
+-                    continue
+-                _set_nested(item, key, converter(raw) if converter is not None else raw)
+-                continue
+-            declared = declared_type(item_type, key)
+-            if declared is None and not allow_unknown:
++            if warn:
+                 warnings.warn(f"Skipping unknown column '{key}'", stacklevel=2)
+                 continue
+-            if converter is not None:
++            if nested:
++                _set_nested(item, key, converter(raw) if converter is not None else raw)
++            elif converter is not None:
+                 item[key] = converter(raw)
+-            elif isinstance(raw, str) and declared is not None and _is_collection(declared):
++            elif collection and isinstance(raw, str):
+                 item[key] = raw.split(_LIST_SEPARATOR)
+             else:
+                 item[key] = raw

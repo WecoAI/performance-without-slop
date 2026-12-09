@@ -1,0 +1,21 @@
+diff --git a/stig/utils/cliparser.py b/stig/utils/cliparser.py
+index ab8df922..cf2acf0a 100644
+--- a/stig/utils/cliparser.py
++++ b/stig/utils/cliparser.py
+@@ -137,8 +137,15 @@ def _on_any_substr(string, pos, substrs):
+ 
+     # Match the longest substrings before the shorter ones
+     for substr in sorted(substrs, key=len, reverse=True):
+-        # Move position backwards until we find `substr`
+         len_substr = len(substr)
++        if len_substr == 1:
++            # Single characters can't overlap with themselves
++            ch = string[pos : pos + 1]
++            if ch == substr:
++                return True, ch, pos, 0
++            continue
++
++        # Move position backwards until we find `substr`
+         substr_pos = pos
+         found_substr = ''
+         for _ in range(len_substr):

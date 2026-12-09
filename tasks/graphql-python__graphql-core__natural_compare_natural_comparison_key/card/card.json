@@ -1,0 +1,39 @@
+{
+ "slug": "graphql-python__graphql-core__natural_compare_natural_comparison_key",
+ "repo": "graphql-python/graphql-core",
+ "base_sha": "1d505c19bf5fb8da0205165b78af6094d637009e",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/graphql-python__graphql-core__natural_compare_natural_comparison_key/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/graphql-python__graphql-core__natural_compare_natural_comparison_key/bin/python",
+ "metric": "natural_compare_natural_comparison_key_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "target_files": [
+  "src/graphql/pyutils/natural_compare.py"
+ ],
+ "target_symbols": {
+  "src/graphql/pyutils/natural_compare.py": [
+   "natural_comparison_key",
+   "_re_digits"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/pyutils/test_natural_compare.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/test.yml runs tox; tox runs pytest. This is the natural-compare test that file collects."
+}

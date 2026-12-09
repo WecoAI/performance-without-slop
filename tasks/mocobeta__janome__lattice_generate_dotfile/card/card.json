@@ -1,0 +1,31 @@
+{
+ "slug": "mocobeta__janome__lattice_generate_dotfile",
+ "repo": "mocobeta/janome",
+ "base_sha": "8555f69ae36a6c31b718ef72c34ebd81128ebde6",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/mocobeta__janome__lattice_generate_dotfile/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/mocobeta__janome__lattice_generate_dotfile/bin/python",
+ "metric": "lattice_generate_dotfile_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "src/janome/lattice.py"
+ ],
+ "target_symbols": {
+  "src/janome/lattice.py": [
+   "Lattice.generate_dotfile"
+  ]
+ },
+ "pairs": 9,
+ "reps": 8,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

@@ -1,0 +1,17 @@
+diff --git a/datalad/support/path.py b/datalad/support/path.py
+index 234ded7..5f10570 100644
+--- a/datalad/support/path.py
++++ b/datalad/support/path.py
+@@ -240,9 +240,10 @@ def get_filtered_paths_(paths: Iterable[str|Path], filter_paths: Iterable[str |
+             pp = PurePosixPath(p)
+             if pp.is_absolute():
+                 raise ValueError(f"Got absolute path {p}, expected relative")
+-            if pp.parts and pp.parts[0] == '..':
++            parts = pp.parts
++            if parts and parts[0] == '..':
+                 raise ValueError(f"Path {p} leads outside")
+-            ps.append(pp.parts)  # store parts
++            ps.append(parts)  # store parts
+         return sorted(ps)  # O(N * log(N))
+ 
+     paths_parts = _harmonize_paths(paths)

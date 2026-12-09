@@ -1,0 +1,42 @@
+{
+ "slug": "ashuttl__linecast__png__unfilter_paeth",
+ "repo": "ashuttl/linecast",
+ "base_sha": "e3a9c7369bab51330bee21aa98c8cb195bc05939",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ashuttl__linecast__png__unfilter_paeth/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ashuttl__linecast__png__unfilter_paeth/bin/python",
+ "metric": "png__unfilter_paeth_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "src/linecast/_png.py"
+ ],
+ "target_symbols": {
+  "src/linecast/_png.py": [
+   "_unfilter_paeth"
+  ]
+ },
+ "pairs": 9,
+ "reps": 4,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_png.py",
+  "tests/test_png_decode.py"
+ ]
+}

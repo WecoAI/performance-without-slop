@@ -1,0 +1,34 @@
+{
+ "slug": "Tencent__AngelSlim__reference_flashprefill_reference_prefill",
+ "repo": "Tencent/AngelSlim",
+ "base_sha": "eb4f5d6d77d6b0f671057b35f197f24a6b4312ef",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/Tencent__AngelSlim__reference_flashprefill_reference_prefill/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Tencent__AngelSlim__reference_flashprefill_reference_prefill/bin/python",
+ "metric": "reference_flashprefill_reference_prefill_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "angelslim/compressor/sparsity/algorithms/flashprefill/reference.py"
+ ],
+ "target_symbols": {
+  "angelslim/compressor/sparsity/algorithms/flashprefill/reference.py": [
+   "flashprefill_reference_prefill"
+  ]
+ },
+ "pairs": 7,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.06,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing"
+}

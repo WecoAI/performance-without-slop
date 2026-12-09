@@ -1,0 +1,25 @@
+{
+  "slug": "vgrem__office365-rest-python-client__client_object_ClientObject_get_property",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1078,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1078",
+  "base_sha": "dddac92df17b894fd9aa884525828e0e05dc92a0",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/runtime/client_object.py"
+  ],
+  "metric": "client_object_clientobject_get_property_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "medium",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/runtime/client_object.py": [
+      "ClientObject.get_property"
+    ]
+  },
+  "merged_pr_gain_x": 1.1456
+}

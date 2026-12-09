@@ -1,0 +1,21 @@
+diff --git a/cli/serve/schema_converter.py b/cli/serve/schema_converter.py
+index aa5b22a..c4498c8 100644
+--- a/cli/serve/schema_converter.py
++++ b/cli/serve/schema_converter.py
+@@ -3,6 +3,7 @@
+ 
+ """Helpers for converting OpenAI-style JSON Schema response formats."""
+ 
++import re
+ from typing import Annotated, Any, Literal, cast
+ 
+ from pydantic import BaseModel, ConfigDict, Strict, create_model
+@@ -71,7 +72,7 @@ def json_schema_to_pydantic(
+     ref_name_by_schema_id: dict[int, str] = {}
+ 
+     def _sanitize_model_name(name: str) -> str:
+-        sanitized = "".join(ch if ch.isalnum() else "_" for ch in name).strip("_")
++        sanitized = re.sub(r"\W", "_", name).strip("_")
+         return sanitized or "DynamicModel"
+ 
+     def _format_path(path: str) -> str:

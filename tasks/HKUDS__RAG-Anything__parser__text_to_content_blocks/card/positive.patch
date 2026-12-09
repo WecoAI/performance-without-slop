@@ -1,0 +1,44 @@
+diff --git a/raganything/parser.py b/raganything/parser.py
+index 5bab1f3..3e7867b 100644
+--- a/raganything/parser.py
++++ b/raganything/parser.py
+@@ -794,8 +794,13 @@ class Parser:
+         for marker in re.finditer(r"`+", text):
+             backticks.setdefault(len(marker.group()), []).append(marker.start())
+ 
++        special = re.compile(r"[\\`!]")
+         cursor = 0
+         while cursor < len(text):
++            found = special.search(text, cursor)
++            if found is None:
++                break
++            cursor = found.start()
+             if text[cursor] == "\\":
+                 cursor += 2
+                 continue
+@@ -925,7 +930,11 @@ class Parser:
+         for index, line in enumerate(lines):
+             stripped = line.strip()
+             if is_markdown:
+-                fence = re.match(r"^(`{3,}|~{3,})", stripped)
++                fence = (
++                    re.match(r"^(`{3,}|~{3,})", stripped)
++                    if stripped[:1] in ("`", "~")
++                    else None
++                )
+                 if fence:
+                     if not in_fence:
+                         in_fence = True
+@@ -945,7 +954,11 @@ class Parser:
+                 flush()
+                 continue
+             if is_markdown:
+-                heading = re.match(r"^(#{1,6})\s+(.+)$", stripped)
++                heading = (
++                    re.match(r"^(#{1,6})\s+(.+)$", stripped)
++                    if stripped[:1] == "#"
++                    else None
++                )
+                 if heading:
+                     flush()
+                     blocks.append(

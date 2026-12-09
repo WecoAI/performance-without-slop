@@ -1,0 +1,21 @@
+diff --git a/headroom/relevance/bm25.py b/headroom/relevance/bm25.py
+index 01c7efc..8ceaf7c 100644
+--- a/headroom/relevance/bm25.py
++++ b/headroom/relevance/bm25.py
+@@ -262,6 +262,7 @@ class BM25Scorer(RelevanceScorer):
+         }
+ 
+         results = []
++        no_terms: list[str] = []
+         for item_tokens in all_tokens:
+             raw_score, matched = self._bm25_score(
+                 item_tokens,
+@@ -292,7 +293,7 @@ class BM25Scorer(RelevanceScorer):
+                 RelevanceScore(
+                     score=normalized,
+                     reason=reason,
+-                    matched_terms=matched[:5],
++                    matched_terms=matched[:5] if matched else no_terms,
+                 )
+             )
+ 

@@ -1,0 +1,25 @@
+{
+  "slug": "aldegad__sprite-gen__crossings__scenario",
+  "repo": "aldegad/sprite-gen",
+  "repo_url": "https://github.com/aldegad/sprite-gen.git",
+  "pr_number": 169,
+  "pr_url": "https://github.com/aldegad/sprite-gen/pull/169",
+  "base_sha": "4f5ccd55c7cf06685a41f954acc1e476b7772ece",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "sprite_gen/video/crossings.py"
+  ],
+  "metric": "crossings__scenario_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "sprite_gen/video/crossings.py": [
+      "Reading._scenario",
+      "_phi"
+    ]
+  },
+  "merged_pr_gain_x": 1.934
+}

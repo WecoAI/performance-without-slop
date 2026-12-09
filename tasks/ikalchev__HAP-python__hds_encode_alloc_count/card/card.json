@@ -1,0 +1,33 @@
+{
+ "slug": "ikalchev__HAP-python__hds_encode_alloc_count",
+ "repo": "ikalchev/HAP-python",
+ "base_sha": "b63caf14cdc75f5cc88846562d371ec822a29334",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ikalchev__HAP-python__hds_encode_alloc_count/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ikalchev__HAP-python__hds_encode_alloc_count/bin/python",
+ "metric": "hds_encode_alloc_count_ratio",
+ "kind": "alloc_count",
+ "direction": "minimize",
+ "evaluator": "mm_eval",
+ "split": "heldout_b_multimetric",
+ "target_files": [
+  "pyhap/hds_protocol.py"
+ ],
+ "target_symbols": {
+  "pyhap/hds_protocol.py": [
+   "encode",
+   "_encode_int",
+   "_encode_length_prefixed"
+  ]
+ },
+ "pairs": 9,
+ "min_sample_ms": 40,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "reps": 2,
+ "noise_limit": 0.02
+}

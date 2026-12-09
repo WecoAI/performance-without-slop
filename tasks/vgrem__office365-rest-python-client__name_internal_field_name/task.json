@@ -1,0 +1,25 @@
+{
+  "slug": "vgrem__office365-rest-python-client__name_internal_field_name",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1071,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1071",
+  "base_sha": "47b11ef7b0299ec9568ef65cfe1019dd5b835951",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/sharepoint/fields/name.py"
+  ],
+  "metric": "name_internal_field_name_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/sharepoint/fields/name.py": [
+      "internal_field_name",
+      "_RESERVED_FIELD_TITLES"
+    ]
+  },
+  "merged_pr_gain_x": 6.129
+}

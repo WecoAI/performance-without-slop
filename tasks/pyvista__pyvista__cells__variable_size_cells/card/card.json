@@ -1,0 +1,33 @@
+{
+ "slug": "pyvista__pyvista__cells__variable_size_cells",
+ "repo": "pyvista/pyvista",
+ "base_sha": "fbc11b5330a88ca7fbdf5806ede7edbb97de6157",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/pyvista__pyvista__cells__variable_size_cells/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/pyvista__pyvista__cells__variable_size_cells/bin/python",
+ "metric": "cells__variable_size_cells_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "pyvista/core/utilities/cells.py"
+ ],
+ "target_symbols": {
+  "pyvista/core/utilities/cells.py": [
+   "_variable_size_cells"
+  ]
+ },
+ "pairs": 9,
+ "reps": 32,
+ "min_sample_ms": 40,
+ "noise_limit": 0.08,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "PYVISTA_OFF_SCREEN": "true"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

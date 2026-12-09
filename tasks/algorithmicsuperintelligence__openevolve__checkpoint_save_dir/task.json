@@ -1,0 +1,25 @@
+{
+  "slug": "algorithmicsuperintelligence__openevolve__checkpoint_save_dir",
+  "repo": "algorithmicsuperintelligence/openevolve",
+  "repo_url": "https://github.com/algorithmicsuperintelligence/openevolve.git",
+  "pr_number": 478,
+  "pr_url": "https://github.com/algorithmicsuperintelligence/openevolve/pull/478",
+  "base_sha": "411fb59c886c18704caaffb611e17cf9e7d824d2",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "openevolve/database.py"
+  ],
+  "metric": "database_save_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "openevolve/database.py": [
+      "ProgramDatabase.save",
+      "ProgramDatabase._save_program"
+    ]
+  },
+  "merged_pr_gain_x": 1.4174
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "graphql-python__graphql-core__visitor_leave",
+  "repo": "graphql-python/graphql-core",
+  "repo_url": "https://github.com/graphql-python/graphql-core.git",
+  "pr_number": 297,
+  "pr_url": "https://github.com/graphql-python/graphql-core/pull/297",
+  "base_sha": "f9bdf7c5c728a04bd3f27bfb8d394e9ac95751e2",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/graphql/language/visitor.py"
+  ],
+  "metric": "visitor_leave_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/graphql/language/visitor.py": [
+      "ParallelVisitor.get_enter_leave_for_kind"
+    ]
+  },
+  "merged_pr_gain_x": 1.715
+}

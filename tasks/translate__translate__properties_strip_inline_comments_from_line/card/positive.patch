@@ -1,0 +1,13 @@
+diff --git a/translate/storage/properties.py b/translate/storage/properties.py
+index df16526a2..1257603b8 100644
+--- a/translate/storage/properties.py
++++ b/translate/storage/properties.py
+@@ -586,6 +586,8 @@ class DialectStrings(Dialect):
+         - Between equals and value: ``"key" = /* comment */ "value";``
+         - After value: ``"key" = "value" /* comment */;``
+         """
++        if "/*" not in line:
++            return line, []
+         comments = []
+         result = []
+         i = 0

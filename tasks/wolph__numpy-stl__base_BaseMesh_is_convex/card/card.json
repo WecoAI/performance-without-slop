@@ -1,0 +1,36 @@
+{
+ "slug": "wolph__numpy-stl__base_BaseMesh_is_convex",
+ "repo": "wolph/numpy-stl",
+ "pr": "https://github.com/wolph/numpy-stl/pull/255",
+ "base_sha": "3f64e7729d6f9e8ed75f2d789278ab975d80a4bf",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/wolph__numpy-stl__base_BaseMesh_is_convex/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/wolph__numpy-stl__base_BaseMesh_is_convex/bin/python",
+ "metric": "base_is_convex_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "stl/base.py"
+ ],
+ "target_symbols": {
+  "stl/base.py": [
+   "BaseMesh.is_convex"
+  ]
+ },
+ "pairs": 9,
+ "reps": 16,
+ "fresh_process": true,
+ "min_sample_ms": 40,
+ "noise_limit": 0.1,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

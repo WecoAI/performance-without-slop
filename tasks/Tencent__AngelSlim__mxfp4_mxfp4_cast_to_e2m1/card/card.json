@@ -1,0 +1,37 @@
+{
+ "slug": "Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1",
+ "repo": "Tencent/AngelSlim",
+ "base_sha": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/Tencent__AngelSlim__mxfp4_mxfp4_cast_to_e2m1/bin/python",
+ "metric": "mxfp4_mxfp4_cast_to_e2m1_peak_memory_bytes",
+ "kind": "peak_memory_bytes",
+ "direction": "minimize",
+ "target_files": [
+  "angelslim/compressor/quant/modules/mxfp4/mxfp4.py"
+ ],
+ "target_symbols": {
+  "angelslim/compressor/quant/modules/mxfp4/mxfp4.py": [
+   "mxfp4_cast_to_e2m1"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 0,
+ "noise_limit": 0.01,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "deterministic": false,
+ "min_improvement": 0.05,
+ "has_splits": false
+}

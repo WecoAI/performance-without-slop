@@ -1,0 +1,25 @@
+{
+  "slug": "vutran1710__PyrateLimiter__gcra_step_throughput",
+  "repo": "vutran1710/PyrateLimiter",
+  "repo_url": "https://github.com/vutran1710/PyrateLimiter.git",
+  "pr_number": 328,
+  "pr_url": "https://github.com/vutran1710/PyrateLimiter/pull/328",
+  "base_sha": "7a5ff906580482f75e224cf0f198d0acf13c2f58",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "pyrate_limiter/abstracts/algorithm.py"
+  ],
+  "metric": "gcra_step_throughput_ratio",
+  "kind": "throughput",
+  "direction": "maximize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyrate_limiter/abstracts/algorithm.py": [
+      "GCRA.step",
+      "GCRA._emission_us"
+    ]
+  },
+  "merged_pr_gain_x": 1.3777
+}

@@ -1,0 +1,43 @@
+{
+ "slug": "datalad__datalad__path_get_filtered_paths",
+ "repo": "datalad/datalad",
+ "base_sha": "3e10c97bca1668b015f9a97b0aa17135f13eb927",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/datalad__datalad__path_get_filtered_paths/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/datalad__datalad__path_get_filtered_paths/bin/python",
+ "metric": "path_get_filtered_paths_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "datalad/support/path.py"
+ ],
+ "target_symbols": {
+  "datalad/support/path.py": [
+   "get_filtered_paths_"
+  ]
+ },
+ "pairs": 9,
+ "reps": 8,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "PYTHONHASHSEED": "0",
+  "DATALAD_TESTS_NONETWORK": "1",
+  "DATALAD_LOG_LEVEL": "error"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "datalad/support/tests/test_path.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/test.yml and tox.yml run pytest. This is the support/path test file the workload mirrors."
+}

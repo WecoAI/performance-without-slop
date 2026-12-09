@@ -1,0 +1,43 @@
+{
+ "slug": "smittix__intercept__cu8_to_complex_peak_rss",
+ "repo": "smittix/intercept",
+ "base_sha": "af24e552df14e74e091eec17d2b04a73c0de393f",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/smittix__intercept__cu8_to_complex_peak_rss/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__cu8_to_complex_peak_rss/bin/python",
+ "metric": "cu8_to_complex_peak_rss_ratio",
+ "kind": "peak_rss",
+ "direction": "minimize",
+ "evaluator": "mm_eval",
+ "split": "heldout_b_multimetric",
+ "target_files": [
+  "utils/waterfall_fft.py"
+ ],
+ "target_symbols": {
+  "utils/waterfall_fft.py": [
+   "cu8_to_complex"
+  ]
+ },
+ "pairs": 9,
+ "min_sample_ms": 40,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "reps": 1,
+ "noise_limit": 0.05,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_waterfall_fft.py"
+ ]
+}

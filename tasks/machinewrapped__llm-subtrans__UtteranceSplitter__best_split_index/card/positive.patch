@@ -1,0 +1,26 @@
+diff --git a/PySubtrans/Transcription/UtteranceSplitter.py b/PySubtrans/Transcription/UtteranceSplitter.py
+index 9827b8a..ec9f159 100644
+--- a/PySubtrans/Transcription/UtteranceSplitter.py
++++ b/PySubtrans/Transcription/UtteranceSplitter.py
+@@ -111,11 +111,18 @@ class UtteranceSplitter:
+         half_span = (end - start).total_seconds() / 2.0
+         best_index : int|None = None
+         best_score : float = float('-inf')
++        min_chars = self.settings.min_split_chars
++
++        # Joining only adds spaces, so a side with enough visible characters is long enough without joining it
++        visible = [0]
++        for w in words:
++            visible.append(visible[-1] + sum(1 for c in w.text if not c.isspace()))
++        total = visible[-1]
+ 
+         for index in range(1, len(words)):
+-            head = JoinWords([w.text for w in words[:index]])
+-            tail = JoinWords([w.text for w in words[index:]])
+-            if len(head) < self.settings.min_split_chars or len(tail) < self.settings.min_split_chars:
++            if visible[index] < min_chars and len(JoinWords([w.text for w in words[:index]])) < min_chars:
++                continue
++            if total - visible[index] < min_chars and len(JoinWords([w.text for w in words[index:]])) < min_chars:
+                 continue
+ 
+             previous, word = words[index - 1], words[index]

@@ -1,0 +1,24 @@
+{
+  "slug": "deeptime-ml__deeptime__moments_xx_weighted_peak_rss",
+  "repo": "deeptime-ml/deeptime",
+  "repo_url": "https://github.com/deeptime-ml/deeptime.git",
+  "pr_number": 346,
+  "pr_url": "https://github.com/deeptime-ml/deeptime/pull/346",
+  "base_sha": "21789bd3d3808c5c7c91a208302c22840ac82206",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "src/deeptime/covariance/util/_moments.py"
+  ],
+  "metric": "moments_xx_weighted_peak_rss_ratio",
+  "kind": "peak_rss",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/deeptime/covariance/util/_moments.py": [
+      "*"
+    ]
+  },
+  "merged_pr_gain_x": 7.9118
+}

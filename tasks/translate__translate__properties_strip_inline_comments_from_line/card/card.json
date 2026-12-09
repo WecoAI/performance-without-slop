@@ -1,0 +1,50 @@
+{
+ "slug": "translate__translate__properties_strip_inline_comments_from_line",
+ "repo": "translate/translate",
+ "base_sha": "6a4234b9c87b945cd683610d384c0d0cf6839bc5",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/translate__translate__properties_strip_inline_comments_from_line/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/translate__translate__properties_strip_inline_comments_from_line/bin/python",
+ "metric": "properties_strip_inline_comments_from_line_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "translate/storage/properties.py"
+ ],
+ "target_symbols": {
+  "translate/storage/properties.py": [
+   "DialectStrings.strip_inline_comments_from_line"
+  ]
+ },
+ "pairs": 13,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "ai_policy": {
+  "files": [
+   "AGENTS.md",
+   "CONTRIBUTING.md"
+  ],
+  "notes": "See repo AGENTS.md/CONTRIBUTING.md."
+ },
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/translate/storage/test_properties.py"
+ ]
+}

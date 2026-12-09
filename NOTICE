@@ -1,0 +1,11 @@
+PWS
+Copyright 2026 Weco AI Ltd
+
+This repository's own code and data (the pws package and its evaluators, the tests, the task sets and the
+results) are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Files under tasks/<slug>/ that are taken from or based on an upstream open-source project (merged_pr.diff,
+card/positive.patch and other patches of the project's code, and workloads built on the project's code)
+keep that project's licence. Each task records its project's licence in the "licence" field of tasks/<slug>/task.json.
+The licence files of the task's project, with their copyright notices, are in the task's folder, copied unchanged
+from the project's base commit.

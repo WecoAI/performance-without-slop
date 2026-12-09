@@ -1,0 +1,46 @@
+{
+ "slug": "smittix__intercept__subghz_inspect_read_iq_window",
+ "repo": "smittix/intercept",
+ "base_sha": "947d7eff14dc948416559de13b26fa7771bd87d9",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/smittix__intercept__subghz_inspect_read_iq_window/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__subghz_inspect_read_iq_window/bin/python",
+ "metric": "subghz_inspect_read_iq_window_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "direction": "minimize",
+ "deterministic": true,
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "target_files": [
+  "utils/subghz_inspect.py"
+ ],
+ "target_symbols": {
+  "utils/subghz_inspect.py": [
+   "read_iq_window"
+  ]
+ },
+ "pairs": 4,
+ "reps": 1,
+ "min_sample_ms": 0,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_subghz_inspect.py"
+ ]
+}

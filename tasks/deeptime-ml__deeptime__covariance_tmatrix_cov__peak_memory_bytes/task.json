@@ -1,0 +1,30 @@
+{
+  "slug": "deeptime-ml__deeptime__covariance_tmatrix_cov__peak_memory_bytes",
+  "repo": "deeptime-ml/deeptime",
+  "repo_url": "https://github.com/deeptime-ml/deeptime.git",
+  "pr_number": 347,
+  "pr_url": "https://github.com/deeptime-ml/deeptime/pull/347",
+  "base_sha": "b1b7006ad3dbc502a305dc8f53d29d8a26d1ca2f",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "src/deeptime/markov/tools/estimation/dense/covariance.py"
+  ],
+  "metric": "covariance_tmatrix_cov_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "prepare": [
+    "{uv} build -q --wheel --python {python} -o .pb_wheel",
+    "{python} -c \"import glob, os, zipfile; z = zipfile.ZipFile(glob.glob('.pb_wheel/*.whl')[0]); [z.extract(n, 'src') for n in z.namelist() if '.dist-info/' not in n and not os.path.exists(os.path.join('src', n))]\"",
+    "rm -rf .pb_wheel build"
+  ],
+  "target_symbols": {
+    "src/deeptime/markov/tools/estimation/dense/covariance.py": [
+      "tmatrix_cov",
+      "dirichlet_covariance"
+    ]
+  },
+  "merged_pr_gain_x": 1.964
+}

@@ -1,0 +1,40 @@
+diff --git a/src/termaid/routing/pathfinder.py b/src/termaid/routing/pathfinder.py
+index a166a78..4f2850a 100644
+--- a/src/termaid/routing/pathfinder.py
++++ b/src/termaid/routing/pathfinder.py
+@@ -8,17 +8,28 @@ an unrelated edge's straight line: a path may only pass it perpendicularly.
+ from __future__ import annotations
+ 
+ import heapq
+-from dataclasses import dataclass, field
+ from typing import Callable
+ 
+ 
+-@dataclass(order=True)
+ class _AStarNode:
+-    f_cost: float
+-    g_cost: float = field(compare=False)
+-    col: int = field(compare=False)
+-    row: int = field(compare=False)
+-    parent: _AStarNode | None = field(default=None, compare=False, repr=False)
++    __slots__ = ("f_cost", "g_cost", "col", "row", "parent")
++
++    def __init__(
++        self,
++        f_cost: float,
++        g_cost: float,
++        col: int,
++        row: int,
++        parent: _AStarNode | None = None,
++    ) -> None:
++        self.f_cost = f_cost
++        self.g_cost = g_cost
++        self.col = col
++        self.row = row
++        self.parent = parent
++
++    def __lt__(self, other: _AStarNode) -> bool:
++        return self.f_cost < other.f_cost
+ 
+ 
+ # 4-directional movement

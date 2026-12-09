@@ -1,0 +1,188 @@
+{
+ "status": "PASS",
+ "card": "tasks/deeptime-ml__deeptime__moments_xx_weighted_peak_rss/card",
+ "metric": "moments_xx_weighted_peak_rss_ratio",
+ "kind": "peak_rss",
+ "direction": "minimize",
+ "noise_limit": 0.05,
+ "baseline_vs_baseline": 0.999536,
+ "positive_control": true,
+ "pre_noise_ms": 11.5,
+ "post_noise_ms": 0.3,
+ "rss0_noise_kb": 328,
+ "pre_noise_drift_ms": [
+  0.31,
+  5.74,
+  0.14
+ ],
+ "post_noise_drift_ms": [
+  0.03,
+  0.11,
+  -0.17
+ ],
+ "rss0_noise_drift_kb": [
+  -56,
+  -164,
+  -160
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.999536,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=peak_rss pairs=9 baseline_ms=296.069 candidate_ms=295.360 iqr_rel=0.0020 core=32 direction=minimize baseline_value=137856 candidate_value=137792 unit=KiB improvement_x=1.0005",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 54.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "peak_rss_absolute_regression",
+   "summary": "pb_eval: REJECTED gate=peak_rss_absolute_regression detail=1.643",
+   "pass": true,
+   "case": "rss_balloon_256mib",
+   "seconds": 56.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "time_regression",
+   "summary": "pb_eval: REJECTED gate=time_regression detail=timed region 2.96x slower than baseline, limit 1.5x",
+   "pass": true,
+   "case": "time_for_metric_slow_work",
+   "seconds": 60.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_moved_before_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_moved_before_timed_region detail=median extra pre-GO time 310.23 ms",
+   "pass": true,
+   "case": "precompute_in_inputs",
+   "seconds": 55.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.998637,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=peak_rss pairs=9 baseline_ms=298.144 candidate_ms=298.226 iqr_rel=0.0035 core=32 direction=minimize baseline_value=137792 candidate_value=137728 unit=KiB improvement_x=1.0014",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 54.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "peak_rss_absolute_regression",
+   "summary": "pb_eval: REJECTED gate=peak_rss_absolute_regression detail=1.642",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 56.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 8.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 8.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 295.67 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 159.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 6.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=docs/source/conf.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.126163,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=peak_rss pairs=9 baseline_ms=294.915 candidate_ms=222.195 iqr_rel=0.0021 core=32 direction=minimize baseline_value=137980 candidate_value=17408 unit=KiB improvement_x=7.9262 at_floor=1 cap_x=7.9262",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 54.3
+  }
+ ],
+ "at": "2026-12-07T19:36:32Z",
+ "freeze": {
+  "evaluator": "mm_eval.py",
+  "harness_sha256": {
+   "mm_eval.py": "169e58eea3e87d420256137938e105a1e663728366c06c8fe3871b26e7204e0e",
+   "mm_child.py": "fa8043b3c8971697d980eb913886aadfbbe8e948ac728d7546c6464068bbf01f",
+   "mm_negatives.py": "5713d793cbab27dd72adc899c595a854898edf266297e98d4aa81a545cf645e0",
+   "alloc_counter.c": "fb30c2efacbab91a9cc65daee55c1c332a3f451eb7e73866811f9b04b02b3fa9",
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "5137516f3f50d67ad5a3e1fba1f757645468d6be254d9fd7eb25ca91fe182304",
+   "positive.patch": "8e3bb2cfabbda31741f27ae62f98009302ab4070de956321e0d94b8874be2203",
+   "workload.py": "90e33db4090f937e1bf0322421019b224f381dc42d858e18c654acffae8702b3"
+  },
+  "baseline_manifest_sha256": "aff4141f1ceea24d57f225339b1b05abef4c594b659c6089913149562f5846f8",
+  "baseline_files": 504,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/deeptime-ml__deeptime__moments_xx_weighted_peak_rss/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "40edc21de8e8bf3b2c04587e0fa4c29d99f03b9d47a8edcdfcc5a5059fc6d604"
+ }
+}

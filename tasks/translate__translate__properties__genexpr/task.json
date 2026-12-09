@@ -1,0 +1,25 @@
+{
+  "slug": "translate__translate__properties__genexpr",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6688,
+  "pr_url": "https://github.com/translate/translate/pull/6688",
+  "base_sha": "bfad85f13ad264c6c20baaaf47856d72d44d757f",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/storage/properties.py"
+  ],
+  "metric": "properties__genexpr_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/storage/properties.py": [
+      "validate_property_key",
+      "is_line_continuation"
+    ]
+  },
+  "merged_pr_gain_x": 1.39
+}

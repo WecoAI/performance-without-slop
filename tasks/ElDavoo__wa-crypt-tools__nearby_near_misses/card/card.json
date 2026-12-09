@@ -1,0 +1,47 @@
+{
+ "slug": "ElDavoo__wa-crypt-tools__nearby_near_misses",
+ "repo": "ElDavoo/wa-crypt-tools",
+ "base_sha": "b16a805a394b8e243334f286dcf30f262e60db4f",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ElDavoo__wa-crypt-tools__nearby_near_misses/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ElDavoo__wa-crypt-tools__nearby_near_misses/bin/python",
+ "metric": "nearby_near_misses_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "src/wa_crypt_tools/lib/key/nearby.py"
+ ],
+ "target_symbols": {
+  "src/wa_crypt_tools/lib/key/nearby.py": [
+   "near_misses",
+   "swap",
+   "two_digits",
+   "one_digit"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/gui/test_core.py",
+  "tests/lib/db/test_dbfactory.py",
+  "tests/lib/key/test_nearby.py",
+  "tests/lib/key/test_ocr.py"
+ ]
+}

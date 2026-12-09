@@ -1,0 +1,20 @@
+diff --git a/src/linecast/terminal/textwidth.py b/src/linecast/terminal/textwidth.py
+index 3d815599..fb0ab212 100644
+--- a/src/linecast/terminal/textwidth.py
++++ b/src/linecast/terminal/textwidth.py
+@@ -97,8 +97,13 @@ def char_widths(text):
+     widths = []
+     cluster = 0
+     prev = ""
+-    for i, ch in enumerate(text):
+-        w = char_width(ch, text[i + 1:i + 2])
++    # Only a following VS16 matters to a width, so the pad is harmless
++    nexts = text[1:] + " "
++    for ch, next_ch in zip(text, nexts):
++        if " " <= ch <= "~" and next_ch != _VS16:
++            w = 1       # printable ASCII is always one column
++        else:
++            w = char_width(ch, next_ch)
+         if _CLUSTER_CAPPED:
+             extends = (prev in _LINKERS
+                        or ch == _VS16

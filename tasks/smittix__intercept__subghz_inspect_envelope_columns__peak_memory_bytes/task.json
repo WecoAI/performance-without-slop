@@ -1,0 +1,28 @@
+{
+  "slug": "smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 443,
+  "pr_url": "https://github.com/smittix/intercept/pull/443",
+  "base_sha": "6bd91b6a38e5c1d2bb4a8fbe6335d5b384b091f6",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/subghz_inspect.py"
+  ],
+  "metric": "subghz_inspect_envelope_columns_peak_memory_bytes",
+  "kind": "peak_memory_bytes",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "census",
+  "python": "3.12",
+  "prepare": [
+    "mkdir -p instance"
+  ],
+  "target_symbols": {
+    "utils/subghz_inspect.py": [
+      "envelope_columns"
+    ]
+  },
+  "merged_pr_gain_x": 5.0137
+}

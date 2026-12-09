@@ -1,0 +1,15 @@
+--- a/mlx_audio/audio_io.py
++++ b/mlx_audio/audio_io.py
+@@ -719,7 +719,11 @@
+         import array
+ 
+         # Convert to array.array for miniaudio
+-        samples_array = array.array("h", samples_flat.tolist())
++        if type(samples_flat) is np.ndarray:
++            samples_array = array.array("h")
++            samples_array.frombytes(samples_flat.tobytes())
++        else:
++            samples_array = array.array("h", samples_flat.tolist())
+ 
+         # Create DecodedSoundFile
+         sound = miniaudio.DecodedSoundFile(

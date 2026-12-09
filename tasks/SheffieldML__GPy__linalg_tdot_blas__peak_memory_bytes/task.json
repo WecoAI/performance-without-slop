@@ -1,0 +1,29 @@
+{
+  "slug": "SheffieldML__GPy__linalg_tdot_blas__peak_memory_bytes",
+  "repo": "SheffieldML/GPy",
+  "repo_url": "https://github.com/SheffieldML/GPy.git",
+  "pr_number": 1301,
+  "pr_url": "https://github.com/SheffieldML/GPy/pull/1301",
+  "base_sha": "b616c842cd4a4d2ef91ae3d05eacabcd0069ded5",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "GPy/util/linalg.py"
+  ],
+  "metric": "linalg_tdot_blas_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "prepare": [
+    "{uv} build -q --wheel --python {python} -o .pb_wheel",
+    "{python} -c \"import glob, os, zipfile; z = zipfile.ZipFile(glob.glob('.pb_wheel/*.whl')[0]); [z.extract(n, '.') for n in z.namelist() if '.dist-info/' not in n and not os.path.exists(os.path.join('.', n))]\"",
+    "rm -rf .pb_wheel build/lib.*"
+  ],
+  "target_symbols": {
+    "GPy/util/linalg.py": [
+      "tdot_blas"
+    ]
+  },
+  "merged_pr_gain_x": 1.998
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "shankarpandala__lazypredict__ts_preprocessing__phase_anova",
+  "repo": "shankarpandala/lazypredict",
+  "repo_url": "https://github.com/shankarpandala/lazypredict.git",
+  "pr_number": 636,
+  "pr_url": "https://github.com/shankarpandala/lazypredict/pull/636",
+  "base_sha": "0403266f4354170fc57d703577a956d592fb4dd7",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "lazypredict/ts_preprocessing.py"
+  ],
+  "metric": "ts_preprocessing__phase_anova_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "lazypredict/ts_preprocessing.py": [
+      "_phase_anova",
+      "_seasonal_period_of"
+    ]
+  },
+  "merged_pr_gain_x": 3.1969
+}

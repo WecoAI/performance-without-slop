@@ -1,0 +1,35 @@
+{
+ "slug": "lhotse-speech__lhotse__mixer_AudioMixer_mixed_audio__peak_memory_bytes",
+ "repo": "lhotse-speech/lhotse",
+ "base_sha": "3a4f0971f4f05c3d012e36b85097ddb5cb235c33",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/lhotse-speech__lhotse__mixer_AudioMixer_mixed_audio__peak_memory_bytes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/lhotse-speech__lhotse__mixer_AudioMixer_mixed_audio__peak_memory_bytes/bin/python",
+ "metric": "mixer_audiomixer_mixed_audio_peak_memory_bytes",
+ "kind": "memory_bytes",
+ "eval_mode": "deterministic_metric",
+ "direction": "minimize",
+ "goal": "minimize",
+ "deterministic": true,
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "target_files": [
+  "lhotse/audio/mixer.py"
+ ],
+ "target_symbols": {
+  "lhotse/audio/mixer.py": [
+   "AudioMixer.mixed_audio"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "rtol": 0,
+ "atol": 0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "metric_kind": "peak_memory_bytes"
+}

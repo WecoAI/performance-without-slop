@@ -1,0 +1,48 @@
+{
+ "slug": "ashuttl__linecast__textwidth_char_widths",
+ "repo": "ashuttl/linecast",
+ "base_sha": "e3a9c7369bab51330bee21aa98c8cb195bc05939",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/ashuttl__linecast__textwidth_char_widths/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/ashuttl__linecast__textwidth_char_widths/bin/python",
+ "metric": "textwidth_char_widths_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "src/linecast/terminal/textwidth.py"
+ ],
+ "target_symbols": {
+  "src/linecast/terminal/textwidth.py": [
+   "char_widths",
+   "char_width",
+   "_LINKERS",
+   "_VS16",
+   "_EMOJI_PLANE",
+   "_VISIBLE_FORMAT"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_textwidth.py"
+ ]
+}

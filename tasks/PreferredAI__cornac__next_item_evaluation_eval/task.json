@@ -1,0 +1,29 @@
+{
+  "slug": "PreferredAI__cornac__next_item_evaluation_eval",
+  "repo": "PreferredAI/cornac",
+  "repo_url": "https://github.com/PreferredAI/cornac.git",
+  "pr_number": 731,
+  "pr_url": "https://github.com/PreferredAI/cornac/pull/731",
+  "base_sha": "8e81b0bf4e2cb995b9c35dfa3b5dac4a4fa67b57",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "cornac/eval_methods/next_item_evaluation.py"
+  ],
+  "metric": "next_item_evaluation_eval_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{python} setup.py build_ext --inplace",
+    "rm -rf build"
+  ],
+  "target_symbols": {
+    "cornac/eval_methods/next_item_evaluation.py": [
+      "ranking_eval",
+      "NextItemEvaluation.eval"
+    ]
+  },
+  "merged_pr_gain_x": 1.282
+}

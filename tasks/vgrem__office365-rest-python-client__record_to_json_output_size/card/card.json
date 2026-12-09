@@ -1,0 +1,32 @@
+{
+ "slug": "vgrem__office365-rest-python-client__record_to_json_output_size",
+ "repo": "vgrem/office365-rest-python-client",
+ "base_sha": "8f55ba3a9903f426a35c2e33b977a7e2696bd91f",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/vgrem__office365-rest-python-client__record_to_json_output_size/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/vgrem__office365-rest-python-client__record_to_json_output_size/bin/python",
+ "metric": "record_to_json_output_size_ratio",
+ "kind": "output_size",
+ "direction": "minimize",
+ "evaluator": "mm_eval",
+ "split": "heldout_b_multimetric",
+ "target_files": [
+  "office365/runtime/converters/json_file.py"
+ ],
+ "target_symbols": {
+  "office365/runtime/converters/json_file.py": [
+   "record_to_json"
+  ]
+ },
+ "pairs": 9,
+ "min_sample_ms": 40,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "reps": 2,
+ "noise_limit": 0.02,
+ "deferred_slack": 0.5
+}

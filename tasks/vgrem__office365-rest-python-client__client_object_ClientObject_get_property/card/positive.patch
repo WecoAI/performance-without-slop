@@ -1,0 +1,15 @@
+--- a/office365/runtime/client_object.py
++++ b/office365/runtime/client_object.py
+@@ -476,9 +476,10 @@
+         Returns:
+             The property value or default value
+         """
+-        name = type(self)._schema.canonical(name)
++        schema = type(self)._schema
++        name = schema.canonical_names.get(name, name)
+         if default_value is None:
+-            meta = type(self)._schema.properties.get(name)
++            meta = schema.properties.get(name)
+             if meta is not None:
+                 try:
+                     return getattr(self, meta.attr)

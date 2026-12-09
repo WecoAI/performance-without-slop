@@ -1,0 +1,25 @@
+{
+  "slug": "wolph__numpy-stl__ply_write_ply__peak_memory_bytes",
+  "repo": "wolph/numpy-stl",
+  "repo_url": "https://github.com/wolph/numpy-stl.git",
+  "pr_number": 257,
+  "pr_url": "https://github.com/wolph/numpy-stl/pull/257",
+  "base_sha": "cd7441986a49dc06fa638dbe0a1ea5d6bc0a4a94",
+  "language": "Python",
+  "licence": "BSD-3-Clause",
+  "target_files": [
+    "stl/ply.py"
+  ],
+  "metric": "ply_write_ply_peak_memory_bytes",
+  "kind": "peak_memory_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "stl/ply.py": [
+      "write_ply",
+      "_deduplicate_vertices"
+    ]
+  },
+  "merged_pr_gain_x": 3.7342
+}

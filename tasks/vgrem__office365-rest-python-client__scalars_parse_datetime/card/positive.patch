@@ -1,0 +1,19 @@
+--- a/office365/runtime/converters/scalars.py
++++ b/office365/runtime/converters/scalars.py
+@@ -290,6 +290,16 @@
+ 
+     if isinstance(value, str):
+         value = _normalize_datetime_string(value)
++
++    if isinstance(value, str):
++        fractional = "." in value
++        if value.endswith(("Z", "z")):
++            preferred = 1 if fractional else 0
++        elif "+" in value[10:] or "-" in value[10:]:
++            preferred = 5 if fractional else 4
++        else:
++            preferred = 3 if fractional else 2
++        known_formats.insert(0, known_formats.pop(preferred))
+ 
+     for fmt in known_formats:
+         try:

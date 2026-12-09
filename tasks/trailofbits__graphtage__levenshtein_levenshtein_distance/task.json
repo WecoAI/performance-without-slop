@@ -1,0 +1,24 @@
+{
+  "slug": "trailofbits__graphtage__levenshtein_levenshtein_distance",
+  "repo": "trailofbits/graphtage",
+  "repo_url": "https://github.com/trailofbits/graphtage.git",
+  "pr_number": 217,
+  "pr_url": "https://github.com/trailofbits/graphtage/pull/217",
+  "base_sha": "afa9b34ce09327bcd37bb40e9e61ca97c1baa80d",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "graphtage/levenshtein.py"
+  ],
+  "metric": "levenshtein_levenshtein_distance_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "graphtage/levenshtein.py": [
+      "levenshtein_distance"
+    ]
+  },
+  "merged_pr_gain_x": 2.121
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "virgiliojr94__book-to-skill__sanitize_sanitize_extracted_text",
+  "repo": "virgiliojr94/book-to-skill",
+  "repo_url": "https://github.com/virgiliojr94/book-to-skill.git",
+  "pr_number": 304,
+  "pr_url": "https://github.com/virgiliojr94/book-to-skill/pull/304",
+  "base_sha": "a24e62f4d8caf2ee433f6e48d9073800f56f906e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "book_to_skill/sanitize.py"
+  ],
+  "metric": "sanitize_sanitize_extracted_text_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "book_to_skill/sanitize.py": [
+      "sanitize_extracted_text",
+      "is_invisible_codepoint",
+      "fold_cjk_radicals"
+    ]
+  },
+  "merged_pr_gain_x": 1.9992
+}

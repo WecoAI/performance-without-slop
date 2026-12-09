@@ -1,0 +1,91 @@
+diff --git a/jionlp/dictionary/dictionary_loader.py b/jionlp/dictionary/dictionary_loader.py
+index edeaeea..f83984f 100644
+--- a/jionlp/dictionary/dictionary_loader.py
++++ b/jionlp/dictionary/dictionary_loader.py
+@@ -111,61 +111,41 @@ def china_location_loader(detail=False):
+     cur_city = None
+     cur_county = None
+     cur_town = None
+-    cur_village = None
+     location_dict = {}
+ 
+     for item in location_jio:
+-        if not item.startswith('\t'):  # 省
+-            if len(item.strip().split('\t')) != 3:
+-                continue
+-
+-            province, admin_code, alias_name = item.strip().split('\t')
+-            cur_province = province
+-            location_dict.update(
+-                {cur_province: {'_full_name': province,
+-                                '_alias': alias_name,
+-                                '_admin_code': admin_code}})
+-
+-        elif item.startswith('\t\t\t\t'):  # 村、社区
++        if item.startswith('\t\t\t'):
+             if not detail:
+                 continue
+-            cur_village = item.strip()
+-            location_dict[cur_province][cur_city][cur_county][cur_town].update(
+-                {cur_village: None})
++            if item.startswith('\t\t\t\t'):  # 村、社区
++                cur_town[item.strip()] = None
++            else:  # 乡镇、街道
++                cur_town = dict()
++                cur_county[item.strip()] = cur_town
++            continue
+ 
+-        elif item.startswith('\t\t\t'):  # 乡镇、街道
+-            if not detail:
+-                continue
+-            cur_town = item.strip()
+-            location_dict[cur_province][cur_city][cur_county].update(
+-                {cur_town: dict()})
++        segs = item.strip().split('\t')
++        if len(segs) != 3:
++            continue
++        name, admin_code, alias_name = segs
++
++        if not item.startswith('\t'):  # 省
++            cur_province = {'_full_name': name,
++                            '_alias': alias_name,
++                            '_admin_code': admin_code}
++            location_dict[name] = cur_province
+ 
+         elif item.startswith('\t\t'):  # 县、区
+-            if len(item.strip().split('\t')) != 3:
+-                continue
+-            county, admin_code, alias_name = item.strip().split('\t')
+-            cur_county = county
+-            location_dict[cur_province][cur_city].update(
+-                {cur_county: {'_full_name': county,
+-                              '_alias': alias_name,
+-                              '_admin_code': admin_code}})
++            cur_county = {'_full_name': name,
++                          '_alias': alias_name,
++                          '_admin_code': admin_code}
++            cur_city[name] = cur_county
+ 
+         else:  # 市
+-            if len(item.strip().split('\t')) != 3:
+-                continue
+-            city, admin_code, alias_name = item.strip().split('\t')
+-            cur_city = city
+-            if '/' in alias_name:
+-                alias_name_list = alias_name.split('/')
+-                location_dict[cur_province].update(
+-                    {cur_city: {'_full_name': city,
+-                                '_alias': alias_name_list,
+-                                '_admin_code': admin_code}})
+-            else:
+-                location_dict[cur_province].update(
+-                    {cur_city: {'_full_name': city,
+-                                '_alias': [alias_name],
+-                                '_admin_code': admin_code}})
++            cur_city = {'_full_name': name,
++                        '_alias': alias_name.split('/'),
++                        '_admin_code': admin_code}
++            cur_province[name] = cur_city
+ 
+     return location_dict
+ 

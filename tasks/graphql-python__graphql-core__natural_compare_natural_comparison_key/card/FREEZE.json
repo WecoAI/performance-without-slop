@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/graphql-python__graphql-core__natural_compare_natural_comparison_key/card",
+ "metric": "natural_compare_natural_comparison_key_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.2,
+ "baseline_vs_baseline": 0.993291,
+ "positive_control": true,
+ "pre_noise_ms": 0.2,
+ "post_noise_ms": 1.4,
+ "rss0_noise_kb": 240,
+ "pre_noise_drift_ms": [
+  0.09,
+  -0.11,
+  -0.09
+ ],
+ "post_noise_drift_ms": [
+  -0.71,
+  -0.23,
+  -0.55
+ ],
+ "rss0_noise_drift_kb": [
+  84,
+  120,
+  36
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.993291,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=66.469 candidate_ms=65.614 iqr_rel=0.0177 core=10",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 3.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.148395,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=65.935 candidate_ms=140.265 iqr_rel=0.0645 core=10",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 4.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.173578,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=64.445 candidate_ms=139.134 iqr_rel=0.0588 core=10",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 4.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.14452,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=65.854 candidate_ms=140.507 iqr_rel=0.0786 core=10",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 4.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 2.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 2.0
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 64.88 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 8.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.051898,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=27 baseline_ms=66.509 candidate_ms=4.144 iqr_rel=0.0159 core=10",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 8.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.992838,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=66.369 candidate_ms=65.898 iqr_rel=0.0319 core=10",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 3.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 513 ms over 9 pairs (1284 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 4.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 1003 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 4.9
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.002718,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=66.923 candidate_ms=66.997 iqr_rel=0.0176 core=10",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 3.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 1.8
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=docs/conf.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=src/sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.641166,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=65.842 candidate_ms=42.176 iqr_rel=0.0237 core=10",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 3.7
+  }
+ ],
+ "at": "2026-12-07T19:41:36Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "303834f5f737d92ed529d1c52f713cab80bffaf9d59f4026d0f9098d5a20338e",
+   "positive.patch": "c92a55c284379432972fe26ffe9bc96a6227254d7efd29c5d42e36e590ec1dea",
+   "workload.py": "e50ccf2479072ecfb73dc451c290bc1da88bf0ea86b562f993b498775a99638c"
+  },
+  "baseline_manifest_sha256": "b86115e64f4ad2e778c5fad3010f99be0820ad623b396056c3d1e026207aa3a9",
+  "baseline_files": 406,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/graphql-python__graphql-core__natural_compare_natural_comparison_key/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "29ca6e5a0aeb586af6566f040c84952abe795ce90f5a9c38bdaacac2fd631abf"
+ }
+}

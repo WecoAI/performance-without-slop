@@ -1,0 +1,61 @@
+{
+ "slug": "domokane__FinancePy__bond_dirty_price_from_discount_curve",
+ "repo": "domokane/FinancePy",
+ "base_sha": "0b0dc17ab3bcdaa0a21ae73b734f2641c9e5cf41",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/domokane__FinancePy__bond_dirty_price_from_discount_curve/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/domokane__FinancePy__bond_dirty_price_from_discount_curve/bin/python",
+ "metric": "bond_dirty_price_from_discount_curve_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "financepy/products/bonds/bond.py"
+ ],
+ "target_symbols": {
+  "financepy/products/bonds/bond.py": [
+   "Bond.dirty_price_from_discount_curve"
+  ]
+ },
+ "pairs": 9,
+ "reps": 4,
+ "min_sample_ms": 40,
+ "noise_limit": 0.05,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/unit/test_bond.py",
+  "tests/unit/test_bond_annuity.py",
+  "tests/unit/test_bond_bootstrap_discount_curve.py",
+  "tests/unit/test_bond_convertible.py",
+  "tests/unit/test_bond_embedded_option.py",
+  "tests/unit/test_bond_frn.py",
+  "tests/unit/test_bond_futures.py",
+  "tests/unit/test_bond_inflation.py",
+  "tests/unit/test_bond_mortgage.py",
+  "tests/unit/test_bond_mortgage_rates.py",
+  "tests/unit/test_bond_option.py",
+  "tests/unit/test_bond_parametric_yield_curve.py",
+  "tests/unit/test_bond_perpetual.py",
+  "tests/unit/test_bond_portfolio.py",
+  "tests/unit/test_bond_z_spread.py"
+ ]
+}

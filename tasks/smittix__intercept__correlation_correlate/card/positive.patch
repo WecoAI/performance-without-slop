@@ -1,0 +1,28 @@
+diff --git a/utils/correlation.py b/utils/correlation.py
+index b8e59428..37ad66dc 100644
+--- a/utils/correlation.py
++++ b/utils/correlation.py
+@@ -66,16 +66,18 @@ class DeviceCorrelator:
+         """
+         correlations = []
+ 
++        bt_observations = []
++        for bt_mac, bt_data in bt_devices.items():
++            bt_obs = self._to_observation(bt_mac, bt_data, "bluetooth")
++            if bt_obs:
++                bt_observations.append((bt_mac, bt_obs))
++
+         for wifi_mac, wifi_data in wifi_devices.items():
+             wifi_obs = self._to_observation(wifi_mac, wifi_data, "wifi")
+             if not wifi_obs:
+                 continue
+ 
+-            for bt_mac, bt_data in bt_devices.items():
+-                bt_obs = self._to_observation(bt_mac, bt_data, "bluetooth")
+-                if not bt_obs:
+-                    continue
+-
++            for bt_mac, bt_obs in bt_observations:
+                 confidence = self._calculate_confidence(wifi_obs, bt_obs)
+ 
+                 if confidence >= self.min_confidence:

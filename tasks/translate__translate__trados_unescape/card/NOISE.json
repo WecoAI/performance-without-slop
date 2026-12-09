@@ -1,0 +1,210 @@
+{
+ "status": "PASS",
+ "score": 1.001673563526685,
+ "baseline_score": 1.0,
+ "candidate_score": 1.001673563526685,
+ "ratios": [
+  0.9949389387029783,
+  0.9960382446530663,
+  0.9961847376031692,
+  0.9963898357023996,
+  1.001673563526685,
+  1.001963518248332,
+  1.0020371324149977,
+  1.002718574598859,
+  1.0115625570228524
+ ],
+ "iqr_rel": 0.006255892744885925,
+ "changed_files": [],
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "split": "dev",
+ "baseline_ms": 552.322162,
+ "candidate_ms": 553.823691,
+ "kind": "wall",
+ "pairs": 9,
+ "bench_core": 21,
+ "oracle_core": 29,
+ "samples": [
+  {
+   "seed": 926372195,
+   "split": "dev",
+   "A": {
+    "wall_ms": 552.1444,
+    "post_ms": 99.919081,
+    "cpu_ms": 540.0,
+    "peak_kb": 13968,
+    "hwm_kb": 152024,
+    "peak_alloc_bytes": 0
+   },
+   "B": {
+    "wall_ms": 550.151068,
+    "post_ms": 102.222745,
+    "cpu_ms": 550.0,
+    "peak_kb": 13964,
+    "hwm_kb": 151944,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 539679085,
+   "split": "dev",
+   "B": {
+    "wall_ms": 556.746238,
+    "post_ms": 101.649051,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 13640,
+    "hwm_kb": 304576,
+    "peak_alloc_bytes": 0
+   },
+   "A": {
+    "wall_ms": 550.38241,
+    "post_ms": 102.637877,
+    "cpu_ms": 550.0,
+    "peak_kb": 13556,
+    "hwm_kb": 304572,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 1733138872,
+   "split": "dev",
+   "A": {
+    "wall_ms": 557.351428,
+    "post_ms": 94.58358,
+    "cpu_ms": 550.0000000000002,
+    "peak_kb": 37972,
+    "hwm_kb": 339632,
+    "peak_alloc_bytes": 0
+   },
+   "B": {
+    "wall_ms": 555.143338,
+    "post_ms": 97.77609,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 38888,
+    "hwm_kb": 340468,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 1424435436,
+   "split": "dev",
+   "B": {
+    "wall_ms": 554.988088,
+    "post_ms": 95.180394,
+    "cpu_ms": 560.0,
+    "peak_kb": 37868,
+    "hwm_kb": 340468,
+    "peak_alloc_bytes": 0
+   },
+   "A": {
+    "wall_ms": 554.060832,
+    "post_ms": 94.993133,
+    "cpu_ms": 550.0000000000002,
+    "peak_kb": 37112,
+    "hwm_kb": 339792,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 1469632625,
+   "split": "dev",
+   "A": {
+    "wall_ms": 554.115553,
+    "post_ms": 94.329039,
+    "cpu_ms": 559.9999999999997,
+    "peak_kb": 39768,
+    "hwm_kb": 342700,
+    "peak_alloc_bytes": 0
+   },
+   "B": {
+    "wall_ms": 555.203569,
+    "post_ms": 97.605919,
+    "cpu_ms": 560.0000000000005,
+    "peak_kb": 40472,
+    "hwm_kb": 343552,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 192542917,
+   "split": "dev",
+   "B": {
+    "wall_ms": 553.823691,
+    "post_ms": 94.49789,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 40796,
+    "hwm_kb": 343552,
+    "peak_alloc_bytes": 0
+   },
+   "A": {
+    "wall_ms": 552.322162,
+    "post_ms": 93.840346,
+    "cpu_ms": 559.9999999999997,
+    "peak_kb": 39864,
+    "hwm_kb": 342700,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 310132640,
+   "split": "dev",
+   "A": {
+    "wall_ms": 552.00023,
+    "post_ms": 97.351577,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 38308,
+    "hwm_kb": 342700,
+    "peak_alloc_bytes": 0
+   },
+   "B": {
+    "wall_ms": 549.206523,
+    "post_ms": 95.070413,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 37672,
+    "hwm_kb": 343552,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 1931927059,
+   "split": "dev",
+   "B": {
+    "wall_ms": 551.462736,
+    "post_ms": 95.240845,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 41400,
+    "hwm_kb": 343552,
+    "peak_alloc_bytes": 0
+   },
+   "A": {
+    "wall_ms": 553.574769,
+    "post_ms": 94.46642,
+    "cpu_ms": 549.9999999999998,
+    "peak_kb": 40484,
+    "hwm_kb": 342700,
+    "peak_alloc_bytes": 0
+   }
+  },
+  {
+   "seed": 1178770306,
+   "split": "dev",
+   "A": {
+    "wall_ms": 549.290263,
+    "post_ms": 95.692217,
+    "cpu_ms": 539.9999999999991,
+    "peak_kb": 35832,
+    "hwm_kb": 342700,
+    "peak_alloc_bytes": 0
+   },
+   "B": {
+    "wall_ms": 550.40924,
+    "post_ms": 96.298291,
+    "cpu_ms": 549.999999999999,
+    "peak_kb": 35180,
+    "hwm_kb": 343552,
+    "peak_alloc_bytes": 0
+   }
+  }
+ ]
+}

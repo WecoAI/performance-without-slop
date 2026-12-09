@@ -1,0 +1,24 @@
+{
+  "slug": "ikalchev__HAP-python__camera_talkback_is_allowed_sender",
+  "repo": "ikalchev/HAP-python",
+  "repo_url": "https://github.com/ikalchev/HAP-python.git",
+  "pr_number": 529,
+  "pr_url": "https://github.com/ikalchev/HAP-python/pull/529",
+  "base_sha": "3a2c7641e2fdcf09b3b58f1e4f52d05811a326e1",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "pyhap/camera_talkback.py"
+  ],
+  "metric": "camera_talkback_is_allowed_sender_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyhap/camera_talkback.py": [
+      "is_allowed_sender"
+    ]
+  },
+  "merged_pr_gain_x": 10.7759
+}

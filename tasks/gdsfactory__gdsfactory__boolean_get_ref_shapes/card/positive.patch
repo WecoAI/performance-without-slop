@@ -1,0 +1,20 @@
+--- a/gdsfactory/boolean.py
++++ b/gdsfactory/boolean.py
+@@ -85,11 +85,14 @@
+         base_inst_region = kf.kdb.Region(ref.cell.begin_shapes_rec(layer_index))
+ 
+         br = kf.kdb.Region()
+-        for ia in range(ref.na):
+-            for ib in range(ref.nb):
++        na, nb = ref.na, ref.nb
++        a, b = ref.a, ref.b
++        trans = ref.cplx_trans
++        for ia in range(na):
++            for ib in range(nb):
+                 br.insert(
+                     base_inst_region.transformed(
+-                        ref.cplx_trans * kf.kdb.ICplxTrans(ia * ref.a + ib * ref.b)
++                        trans * kf.kdb.ICplxTrans(ia * a + ib * b)
+                     )
+                 )
+     else:

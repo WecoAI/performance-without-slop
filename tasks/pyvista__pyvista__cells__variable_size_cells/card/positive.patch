@@ -1,0 +1,20 @@
+--- a/pyvista/core/utilities/cells.py
++++ b/pyvista/core/utilities/cells.py
+@@ -247,7 +247,7 @@
+ 
+     # Uniform case: a 2D [N, D] array is N cells with D points each.
+     if isinstance(cells_arr, np.ndarray):
+-        if cells_arr.ndim == 2 and np.issubdtype(cells_arr.dtype, np.integer):
++        if cells_arr.ndim == 2 and cells_arr.dtype.kind in 'ium':
+             _check_cell_indices(cells_arr, elem_t, nr_points)
+             nr_elems, nr_points_per_elem = cells_arr.shape
+             types = np.array([elem_t] * nr_elems, dtype=np.uint8)
+@@ -264,7 +264,7 @@
+     # Ragged case: a sequence of per-cell 1D index arrays.
+     per_cell = [np.asarray(cell) for cell in cells_arr]
+     for cell in per_cell:
+-        if cell.ndim != 1 or not np.issubdtype(cell.dtype, np.integer) or cell.size == 0:
++        if cell.ndim != 1 or cell.dtype.kind not in 'ium' or cell.size == 0:
+             msg = (
+                 f"Each cell of type '{elem_t.name}' must be a non-empty 1D array of "
+                 f'integer point indices.'

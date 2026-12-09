@@ -1,0 +1,49 @@
+{
+ "slug": "omicverse__omicverse__aucell__func_aucell",
+ "repo": "omicverse/omicverse",
+ "base_sha": "d94cf1da2d71a44b8ce95436ff782064c56225b1",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/omicverse__omicverse__aucell__func_aucell/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/omicverse__omicverse__aucell__func_aucell/bin/python",
+ "metric": "aucell__func_aucell_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "omicverse/es/_aucell.py"
+ ],
+ "target_symbols": {
+  "omicverse/es/_aucell.py": [
+   "_func_aucell",
+   "_auc",
+   "_validate_n_up"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "PYTHONWARNINGS": "ignore"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/test_es_methods.py",
+  "-k",
+  "aucell or test_decoupler_dispatcher"
+ ],
+ "test_cmd_source": "CI .github/workflows/python-package.yml: `python -m pytest`. The workload names tests/test_es_methods.py -k \"aucell or test_decoupler_dispatcher\"."
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "translate__translate__standard_StandardChecker_pythonbraceformat",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6722,
+  "pr_url": "https://github.com/translate/translate/pull/6722",
+  "base_sha": "4d2eee68a7d8ba841ab0e1b3082507ca3d4768c7",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/filters/checks/standard.py"
+  ],
+  "metric": "standard_standardchecker_pythonbraceformat_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/filters/checks/standard.py": [
+      "StandardChecker.pythonbraceformat"
+    ]
+  },
+  "merged_pr_gain_x": 5.244
+}

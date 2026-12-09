@@ -1,0 +1,25 @@
+{
+  "slug": "datajuicer__data-juicer__pii_redaction_mapper_PiiRedactionMapper__redact_",
+  "repo": "datajuicer/data-juicer",
+  "repo_url": "https://github.com/datajuicer/data-juicer.git",
+  "pr_number": 1180,
+  "pr_url": "https://github.com/datajuicer/data-juicer/pull/1180",
+  "base_sha": "5f8df3e0ea46c03fbbcd388a937dc1026f8dbd4d",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "data_juicer/ops/mapper/pii_redaction_mapper.py"
+  ],
+  "metric": "pii_redaction_mapper_piiredactionmapper__redact__time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "data_juicer/ops/mapper/pii_redaction_mapper.py": [
+      "PiiRedactionMapper._redact_text",
+      "_compile_patterns"
+    ]
+  },
+  "merged_pr_gain_x": 1.3856
+}

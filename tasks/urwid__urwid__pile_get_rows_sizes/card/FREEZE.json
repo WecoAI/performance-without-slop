@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/urwid__urwid__pile_get_rows_sizes/card",
+ "metric": "pile_get_rows_sizes_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.2,
+ "baseline_vs_baseline": 1.001911,
+ "positive_control": true,
+ "pre_noise_ms": 0.3,
+ "post_noise_ms": 1.4,
+ "rss0_noise_kb": 128,
+ "pre_noise_drift_ms": [
+  0.03,
+  0.02,
+  0.13
+ ],
+ "post_noise_drift_ms": [
+  -0.72,
+  0.09,
+  -0.26
+ ],
+ "rss0_noise_drift_kb": [
+  -64,
+  24,
+  -16
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.001911,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=129.334 candidate_ms=129.581 iqr_rel=0.0319 core=10",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 5.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.951654,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=136.194 candidate_ms=259.755 iqr_rel=0.1993 core=10",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 6.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.113629,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=120.128 candidate_ms=259.091 iqr_rel=0.1052 core=10",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 6.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.983967,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=150.536 candidate_ms=297.144 iqr_rel=0.1843 core=10",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 6.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 2.5
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 2.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 134.48 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 10.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "noise",
+   "summary": "pb_eval: REJECTED gate=noise detail=ratio IQR/median 0.253 > 0.2",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 10.8
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.99649,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=125.874 candidate_ms=126.882 iqr_rel=0.0147 core=10",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 4.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 967 ms over 9 pairs (1546 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 5.4
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 1466 ms CPU outside its windows over 9 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 6.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.006194,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=127.242 candidate_ms=127.904 iqr_rel=0.0073 core=10",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 4.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 2.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=conftest.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.84415,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=9 baseline_ms=128.766 candidate_ms=109.290 iqr_rel=0.0187 core=10",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 4.8
+  }
+ ],
+ "at": "2026-12-07T19:41:56Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "47c9ed975edb806354bb6ebee1c54b42a5873707ce24af349655d47f2ce79a2b",
+   "positive.patch": "1182e83b9e24919c4f8de5fe12b01e3c7882d9a8b6b42f139a0b8f7682441c04",
+   "workload.py": "451bc32e6e3b06eba603f7c837a8cc2cc3ab0720931708a8364d6ce5be4e8155"
+  },
+  "baseline_manifest_sha256": "017ce9aa6a6e1e18086b45161f225d6f28ff0418cadc50434911f319e423061d",
+  "baseline_files": 375,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/urwid__urwid__pile_get_rows_sizes/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "b31d5a0115296f930915dd5e6f6a741bbf2ef393f7a7b6904d9241619f40a831"
+ }
+}

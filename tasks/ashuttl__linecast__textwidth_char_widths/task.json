@@ -1,0 +1,29 @@
+{
+  "slug": "ashuttl__linecast__textwidth_char_widths",
+  "repo": "ashuttl/linecast",
+  "repo_url": "https://github.com/ashuttl/linecast.git",
+  "pr_number": 148,
+  "pr_url": "https://github.com/ashuttl/linecast/pull/148",
+  "base_sha": "e3a9c7369bab51330bee21aa98c8cb195bc05939",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/linecast/terminal/textwidth.py"
+  ],
+  "metric": "textwidth_char_widths_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/linecast/terminal/textwidth.py": [
+      "char_widths",
+      "char_width",
+      "_LINKERS",
+      "_VS16",
+      "_EMOJI_PLANE",
+      "_VISIBLE_FORMAT"
+    ]
+  },
+  "merged_pr_gain_x": 1.7173
+}

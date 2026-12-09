@@ -1,0 +1,44 @@
+{
+  "slug": "chenxiachan__textfold__semantic_normalize",
+  "repo": "chenxiachan/textfold",
+  "repo_url": "https://github.com/chenxiachan/textfold.git",
+  "pr_number": 118,
+  "pr_url": "https://github.com/chenxiachan/textfold/pull/118",
+  "base_sha": "a2eea4cc046be14d6f58ebd66dad780dcae73182",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "textfold/semantic.py"
+  ],
+  "metric": "semantic_normalize_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "textfold/semantic.py": [
+      "normalize",
+      "_ours",
+      "_sanitize",
+      "_diagrams",
+      "_keep_classes",
+      "_math",
+      "_footnotes",
+      "_caption",
+      "_sibling",
+      "_lone_img",
+      "_loose_images",
+      "_images",
+      "_unfold_tables",
+      "_tables",
+      "_wrap_inline",
+      "_lists",
+      "_flow",
+      "_split_p",
+      "slug",
+      "_sections",
+      "_bibliography"
+    ]
+  },
+  "merged_pr_gain_x": 1.4237
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "smittix__intercept__subghz_inspect_read_iq_window",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 425,
+  "pr_url": "https://github.com/smittix/intercept/pull/425",
+  "base_sha": "947d7eff14dc948416559de13b26fa7771bd87d9",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/subghz_inspect.py"
+  ],
+  "metric": "subghz_inspect_read_iq_window_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "utils/subghz_inspect.py": [
+      "read_iq_window"
+    ]
+  },
+  "merged_pr_gain_x": 2.0
+}

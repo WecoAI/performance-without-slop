@@ -1,0 +1,19 @@
+diff --git a/bt/backtest.py b/bt/backtest.py
+index b51cd32..6470274 100644
+--- a/bt/backtest.py
++++ b/bt/backtest.py
+@@ -306,6 +306,14 @@ class Backtest:
+         # Expand positionally so duplicate date labels retain their existing behavior.
+         positional = data.set_axis(pd.RangeIndex(len(data)))
+         dtypes = [positional.dtype] if isinstance(data, pd.Series) else positional.dtypes
++        # Homogeneous non-integer frames need no per-column precision checks.
++        if isinstance(data, pd.DataFrame) and all(
++            not isinstance(dtype, np.dtype) or dtype.kind not in "iu"
++            for dtype in dtypes.unique()
++        ):
++            positional = positional.reindex(pd.RangeIndex(-1, len(data)))
++            index = data.index.insert(0, data.index[0] - pd.DateOffset(days=1))
++            return positional.set_axis(index)
+         nullable = {}
+         for i, dtype in enumerate(dtypes):
+             if not isinstance(dtype, np.dtype) or dtype.kind not in "iu":

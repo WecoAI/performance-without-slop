@@ -1,0 +1,27 @@
+{
+  "slug": "dongrixinyu__JioNLP__dictionary_loader_china_location_loader",
+  "repo": "dongrixinyu/JioNLP",
+  "repo_url": "https://github.com/dongrixinyu/JioNLP.git",
+  "pr_number": 320,
+  "pr_url": "https://github.com/dongrixinyu/JioNLP/pull/320",
+  "base_sha": "13de3f2fdad7d6deacfedd559674b6bfa1fc508b",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "jionlp/dictionary/dictionary_loader.py"
+  ],
+  "metric": "dictionary_loader_china_location_loader_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "prepare": [
+    "{python} -c 'import jionlp'"
+  ],
+  "target_symbols": {
+    "jionlp/dictionary/dictionary_loader.py": [
+      "china_location_loader"
+    ]
+  },
+  "merged_pr_gain_x": 1.5967
+}

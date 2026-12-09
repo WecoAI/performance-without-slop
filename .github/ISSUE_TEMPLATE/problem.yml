@@ -1,0 +1,37 @@
+name: Report a problem
+description: A task that does not set up, a wrong measurement, a score you cannot reproduce, or a bug in a command
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report a way out of the sandbox or a way to forge a score here: see [SECURITY.md](https://github.com/WecoAI/performance-without-slop/blob/main/SECURITY.md).
+  - type: input
+    id: task
+    attributes:
+      label: Task
+      description: The task's folder name under `tasks/`, or "all" if it is not about one task
+      placeholder: maroba__findiff__findiff_apply_to_array
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The command you ran and what it printed. Remove any API key first.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Linux distribution and kernel, Python and uv versions, the commit of this repository, and Docker or Harbor versions if you used them
+    validations:
+      required: true

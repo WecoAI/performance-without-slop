@@ -1,0 +1,26 @@
+{
+  "slug": "opengeos__segment-geospatial__samgeo3_save_masks",
+  "repo": "opengeos/segment-geospatial",
+  "repo_url": "https://github.com/opengeos/segment-geospatial.git",
+  "pr_number": 564,
+  "pr_url": "https://github.com/opengeos/segment-geospatial/pull/564",
+  "base_sha": "0d7a4ac1b3f6afe1970ee0ae5c11ba1da6bbb49e",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "samgeo/samgeo3.py"
+  ],
+  "metric": "samgeo3_save_masks_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "samgeo/samgeo3.py": [
+      "SamGeo3.save_masks",
+      "SamGeo3._score_at"
+    ]
+  },
+  "merged_pr_gain_x": 3.5672
+}

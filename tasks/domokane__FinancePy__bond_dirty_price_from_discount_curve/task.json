@@ -1,0 +1,24 @@
+{
+  "slug": "domokane__FinancePy__bond_dirty_price_from_discount_curve",
+  "repo": "domokane/FinancePy",
+  "repo_url": "https://github.com/domokane/FinancePy.git",
+  "pr_number": 449,
+  "pr_url": "https://github.com/domokane/FinancePy/pull/449",
+  "base_sha": "0b0dc17ab3bcdaa0a21ae73b734f2641c9e5cf41",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "financepy/products/bonds/bond.py"
+  ],
+  "metric": "bond_dirty_price_from_discount_curve_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "financepy/products/bonds/bond.py": [
+      "Bond.dirty_price_from_discount_curve"
+    ]
+  },
+  "merged_pr_gain_x": 3.496
+}

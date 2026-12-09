@@ -1,0 +1,27 @@
+{
+  "slug": "HKUDS__RAG-Anything__mineru_content__text_value",
+  "repo": "HKUDS/RAG-Anything",
+  "repo_url": "https://github.com/HKUDS/RAG-Anything.git",
+  "pr_number": 473,
+  "pr_url": "https://github.com/HKUDS/RAG-Anything/pull/473",
+  "base_sha": "2cd2b3329c470ccb53923f8a6d320596b34e56c5",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "raganything/mineru_content.py"
+  ],
+  "metric": "mineru_content__text_value_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "raganything/mineru_content.py": [
+      "_text_value",
+      "_join_text_parts",
+      "_needs_span_separator",
+      "_is_cjk"
+    ]
+  },
+  "merged_pr_gain_x": 1.66
+}

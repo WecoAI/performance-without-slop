@@ -1,0 +1,56 @@
+diff --git a/src/graphql/execution/values.py b/src/graphql/execution/values.py
+index c913e39..6ce1113 100644
+--- a/src/graphql/execution/values.py
++++ b/src/graphql/execution/values.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++from itertools import repeat
+ from typing import TYPE_CHECKING, Any, NamedTuple, TypeAlias
+ 
+ from ..error import GraphQLError
+@@ -214,22 +215,28 @@ def input_is_nested_too_deeply(value: Any, type_: GraphQLInputType) -> bool:
+ 
+     :meta private:
+     """
+-    stack = [(value, type_, 0)]
++    stack = [(iter(((value, type_),)), 0)]
+     while stack:
+-        value, type_, depth = stack.pop()
+-        if depth > MAX_NESTING_DEPTH:
+-            return True
+-        if is_non_null_type(type_):
+-            type_ = type_.of_type
+-        if is_list_type(type_):
+-            items = value if isinstance(value, (list, tuple)) else [value]
+-            stack.extend((item, type_.of_type, depth + 1) for item in items)
+-        elif is_input_object_type(type_) and isinstance(value, dict):
+-            stack.extend(
+-                (value[name], field.type, depth + 1)
+-                for name, field in type_.fields.items()
+-                if name in value
+-            )
++        pairs, depth = stack[-1]
++        for value, type_ in pairs:
++            if depth > MAX_NESTING_DEPTH:
++                return True
++            if is_non_null_type(type_):
++                type_ = type_.of_type
++            if is_list_type(type_):
++                items = value if isinstance(value, (list, tuple)) else [value]
++                stack.append((zip(items, repeat(type_.of_type)), depth + 1))
++                break
++            if is_input_object_type(type_) and isinstance(value, dict):
++                fields = [
++                    (value[name], field.type)
++                    for name, field in type_.fields.items()
++                    if name in value
++                ]
++                stack.append((iter(fields), depth + 1))
++                break
++        else:
++            stack.pop()
+     return False
+ 
+ 

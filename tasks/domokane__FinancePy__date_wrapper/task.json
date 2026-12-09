@@ -1,0 +1,31 @@
+{
+  "slug": "domokane__FinancePy__date_wrapper",
+  "repo": "domokane/FinancePy",
+  "repo_url": "https://github.com/domokane/FinancePy.git",
+  "pr_number": 432,
+  "pr_url": "https://github.com/domokane/FinancePy/pull/432",
+  "base_sha": "d937b34748cf508344195d77e0fe7cb8bbb771c5",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "financepy/utils/date.py"
+  ],
+  "metric": "date_wrapper_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "financepy/utils/date.py": [
+      "vectorisation_helper",
+      "Date.__gt__",
+      "Date.__lt__",
+      "Date.__ge__",
+      "Date.__le__",
+      "Date.__sub__",
+      "Date.__rsub__",
+      "Date.__eq__"
+    ]
+  },
+  "merged_pr_gain_x": 1.426
+}

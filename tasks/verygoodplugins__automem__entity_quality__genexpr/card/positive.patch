@@ -1,0 +1,35 @@
+--- a/automem/utils/entity_quality.py	2026-11-01 02:16:11.561843865 +0000
++++ b/automem/utils/entity_quality.py	2026-11-01 02:19:23.685830532 +0000
+@@ -398,6 +398,8 @@
+ 
+     token = parts[0]
+     for root in _ACTION_STATUS_ROOTS:
++        if not token.startswith(root[:-1]):
++            continue
+         variants = {root, f"{root}s", f"{root}ed", f"{root}ing"}
+         if root.endswith("e"):
+             variants.add(f"{root}d")
+@@ -617,15 +619,14 @@
+     if normalized_category == "people":
+         if any(not re.fullmatch(r"[a-z]+", token) for token in tokens):
+             return reject("non_name_people_slug")
+-        if any(
+-            token in _ACTION_PREFIXES
+-            or token in _GENERIC_ENTITY_TOKENS
+-            or token in _GENERATED_PHRASE_TOKENS
+-            or token in _MARKDOWN_OR_CODE_TOKENS
+-            or token in _MARKDOWN_OR_CODE_SECONDARY_TOKENS
+-            or token in _NON_PERSON_TECH_TOKENS
+-            or token in _NON_PERSON_COMMON_TOKENS
+-            for token in tokens
++        if not (
++            _ACTION_PREFIXES.isdisjoint(tokens)
++            and _GENERIC_ENTITY_TOKENS.isdisjoint(tokens)
++            and _GENERATED_PHRASE_TOKENS.isdisjoint(tokens)
++            and _MARKDOWN_OR_CODE_TOKENS.isdisjoint(tokens)
++            and _MARKDOWN_OR_CODE_SECONDARY_TOKENS.isdisjoint(tokens)
++            and _NON_PERSON_TECH_TOKENS.isdisjoint(tokens)
++            and _NON_PERSON_COMMON_TOKENS.isdisjoint(tokens)
+         ):
+             return reject("low_signal_people_slug")
+         if not _has_person_name_shape(tokens):

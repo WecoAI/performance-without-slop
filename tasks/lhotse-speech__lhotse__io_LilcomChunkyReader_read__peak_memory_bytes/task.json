@@ -1,0 +1,24 @@
+{
+  "slug": "lhotse-speech__lhotse__io_LilcomChunkyReader_read__peak_memory_bytes",
+  "repo": "lhotse-speech/lhotse",
+  "repo_url": "https://github.com/lhotse-speech/lhotse.git",
+  "pr_number": 1661,
+  "pr_url": "https://github.com/lhotse-speech/lhotse/pull/1661",
+  "base_sha": "3a4f0971f4f05c3d012e36b85097ddb5cb235c33",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "lhotse/features/io.py"
+  ],
+  "metric": "io_lilcomchunkyreader_read_peak_memory_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "lhotse/features/io.py": [
+      "LilcomChunkyReader.read"
+    ]
+  },
+  "merged_pr_gain_x": 1.118
+}

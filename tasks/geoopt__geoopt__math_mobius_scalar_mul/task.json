@@ -1,0 +1,25 @@
+{
+  "slug": "geoopt__geoopt__math_mobius_scalar_mul",
+  "repo": "geoopt/geoopt",
+  "repo_url": "https://github.com/geoopt/geoopt.git",
+  "pr_number": 281,
+  "pr_url": "https://github.com/geoopt/geoopt/pull/281",
+  "base_sha": "d2c542d7a3ec2057a4f1dbb8862ba371ca8eb386",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "geoopt/manifolds/stereographic/math.py"
+  ],
+  "metric": "math_mobius_scalar_mul_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "geoopt/manifolds/stereographic/math.py": [
+      "mobius_scalar_mul",
+      "_mobius_scalar_mul"
+    ]
+  },
+  "merged_pr_gain_x": 1.206
+}

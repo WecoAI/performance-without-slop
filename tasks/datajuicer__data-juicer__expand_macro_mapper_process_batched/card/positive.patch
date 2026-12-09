@@ -1,0 +1,47 @@
+diff --git a/data_juicer/ops/mapper/expand_macro_mapper.py b/data_juicer/ops/mapper/expand_macro_mapper.py
+index 61e104b..8e4cd9d 100644
+--- a/data_juicer/ops/mapper/expand_macro_mapper.py
++++ b/data_juicer/ops/mapper/expand_macro_mapper.py
+@@ -19,6 +19,9 @@ class ExpandMacroMapper(Mapper):
+ 
+     _batched_op = True
+ 
++    _template_reg = re.compile("")
++    _alnum_chars = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
++
+     def __init__(self, *args, **kwargs):
+         """
+         Initialization method.
+@@ -71,15 +74,23 @@ class ExpandMacroMapper(Mapper):
+ 
+             # inline-expand all non-arg macros
+             for macro_name, macro_value in non_arg_macros.items():
+-                text = re.sub(
+-                    # use a lookahead to make sure that the macro is not part
+-                    # of a longer alphanumeric word without consuming the next
+-                    # character, so macros at the end of the text or directly
+-                    # followed by another macro are expanded too
+-                    pattern=macro_name + r"(?![a-zA-Z0-9])",
+-                    repl=macro_value,
+-                    string=text,
+-                )
++                # the escaped name only matches itself, so plain string
++                # splitting finds the same occurrences as a regex would,
++                # without compiling one pattern per macro
++                raw_name = "\\" + macro_name[2:]
++                parts = text.split(raw_name)
++                if len(parts) == 1:
++                    continue
++                # resolve the escapes of the replacement template once
++                macro_value = self._template_reg.sub(macro_value, "", count=1)
++                pieces = [parts[0]]
++                for part in parts[1:]:
++                    # make sure that the macro is not part of a longer
++                    # alphanumeric word, so macros at the end of the text or
++                    # directly followed by another macro are expanded too
++                    pieces.append(raw_name if part[:1] in self._alnum_chars else macro_value)
++                    pieces.append(part)
++                text = "".join(pieces)
+ 
+             # inline-expand all macros that use args
+             # TODO: inline-expand macros with args

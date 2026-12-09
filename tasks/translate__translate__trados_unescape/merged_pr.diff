@@ -1,0 +1,13 @@
+diff --git a/translate/storage/trados.py b/translate/storage/trados.py
+index 469a38bfd6..0d298fb8b6 100644
+--- a/translate/storage/trados.py
++++ b/translate/storage/trados.py
+@@ -87,6 +87,8 @@
+ 
+ def unescape(text):
+     """Convert Trados text to normal Unicode string."""
++    if type(text) is str and "\\" not in text:
++        return text
+     for trados_escape, char in RTF_ESCAPES.items():
+         text = text.replace(trados_escape, char)
+     return text

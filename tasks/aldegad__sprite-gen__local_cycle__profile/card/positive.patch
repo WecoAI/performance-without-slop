@@ -1,0 +1,17 @@
+--- a/sprite_gen/video/local_cycle.py
++++ b/sprite_gen/video/local_cycle.py
+@@ -177,8 +177,13 @@
+ 
+ def _profile(distances, js, radius, lo, hi):
+     n = len(distances)
++    first = max(2, lo//2)
++    if len(js) >= radius+1 and len(js) and js.max()+hi+1 < n and first < hi+2 and len(js)*(hi+2-first) <= 65536:
++        lags = np.arange(first, hi+2)
++        values = distances[js[None, :], js[None, :]+lags[:, None]].mean(axis=1)
++        return dict(zip(lags.tolist(), map(float, values)))
+     profile = {}
+-    for lag in range(max(2, lo//2), hi+2):
++    for lag in range(first, hi+2):
+         observed = js[js+lag < n]
+         if len(observed) >= radius+1:
+             profile[lag] = float(distances[observed, observed+lag].mean())

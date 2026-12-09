@@ -1,0 +1,11 @@
+--- a/ensemble_boxes/ensemble_boxes_wbf_quadrangle.py
++++ b/ensemble_boxes/ensemble_boxes_wbf_quadrangle.py
+@@ -25,7 +25,7 @@
+     pts = pts[np.argsort(angles)]
+     # Rotate the ordering so the top-left-most vertex (min y, then min x) comes first.
+     start = np.lexsort((pts[:, 0], pts[:, 1]))[0]
+-    pts = np.roll(pts, -start, axis=0)
++    pts = pts[(np.arange(4) + start) % 4]
+     return pts
+ 
+ 

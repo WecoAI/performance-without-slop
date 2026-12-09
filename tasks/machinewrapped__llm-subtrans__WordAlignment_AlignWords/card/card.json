@@ -1,0 +1,38 @@
+{
+ "slug": "machinewrapped__llm-subtrans__WordAlignment_AlignWords",
+ "repo": "machinewrapped/llm-subtrans",
+ "base_sha": "e82a058993f40e5c9e0f1ab1fb4539bbfba4426a",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/machinewrapped__llm-subtrans__WordAlignment_AlignWords/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/machinewrapped__llm-subtrans__WordAlignment_AlignWords/bin/python",
+ "metric": "wordalignment_alignwords_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "PySubtrans/Transcription/WordAlignment.py"
+ ],
+ "target_symbols": {
+  "PySubtrans/Transcription/WordAlignment.py": [
+   "AlignWords"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "unittest",
+  "tests.PySubtransTests.test_Transcription"
+ ],
+ "test_cmd_source": "No GitHub workflow at this commit. The merged PR ran `python -m unittest tests.PySubtransTests.test_Transcription` (188 tests); the task env has no pytest, so the earlier pytest command ran no tests on base or candidate."
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "kurigram-org__kurigram__tl_bytes_read_throughput",
+  "repo": "kurigram-org/kurigram",
+  "repo_url": "https://github.com/kurigram-org/kurigram.git",
+  "pr_number": 566,
+  "pr_url": "https://github.com/kurigram-org/kurigram/pull/566",
+  "base_sha": "cecbddf8f3cfa18c44db5a5869f00978f2573e78",
+  "language": "Python",
+  "licence": "LGPL-3.0",
+  "target_files": [
+    "pyrogram/raw/core/primitives/bytes.py"
+  ],
+  "metric": "tl_bytes_read_throughput_ratio",
+  "kind": "throughput",
+  "direction": "maximize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "prepare": [
+    "{python} -c 'from compiler.api.compiler import start as a; from compiler.errors.compiler import start as b; a(); b()'"
+  ],
+  "target_symbols": {
+    "pyrogram/raw/core/primitives/bytes.py": [
+      "Bytes.read"
+    ]
+  },
+  "merged_pr_gain_x": 1.2315
+}

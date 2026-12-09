@@ -1,0 +1,24 @@
+{
+  "slug": "pyvista__pyvista__cells__variable_size_cells",
+  "repo": "pyvista/pyvista",
+  "repo_url": "https://github.com/pyvista/pyvista.git",
+  "pr_number": 9478,
+  "pr_url": "https://github.com/pyvista/pyvista/pull/9478",
+  "base_sha": "fbc11b5330a88ca7fbdf5806ede7edbb97de6157",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "pyvista/core/utilities/cells.py"
+  ],
+  "metric": "cells__variable_size_cells_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "pyvista/core/utilities/cells.py": [
+      "_variable_size_cells"
+    ]
+  },
+  "merged_pr_gain_x": 2.139
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "machinewrapped__llm-subtrans__WordAlignment_AlignWords",
+  "repo": "machinewrapped/llm-subtrans",
+  "repo_url": "https://github.com/machinewrapped/llm-subtrans.git",
+  "pr_number": 549,
+  "pr_url": "https://github.com/machinewrapped/llm-subtrans/pull/549",
+  "base_sha": "e82a058993f40e5c9e0f1ab1fb4539bbfba4426a",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "PySubtrans/Transcription/WordAlignment.py"
+  ],
+  "metric": "wordalignment_alignwords_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "hard",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "PySubtrans/Transcription/WordAlignment.py": [
+      "AlignWords"
+    ]
+  },
+  "merged_pr_gain_x": 12.7243
+}

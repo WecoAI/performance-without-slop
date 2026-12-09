@@ -1,0 +1,24 @@
+{
+  "slug": "translate__translate__properties_Dialect_find_delimiter",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6720,
+  "pr_url": "https://github.com/translate/translate/pull/6720",
+  "base_sha": "4d2eee68a7d8ba841ab0e1b3082507ca3d4768c7",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/storage/properties.py"
+  ],
+  "metric": "properties_dialect_find_delimiter_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/storage/properties.py": [
+      "Dialect.find_delimiter"
+    ]
+  },
+  "merged_pr_gain_x": 1.08
+}

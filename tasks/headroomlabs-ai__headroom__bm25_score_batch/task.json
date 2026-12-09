@@ -1,0 +1,27 @@
+{
+  "slug": "headroomlabs-ai__headroom__bm25_score_batch",
+  "repo": "headroomlabs-ai/headroom",
+  "repo_url": "https://github.com/headroomlabs-ai/headroom.git",
+  "pr_number": 4893,
+  "pr_url": "https://github.com/headroomlabs-ai/headroom/pull/4893",
+  "base_sha": "5023c84e527e28281dd73d1ba04184fe738aac0f",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "headroom/relevance/bm25.py"
+  ],
+  "metric": "score_batch_peak_bytes",
+  "kind": "peak_alloc_bytes",
+  "direction": "minimize",
+  "evaluator": "census",
+  "python": "3.12",
+  "target_symbols": {
+    "headroom/relevance/bm25.py": [
+      "BM25Scorer.score_batch",
+      "BM25Scorer._tokenize",
+      "BM25Scorer._bm25_score",
+      "BM25Scorer._compute_idf"
+    ]
+  },
+  "merged_pr_gain_x": 15.048
+}

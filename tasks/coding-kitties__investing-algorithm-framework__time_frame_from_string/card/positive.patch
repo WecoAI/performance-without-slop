@@ -1,0 +1,80 @@
+diff --git a/investing_algorithm_framework/domain/models/time_frame.py b/investing_algorithm_framework/domain/models/time_frame.py
+index ca9a2386..e1b37d22 100644
+--- a/investing_algorithm_framework/domain/models/time_frame.py
++++ b/investing_algorithm_framework/domain/models/time_frame.py
+@@ -1,4 +1,5 @@
+ from enum import Enum
++from functools import lru_cache
+ 
+ 
+ class TimeFrame(Enum):
+@@ -28,38 +29,10 @@ class TimeFrame(Enum):
+     def from_string(value: str):
+ 
+         if isinstance(value, str):
++            entry = _time_frame_lookup().get(value)
+ 
+-            for entry in TimeFrame:
+-
+-                # For hour timeframes compare with and without H
+-                if "H" in entry.value:
+-
+-                    if value == entry.value:
+-                        return entry
+-
+-                    if value == entry.value.replace("H", "h"):
+-                        return entry
+-
+-                # For hour timeframes compare with and without h
+-                if "h" in entry.value:
+-
+-                    if value == entry.value:
+-                        return entry
+-
+-                    if value == entry.value.replace("h", "H"):
+-                        return entry
+-
+-                # For day timeframes compare with and without D
+-                if "d" in entry.value:
+-
+-                    if value == entry.value:
+-                        return entry
+-
+-                    if value == entry.value.replace("d", "D"):
+-                        return entry
+-
+-                if value == entry.value:
+-                    return entry
++            if entry is not None:
++                return entry
+ 
+             raise ValueError(
+                 f"Could not convert {value} to TimeFrame"
+@@ -176,3 +149,27 @@ class TimeFrame(Enum):
+         if isinstance(other, TimeFrame):
+             return self.amount_of_minutes >= other.amount_of_minutes
+         raise TypeError(f"Cannot compare TimeFrame with {type(other)}")
++
++
++@lru_cache(maxsize=None)
++def _time_frame_lookup():
++    lookup = {}
++
++    for entry in TimeFrame:
++        value = entry.value
++        spellings = [value]
++
++        if "H" in value:
++            spellings.append(value.replace("H", "h"))
++
++        if "h" in value:
++            spellings.append(value.replace("h", "H"))
++
++        if "d" in value:
++            spellings.append(value.replace("d", "D"))
++
++        for spelling in spellings:
++            lookup.setdefault(spelling, entry)
++
++    return lookup
++

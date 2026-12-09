@@ -1,0 +1,26 @@
+{
+  "slug": "Tencent__AngelSlim__reference__scatter_diagonals",
+  "repo": "Tencent/AngelSlim",
+  "repo_url": "https://github.com/Tencent/AngelSlim.git",
+  "pr_number": 393,
+  "pr_url": "https://github.com/Tencent/AngelSlim/pull/393",
+  "base_sha": "44a066419a5d6293143092dfb08b3147e0b50ac2",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "angelslim/compressor/sparsity/algorithms/minference/reference.py"
+  ],
+  "metric": "reference__scatter_diagonals_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "easy",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "angelslim/compressor/sparsity/algorithms/minference/reference.py": [
+      "_scatter_diagonals",
+      "vertical_and_slash_attention"
+    ]
+  },
+  "merged_pr_gain_x": 4.3866
+}

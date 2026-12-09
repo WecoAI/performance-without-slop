@@ -1,0 +1,24 @@
+{
+  "slug": "translate__translate__properties_strip_inline_comments_from_line",
+  "repo": "translate/translate",
+  "repo_url": "https://github.com/translate/translate.git",
+  "pr_number": 6694,
+  "pr_url": "https://github.com/translate/translate/pull/6694",
+  "base_sha": "6a4234b9c87b945cd683610d384c0d0cf6839bc5",
+  "language": "Python",
+  "licence": "GPL-3.0",
+  "target_files": [
+    "translate/storage/properties.py"
+  ],
+  "metric": "properties_strip_inline_comments_from_line_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "translate/storage/properties.py": [
+      "DialectStrings.strip_inline_comments_from_line"
+    ]
+  },
+  "merged_pr_gain_x": 1.341
+}

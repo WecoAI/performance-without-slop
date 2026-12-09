@@ -1,0 +1,40 @@
+diff --git a/headroom/relevance/bm25.py b/headroom/relevance/bm25.py
+index 01c7efc4..801caada 100644
+--- a/headroom/relevance/bm25.py
++++ b/headroom/relevance/bm25.py
+@@ -243,18 +243,20 @@ class BM25Scorer(RelevanceScorer):
+         context_freq = Counter(context_tokens)
+ 
+         # Compute average document length for normalization
+-        all_tokens = [self._tokenize(item) for item in items]
+-        avg_len = sum(len(t) for t in all_tokens) / max(len(items), 1)
++        total_len = 0
+ 
+         # Compute corpus IDF per query term. Unlike single-item scoring,
+         # a batch is a real corpus, so document frequency is meaningful:
+         # terms that appear in many items are down-weighted while rare,
+         # discriminative terms (IDs, UUIDs) are boosted. This is what makes
+         # the ranking BM25 rather than plain term-frequency weighting.
+-        n_docs = len(all_tokens)
++        n_docs = len(items)
+         doc_freq_across: Counter[str] = Counter()
+-        for tokens in all_tokens:
+-            doc_freq_across.update(set(tokens))
++        for item in items:
++            tokens = self._tokenize(item)
++            total_len += len(tokens)
++            doc_freq_across.update(set(tokens).intersection(context_freq))
++        avg_len = total_len / max(n_docs, 1)
+         idf_map = {
+             term: self._compute_idf(term, n_docs, doc_freq_across[term])
+             for term in set(context_tokens)
+@@ -262,7 +264,8 @@ class BM25Scorer(RelevanceScorer):
+         }
+ 
+         results = []
+-        for item_tokens in all_tokens:
++        for item in items:
++            item_tokens = self._tokenize(item)
+             raw_score, matched = self._bm25_score(
+                 item_tokens,
+                 context_tokens,

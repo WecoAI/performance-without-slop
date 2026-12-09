@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pws"
+version = "1.0.0"
+description = "PWS: how good are agents at shipping mergeable performance optimizations?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Weco AI" }]
+dependencies = []  # the runner and the evaluators use the standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/WecoAI/performance-without-slop"
+Issues = "https://github.com/WecoAI/performance-without-slop/issues"
+
+[project.scripts]
+pws = "pws.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pws*"]
+
+[tool.setuptools.package-data]
+pws = ["evaluator/*.c", "evaluator/census/*.c", "goal_ext/*.ts", "prompt_template/*.md", "acceptance/*.md",
+                "acceptance/*.json"]
+
+[tool.uv]
+# Use uv for every environment: `uv sync` for this package, `pws setup` for each task's own env.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+# The evaluators and the cards are frozen (FREEZE.json pins their hashes): never reformat them.
+extend-exclude = ["pws/evaluator", "tasks"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E702", "E741"]  # existing style in cli.py, evaluate.py, prompts.py

@@ -1,0 +1,27 @@
+{
+  "slug": "vgrem__office365-rest-python-client__csv_reader_coerce_records",
+  "repo": "vgrem/office365-rest-python-client",
+  "repo_url": "https://github.com/vgrem/office365-rest-python-client.git",
+  "pr_number": 1072,
+  "pr_url": "https://github.com/vgrem/office365-rest-python-client/pull/1072",
+  "base_sha": "47b11ef7b0299ec9568ef65cfe1019dd5b835951",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "office365/runtime/converters/csv_reader.py"
+  ],
+  "metric": "csv_reader_coerce_records_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "office365/runtime/converters/csv_reader.py": [
+      "coerce_records",
+      "_is_importable",
+      "_is_collection",
+      "_set_nested"
+    ]
+  },
+  "merged_pr_gain_x": 2.95
+}

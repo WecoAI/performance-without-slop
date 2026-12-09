@@ -1,0 +1,14 @@
+ASCILINE Split License Notice
+==============================
+
+Copyright (C) 2026 YusufB5 (ASCILINE)
+
+This project uses a split-licensing model:
+
+- Core Engine & Streaming Server (Python / Server-side: stream_server.py, codec.py, asciline/ package):
+  Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+  See LICENSE-AGPL for the full license text.
+
+- Client SDK & Web Decoders (JavaScript / Client-side: src/asciline-player.js, codec.js):
+  Licensed under the MIT License.
+  See LICENSE-MIT for the full license text.

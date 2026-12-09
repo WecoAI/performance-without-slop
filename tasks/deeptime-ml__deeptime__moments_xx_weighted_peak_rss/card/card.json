@@ -1,0 +1,41 @@
+{
+ "slug": "deeptime-ml__deeptime__moments_xx_weighted_peak_rss",
+ "repo": "deeptime-ml/deeptime",
+ "base_sha": "21789bd3d3808c5c7c91a208302c22840ac82206",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/deeptime-ml__deeptime__moments_xx_weighted_peak_rss/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/deeptime-ml__deeptime__moments_xx_weighted_peak_rss/bin/python",
+ "metric": "moments_xx_weighted_peak_rss_ratio",
+ "kind": "peak_rss",
+ "direction": "minimize",
+ "evaluator": "mm_eval",
+ "split": "heldout_b_multimetric",
+ "target_files": [
+  "src/deeptime/covariance/util/_moments.py"
+ ],
+ "target_symbols": {
+  "src/deeptime/covariance/util/_moments.py": [
+   "*"
+  ]
+ },
+ "pairs": 9,
+ "min_sample_ms": 40,
+ "rtol": 1e-09,
+ "atol": 1e-06,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "reps": 1,
+ "noise_limit": 0.05,
+ "max_slowdown": 1.5,
+ "peak_floor_kb": 17408,
+ "scope_note": "target_symbols is '*': any edit inside the target file is allowed (the merged PR adds a module-level block-size constant); the output check and the project tests decide.",
+ "test_cmd": [
+  "sh",
+  "-c",
+  "d=$(mktemp -d) || exit 3; src=$(\"$0\" -c \"import deeptime,os;print(os.path.dirname(deeptime.__file__))\") || exit 3; cp -r \"$src\" \"$d/deeptime\" && cp src/deeptime/covariance/util/_moments.py \"$d/deeptime/covariance/util/_moments.py\" || { rm -rf \"$d\"; exit 3; }; PYTHONPATH=\"$d${PYTHONPATH:+:$PYTHONPATH}\" \"$0\" -m pytest -q -p no:cacheprovider -rfE -o addopts= tests/covariance/test_moments.py; r=$?; rm -rf \"$d\"; exit $r",
+  "{python}"
+ ],
+ "test_cmd_source": "tests/covariance/test_moments.py (the merged PR's test file; upstream CI runs the whole suite). deeptime is installed in the task env, so the command copies the installed package to a temp dir, puts the candidate's _moments.py into the copy and runs the tests against it; without this the tests import the installed base code and never see the candidate (22 pass on base, 24 on the merged PR)."
+}

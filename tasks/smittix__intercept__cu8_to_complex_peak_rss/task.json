@@ -1,0 +1,24 @@
+{
+  "slug": "smittix__intercept__cu8_to_complex_peak_rss",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 442,
+  "pr_url": "https://github.com/smittix/intercept/pull/442",
+  "base_sha": "af24e552df14e74e091eec17d2b04a73c0de393f",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/waterfall_fft.py"
+  ],
+  "metric": "cu8_to_complex_peak_rss_ratio",
+  "kind": "peak_rss",
+  "direction": "minimize",
+  "evaluator": "mm_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "utils/waterfall_fft.py": [
+      "cu8_to_complex"
+    ]
+  },
+  "merged_pr_gain_x": 2.9628
+}

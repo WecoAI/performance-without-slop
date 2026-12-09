@@ -1,0 +1,26 @@
+{
+  "slug": "zhnt__loushang__json__validate_json_value_fast",
+  "repo": "zhnt/loushang",
+  "repo_url": "https://github.com/zhnt/loushang.git",
+  "pr_number": 864,
+  "pr_url": "https://github.com/zhnt/loushang/pull/864",
+  "base_sha": "06a8033d6620efe2effba4c3a87eac9cb8384025",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "src/loushang/foundation/json.py"
+  ],
+  "metric": "json__validate_json_value_fast_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/loushang/foundation/json.py": [
+      "_validate_json_value_fast",
+      "validate_json_value",
+      "_JsonRejection"
+    ]
+  },
+  "merged_pr_gain_x": 1.2927
+}

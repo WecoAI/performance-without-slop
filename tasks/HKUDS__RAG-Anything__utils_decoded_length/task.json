@@ -1,0 +1,24 @@
+{
+  "slug": "HKUDS__RAG-Anything__utils_decoded_length",
+  "repo": "HKUDS/RAG-Anything",
+  "repo_url": "https://github.com/HKUDS/RAG-Anything.git",
+  "pr_number": 450,
+  "pr_url": "https://github.com/HKUDS/RAG-Anything/pull/450",
+  "base_sha": "68ed84263b92a6f62ef2d1607989218dcfeb8fab",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "raganything/utils.py"
+  ],
+  "metric": "utils_decoded_length_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "raganything/utils.py": [
+      "_token_window_spans"
+    ]
+  },
+  "merged_pr_gain_x": 1.539
+}

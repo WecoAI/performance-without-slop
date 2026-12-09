@@ -1,0 +1,16 @@
+diff --git a/raganything/mineru_content.py b/raganything/mineru_content.py
+index 82d336d..fe2e67e 100644
+--- a/raganything/mineru_content.py
++++ b/raganything/mineru_content.py
+@@ -376,9 +376,9 @@ def _text_value(value: Any) -> str:
+         return ""
+     if isinstance(value, str):
+         return value
+-    if isinstance(value, (int, float, bool)):
++    if not isinstance(value, dict) and isinstance(value, (int, float, bool)):
+         return str(value)
+-    if isinstance(value, Mapping):
++    if isinstance(value, dict) or isinstance(value, Mapping):
+         span_type = value.get("type")
+         if isinstance(span_type, str) and span_type in _INLINE_EQUATION_TYPES:
+             equation = _text_value(value.get("content", value.get("text", "")))

@@ -1,0 +1,94 @@
+diff --git a/tests/translate/storage/test_properties.py b/tests/translate/storage/test_properties.py
+index da0d02e652..bf8810370d 100644
+--- a/tests/translate/storage/test_properties.py
++++ b/tests/translate/storage/test_properties.py
+@@ -1102,6 +1102,16 @@ def test_mac_strings_unterminated_inline_comment(self) -> None:
+         assert propunit.comments == ["/* unterminated comment"]
+         assert propunit.getnotes() == "unterminated comment"
+ 
++    def test_mac_strings_inline_comment_with_escaped_quote(self) -> None:
++        """Test that an escaped quote does not hide a later inline comment."""
++        line = r'"key" = "say \"hi\" /* kept */"; /* note */'
++        stripped, comments = properties.DialectStrings.strip_inline_comments_from_line(
++            line
++        )
++
++        assert stripped == r'"key" = "say \"hi\" /* kept */";'
++        assert comments == ["/* note */"]
++
+     def test_mac_strings_comment_before_entry(self) -> None:
+         """Test .strings comment before entry - parsing and round-trip."""
+         # Test parsing
+diff --git a/translate/storage/properties.py b/translate/storage/properties.py
+index df16526a25..aa911f3ed3 100644
+--- a/translate/storage/properties.py
++++ b/translate/storage/properties.py
+@@ -587,12 +587,17 @@ def strip_inline_comments_from_line(line: str) -> tuple[str, list[str]]:
+         - After value: ``"key" = "value" /* comment */;``
+         """
+         comments = []
++        # Most lines carry no comment at all, nothing to strip there
++        if "/*" not in line:
++            return line, comments
++
+         result = []
++        length = len(line)
+         i = 0
+         in_quote = False
+         escape_next = False
+ 
+-        while i < len(line):
++        while i < length:
+             char = line[i]
+ 
+             # Handle escape sequences
+@@ -616,37 +621,23 @@ def strip_inline_comments_from_line(line: str) -> tuple[str, list[str]]:
+                 continue
+ 
+             # Only process comments outside of quotes
+-            if not in_quote and i + 1 < len(line) and line[i : i + 2] == "/*":
+-                # Found start of comment, find the end
+-                comment_start = i
+-                # Skip any whitespace before the comment
+-                ws_start = i
+-                while ws_start > 0 and line[ws_start - 1] in " \t":
+-                    ws_start -= 1
++            if not in_quote and line.startswith("/*", i):
+                 # Trim trailing whitespace before comment from result
+                 while result and result[-1] in " \t":
+                     result.pop()
+ 
+-                i += 2
+-                comment_found = False
+-                while i < len(line):
+-                    if i + 1 < len(line) and line[i : i + 2] == "*/":
+-                        # Found end of comment
+-                        comment = line[comment_start : i + 2]
+-                        comments.append(comment)
+-                        i += 2
+-                        # Skip whitespace after comment
+-                        while i < len(line) and line[i] in " \t":
+-                            i += 1
+-                        comment_found = True
+-                        break
++                # Found start of comment, find the end
++                comment_end = line.find("*/", i + 2)
++                if comment_end == -1:
++                    # If no closing */ found, treat rest of line as comment
++                    comments.append(line[i:])
++                    break
++                comment_end += 2
++                comments.append(line[i:comment_end])
++                # Skip whitespace after comment
++                i = comment_end
++                while i < length and line[i] in " \t":
+                     i += 1
+-
+-                # If no closing */ found, treat rest of line as comment
+-                if not comment_found:
+-                    comment = line[comment_start:]
+-                    comments.append(comment)
+-                    # i is already at end of line, loop will exit
+             else:
+                 result.append(char)
+                 i += 1

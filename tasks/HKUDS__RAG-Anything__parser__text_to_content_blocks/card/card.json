@@ -1,0 +1,38 @@
+{
+ "slug": "HKUDS__RAG-Anything__parser__text_to_content_blocks",
+ "repo": "HKUDS/RAG-Anything",
+ "base_sha": "68ed84263b92a6f62ef2d1607989218dcfeb8fab",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/HKUDS__RAG-Anything__parser__text_to_content_blocks/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/HKUDS__RAG-Anything__parser__text_to_content_blocks/bin/python",
+ "metric": "parser__text_to_content_blocks_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "raganything/parser.py"
+ ],
+ "target_symbols": {
+  "raganything/parser.py": [
+   "Parser._text_to_content_blocks",
+   "Parser._markdown_image_matches"
+  ]
+ },
+ "pairs": 9,
+ "reps": 5,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/test_plain_text_direct.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/test.yaml: `pytest tests/ -v`. This is tests/test_plain_text_direct.py, the file the merged PR tested and that holds the `![a` regression; the name-match fallback picked tests/test_parser_url_download.py instead."
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "deeptime-ml__deeptime__covariance_tmatrix_cov__peak_memory_bytes",
+ "repo": "deeptime-ml/deeptime",
+ "base_sha": "b1b7006ad3dbc502a305dc8f53d29d8a26d1ca2f",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/deeptime-ml__deeptime__covariance_tmatrix_cov__peak_memory_bytes/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/deeptime-ml__deeptime__covariance_tmatrix_cov__peak_memory_bytes/bin/python",
+ "metric": "covariance_tmatrix_cov_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "direction": "minimize",
+ "deterministic": false,
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "target_files": [
+  "src/deeptime/markov/tools/estimation/dense/covariance.py"
+ ],
+ "target_symbols": {
+  "src/deeptime/markov/tools/estimation/dense/covariance.py": [
+   "tmatrix_cov",
+   "dirichlet_covariance"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 0,
+ "rtol": 1e-09,
+ "atol": 1e-18,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

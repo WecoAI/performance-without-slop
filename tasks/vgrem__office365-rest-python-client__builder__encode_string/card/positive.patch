@@ -1,0 +1,24 @@
+diff --git a/office365/runtime/paths/builder.py b/office365/runtime/paths/builder.py
+index 06e09f5..0dbb2b4 100644
+--- a/office365/runtime/paths/builder.py
++++ b/office365/runtime/paths/builder.py
+@@ -135,9 +135,14 @@ class ODataPathBuilder:
+         Returns:
+             str: The encoded string
+         """
+-        # _SPECIAL_CHARS also covers the single quote ("'" -> "''"); escaping it
+-        # separately here would double it twice.
+-        for char, replacement in ODataPathBuilder._SPECIAL_CHARS.items():
+-            value = value.replace(char, replacement)
+-
++        # Escape original percent signs before introducing percent escapes.
++        value = (
++            value.replace("%", "%25")
++            .replace("+", "%2B")
++            .replace("?", "%3F")
++            .replace("#", "%23")
++            .replace("&", "%26")
++            .replace("'", "''")
++            .replace("*", "%2A")
++        )
+         return f"'{value}'"

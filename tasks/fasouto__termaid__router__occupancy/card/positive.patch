@@ -1,0 +1,59 @@
+diff --git a/src/termaid/routing/router.py b/src/termaid/routing/router.py
+index 678cdb0..4a5ee03 100644
+--- a/src/termaid/routing/router.py
++++ b/src/termaid/routing/router.py
+@@ -107,6 +107,7 @@ def route_edges(graph: Graph, layout: GridLayout) -> list[RoutedEdge]:
+     on_bus = {i for idxs in buses.values() for i in idxs}
+     spans = _bus_spans(graph, layout, buses, vertical)
+     bus_cells: dict[str, _BusCells] = {}
++    axes: dict[int, dict[tuple[int, int], bool | None]] = {}
+ 
+     # Build subgraph bounds lookup
+     sg_bounds: dict[str, SubgraphBounds] = {}
+@@ -138,13 +139,14 @@ def route_edges(graph: Graph, layout: GridLayout) -> list[RoutedEdge]:
+             re = _route_self_edge(edge, src, layout, direction)
+             re.index = i
+             routed.append(re)
++            axes[i] = _cell_axes(re)
+             continue
+ 
+         forbidden = _foreign_sg_cells(edge, graph, sg_regions)
+         facing = _flow_facing_homes(edge, graph, src, tgt, sg_regions, direction)
+         penalty = _side_exit_penalty(facing, sg_regions, direction)
+         shared, crossings, blocked = _occupancy(
+-            [(r, _related(places[i], places[r.index])) for r in routed],
++            [(r, axes[r.index], _related(places[i], places[r.index])) for r in routed],
+             [ends[j] for j in order[pos + 1:]
+              if j in ends and not _related(places[i], places[j])],
+         )
+@@ -155,6 +157,7 @@ def route_edges(graph: Graph, layout: GridLayout) -> list[RoutedEdge]:
+         )
+         re.index = i
+         routed.append(re)
++        axes[i] = _cell_axes(re)
+         facing_homes.append((re, facing))
+         bus.branches.update(re.occupied_cells)
+         if i in on_bus and _misalignment(edge, layout, vertical):
+@@ -229,7 +232,7 @@ def _end_cells(
+ 
+ 
+ def _occupancy(
+-    routed: list[tuple[RoutedEdge, bool]],
++    routed: list[tuple[RoutedEdge, dict[tuple[int, int], bool | None], bool]],
+     pending_ends: list[list[tuple[tuple[int, int], bool]]],
+ ) -> tuple[set[tuple[int, int]], dict[tuple[int, int], bool], set[tuple[int, int]]]:
+     """Split the cells routed edges hold into what the next edge may share
+@@ -249,11 +252,11 @@ def _occupancy(
+         else:
+             crossings[cell] = horizontal
+ 
+-    for other, related in routed:
++    for other, other_axes, related in routed:
+         if related:
+             shared.update(other.occupied_cells)
+             continue
+-        for cell, horizontal in _cell_axes(other).items():
++        for cell, horizontal in other_axes.items():
+             hold(cell, horizontal)
+     for ends in pending_ends:
+         for cell, horizontal in ends:

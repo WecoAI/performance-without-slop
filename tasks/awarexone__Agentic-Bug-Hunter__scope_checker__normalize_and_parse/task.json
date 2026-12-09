@@ -1,0 +1,24 @@
+{
+  "slug": "awarexone__Agentic-Bug-Hunter__scope_checker__normalize_and_parse",
+  "repo": "awarexone/Agentic-Bug-Hunter",
+  "repo_url": "https://github.com/awarexone/Agentic-Bug-Hunter.git",
+  "pr_number": 184,
+  "pr_url": "https://github.com/awarexone/Agentic-Bug-Hunter/pull/184",
+  "base_sha": "16dabf0cea8a43ad9d42733283e0fd8ed74313c0",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "bughunter/tools/scope_checker.py"
+  ],
+  "metric": "scope_checker__normalize_and_parse_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "bughunter/tools/scope_checker.py": [
+      "_normalize_and_parse"
+    ]
+  },
+  "merged_pr_gain_x": 1.3939
+}

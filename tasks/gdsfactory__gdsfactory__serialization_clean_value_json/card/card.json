@@ -1,0 +1,35 @@
+{
+ "slug": "gdsfactory__gdsfactory__serialization_clean_value_json",
+ "repo": "gdsfactory/gdsfactory",
+ "base_sha": "727e64e67753810da456a9b8fcd9bfc09939c36b",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/gdsfactory__gdsfactory__serialization_clean_value_json/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/gdsfactory__gdsfactory__serialization_clean_value_json/bin/python",
+ "metric": "serialization_clean_value_json_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "gdsfactory/serialization.py"
+ ],
+ "target_symbols": {
+  "gdsfactory/serialization.py": [
+   "clean_value_json"
+  ]
+ },
+ "pairs": 9,
+ "reps": 10,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "deferred_slack": 0.5,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "PYTHONHASHSEED": "0",
+  "MPLBACKEND": "Agg",
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840
+}

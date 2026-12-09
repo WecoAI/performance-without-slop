@@ -1,0 +1,25 @@
+{
+  "slug": "kydlikebtc__awesome-jev__lint_validate",
+  "repo": "kydlikebtc/awesome-jev",
+  "repo_url": "https://github.com/kydlikebtc/awesome-jev.git",
+  "pr_number": 77,
+  "pr_url": "https://github.com/kydlikebtc/awesome-jev/pull/77",
+  "base_sha": "0a04e4dd4de9392beb836008ee3254cf3474ad12",
+  "language": "Python",
+  "licence": "MIT AND CC0-1.0",
+  "target_files": [
+    "scripts/lint.py"
+  ],
+  "metric": "lint_validate_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "scripts/lint.py": [
+      "validate",
+      "type_ok"
+    ]
+  },
+  "merged_pr_gain_x": 1.9117
+}

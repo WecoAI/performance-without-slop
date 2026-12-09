@@ -1,0 +1,33 @@
+{
+ "slug": "graphql-python__graphql-core__executor_execute_field",
+ "repo": "graphql-python/graphql-core",
+ "base_sha": "f9bdf7c5c728a04bd3f27bfb8d394e9ac95751e2",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/graphql-python__graphql-core__executor_execute_field/baseline",
+ "import_root": "src",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/graphql-python__graphql-core__executor_execute_field/bin/python",
+ "metric": "executor_execute_field_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "src/graphql/execution/executor.py"
+ ],
+ "target_symbols": {
+  "src/graphql/execution/executor.py": [
+   "Executor.execute_field",
+   "Executor.build_resolve_info"
+  ]
+ },
+ "pairs": 9,
+ "reps": 2,
+ "min_sample_ms": 40,
+ "noise_limit": 0.04,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "paired_timing",
+ "goal": "minimize",
+ "fresh_process": true
+}

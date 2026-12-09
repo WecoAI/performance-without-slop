@@ -1,0 +1,62 @@
+diff --git a/GPy/likelihoods/gaussian.py b/GPy/likelihoods/gaussian.py
+index b3d749a62..698ec164d 100644
+--- a/GPy/likelihoods/gaussian.py
++++ b/GPy/likelihoods/gaussian.py
+@@ -322,12 +322,17 @@ def samples(self, gp, Y_metadata=None):
+         :param gp: latent variable
+         """
+         orig_shape = gp.shape
+-        gp = gp.flatten()
+-        # orig_shape = gp.shape
+-        gp = gp.flatten()
+-        Ysim = np.array(
+-            [np.random.normal(self.gp_link.transf(gpj), scale=np.sqrt(self.variance), size=1) for gpj in gp]
+-        )
++        gp = np.asarray(gp).ravel()
++        mean = np.asarray(self.gp_link.transf(gp), dtype=float).ravel()
++        # Paramz Param makes repeated np.sqrt(self.variance) expensive; pull the
++        # noise scale out once and draw in one vectorised NumPy call (#1272).
++        scale = np.sqrt(np.asarray(self.variance, dtype=float)).ravel()
++        if scale.size == 1:
++            Ysim = np.random.normal(mean, scale=float(scale.item()))
++        elif scale.size == mean.size:
++            Ysim = np.random.normal(mean, scale=scale)
++        else:
++            raise ValueError(f"Gaussian noise length ({scale.size}) does not match latent length ({mean.size})")
+         return Ysim.reshape(orig_shape)
+ 
+     def log_predictive_density(self, y_test, mu_star, var_star, Y_metadata=None):
+diff --git a/GPy/testing/test_likelihood.py b/GPy/testing/test_likelihood.py
+index 284b594ff..b69cc3657 100644
+--- a/GPy/testing/test_likelihood.py
++++ b/GPy/testing/test_likelihood.py
+@@ -1188,3 +1188,29 @@ def test_full_cov_observation_psd(self):
+         np.testing.assert_allclose(cov, cov_f + np.eye(8) * noise, rtol=1e-6)
+         eigs = np.linalg.eigvalsh(0.5 * (cov + cov.T))
+         assert eigs.min() > -1e-10
++
++
++class TestGaussianSamples:
++    """Cover the vectorised branches in Gaussian.samples (#1272)."""
++
++    def test_scalar_noise_preserves_shape(self):
++        np.random.seed(fixed_seed)
++        lik = GPy.likelihoods.Gaussian(variance=0.25)
++        gp = np.linspace(-1.0, 1.0, 6).reshape(2, 3)
++        samples = lik.samples(gp)
++        assert samples.shape == gp.shape
++        assert np.all(np.isfinite(samples))
++
++    def test_matching_length_noise(self):
++        np.random.seed(fixed_seed)
++        lik = GPy.likelihoods.Gaussian(variance=np.array([0.25, 1.0, 4.0]))
++        gp = np.array([0.0, 1.0, -1.0])
++        samples = lik.samples(gp)
++        assert samples.shape == gp.shape
++        assert np.all(np.isfinite(samples))
++
++    def test_mismatched_length_noise_raises(self):
++        lik = GPy.likelihoods.Gaussian(variance=np.array([0.25, 1.0]))
++        gp = np.array([0.0, 1.0, -1.0])
++        with pytest.raises(ValueError, match="does not match latent length"):
++            lik.samples(gp)

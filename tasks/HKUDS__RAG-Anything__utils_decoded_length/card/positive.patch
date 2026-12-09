@@ -1,0 +1,42 @@
+diff --git a/raganything/utils.py b/raganything/utils.py
+index d529178..03613b0 100644
+--- a/raganything/utils.py
++++ b/raganything/utils.py
+@@ -369,8 +369,16 @@ def _token_window_spans(
+         return None
+     context = _BOUNDARY_CONTEXT_TOKENS
+ 
++    lengths: Dict[Tuple[int, int], int] = {}
++
+     def decoded_length(begin: int, finish: int) -> int:
+-        return len(tokenizer.decode(tokens[max(begin, 0) : finish]))
++        key = (max(begin, 0), finish)
++        length = lengths.get(key)
++        if length is None:
++            length = lengths[key] = len(tokenizer.decode(tokens[key[0] : finish]))
++        return length
++
++    fragments: Dict[int, int] = {}
+ 
+     def cut_fragments(boundary: int) -> int:
+         """Extra characters decoding splits at ``boundary`` creates: 0 when
+@@ -378,11 +386,14 @@ def _token_window_spans(
+         cut character's continuation bytes."""
+         if boundary <= 0 or boundary >= len(tokens):
+             return 0
+-        return (
+-            decoded_length(boundary - context, boundary)
+-            + decoded_length(boundary, boundary + context)
+-            - decoded_length(boundary - context, boundary + context)
+-        )
++        count = fragments.get(boundary)
++        if count is None:
++            count = fragments[boundary] = (
++                decoded_length(boundary - context, boundary)
++                + decoded_length(boundary, boundary + context)
++                - decoded_length(boundary - context, boundary + context)
++            )
++        return count
+ 
+     windows: List[Tuple[str, Optional[Tuple[int, int]]]] = []
+     offset = 0  # len(decode(tokens[:start]))

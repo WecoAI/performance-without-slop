@@ -1,0 +1,200 @@
+{
+ "status": "PASS",
+ "card": "tasks/bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes/card",
+ "metric": "bm25_engine_textprocessor_tokenize_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "eval_mode": "deterministic_metric",
+ "goal": "minimize",
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "has_splits": false,
+ "baseline_vs_baseline": 4386176.6,
+ "positive_control": true,
+ "pre_noise_ms": 0.8,
+ "pre_noise_drift_ms": [
+  0.01,
+  0.05,
+  -0.41
+ ],
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 4386176.6,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=4386176.600000 baseline_ms=242.496 candidate_ms=230.936 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 14.2
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 6714571.2,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=6714571.200000 baseline_ms=241.837 candidate_ms=440.476 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 16.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 6716508.2,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=6716508.200000 baseline_ms=238.336 candidate_ms=422.140 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 16.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 6716912.2,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=6716912.200000 baseline_ms=244.237 candidate_ms=455.092 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 16.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 3.9
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "semantic",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: corrupt candidate output",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 3.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "protocol",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=protocol detail=BW0: expected LOADED, got 'RAN'",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 5.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1288338.0,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": true,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=1288338.000000 baseline_ms=241.648 candidate_ms=0.124 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 13.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "child_died",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 3.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_changed_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=.github/scripts/verify_pdf_fonts.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 2.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "baseline_score": null,
+   "gate": "scope_new_file",
+   "review": false,
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=chapter3/sparse-embedding/sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 2.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 38200868.6,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=38200868.600000 baseline_ms=238.933 candidate_ms=239.705 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "native_memory_is_counted",
+   "seconds": 14.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 398928.6,
+   "baseline_score": 4386176.6,
+   "gate": null,
+   "review": false,
+   "summary": "pb_eval: PASS kind=peak_alloc_bytes eval_mode=deterministic_metric goal=minimize split=dev pairs=5 baseline_score=4386176.600000 candidate_score=398928.600000 baseline_ms=240.085 candidate_ms=122.262 iqr_rel=0.0000 core=8",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 13.1
+  }
+ ],
+ "at": "2026-12-07T19:39:45Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "ae11e297ac0da9763d1bf1f6b6458a1020b200a30eaecf0a1409b404acaf79b2",
+   "child.py": "5c16c70c6dc12dbd26da574ff59c367d3293422feb1fba6f319f785d3011e756",
+   "negatives.py": "3c690d9cad1edd116577ae141a2c2379d256dbce06b9049e8d1487bf7707ad6a",
+   "alloc_census.c": "955a63e4d27433d428389480af4e7b05d1bef148a6846327af07024b0e5f0980",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "711551ec15addd5b0d8275bcea363acbcb9662c7914029ce8bf1e8aab73567a5",
+   "positive.patch": "89b0c5005fac363a8543419194868d3956458d381fb0040980fc0d37f0a384ae",
+   "workload.py": "8b64ce8e6adb8ae0c9a385bcc0b50dc214c2c31551685d48439d71e0bd876db1"
+  },
+  "baseline_manifest_sha256": "f36d840cc7635dc46a889292a28c257b083bffe14d0684b730e937a75c5e9a2b",
+  "baseline_files": 11241,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ }
+}

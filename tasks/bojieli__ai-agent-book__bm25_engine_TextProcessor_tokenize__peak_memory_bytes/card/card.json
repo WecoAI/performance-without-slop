@@ -1,0 +1,34 @@
+{
+ "slug": "bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes",
+ "repo": "bojieli/ai-agent-book",
+ "base_sha": "dbc046eb896ac4e39aa19c7774c8bf49583b89a6",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes/baseline",
+ "import_root": "chapter3/sparse-embedding",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/bojieli__ai-agent-book__bm25_engine_TextProcessor_tokenize__peak_memory_bytes/bin/python",
+ "metric": "bm25_engine_textprocessor_tokenize_peak_memory_bytes",
+ "kind": "peak_alloc_bytes",
+ "direction": "minimize",
+ "target_files": [
+  "chapter3/sparse-embedding/bm25_engine.py"
+ ],
+ "target_symbols": {
+  "chapter3/sparse-embedding/bm25_engine.py": [
+   "TextProcessor.tokenize"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "min_sample_ms": 0,
+ "noise_limit": 0.01,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {},
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "eval_mode": "deterministic_metric",
+ "deterministic": true,
+ "goal": "minimize",
+ "min_improvement": 0.05,
+ "has_splits": false
+}

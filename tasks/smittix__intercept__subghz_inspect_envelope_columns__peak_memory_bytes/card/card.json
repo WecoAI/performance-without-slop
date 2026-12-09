@@ -1,0 +1,44 @@
+{
+ "slug": "smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes",
+ "repo": "smittix/intercept",
+ "base_sha": "6bd91b6a38e5c1d2bb4a8fbe6335d5b384b091f6",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__subghz_inspect_envelope_columns__peak_memory_bytes/bin/python",
+ "metric": "subghz_inspect_envelope_columns_peak_memory_bytes",
+ "kind": "peak_memory_bytes",
+ "eval_mode": "deterministic_metric",
+ "direction": "minimize",
+ "goal": "minimize",
+ "deterministic": false,
+ "has_splits": false,
+ "noise_limit": 0.01,
+ "min_improvement": 0.05,
+ "custom_scorer": true,
+ "target_files": [
+  "utils/subghz_inspect.py"
+ ],
+ "target_symbols": {
+  "utils/subghz_inspect.py": [
+   "envelope_columns"
+  ]
+ },
+ "pairs": 5,
+ "reps": 1,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "PYTHONWARNINGS": "ignore"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "tests/test_subghz_inspect.py"
+ ],
+ "test_cmd_source": "CI .github/workflows/ci.yml runs `pytest tests/test_[m-z]*.py`, which includes tests/test_subghz_inspect.py, the test file of the target module."
+}

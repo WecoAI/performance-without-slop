@@ -1,0 +1,15 @@
+--- a/agently/utils/DataFormatter.py
++++ b/agently/utils/DataFormatter.py
+@@ -42,10 +42,10 @@
+ class DataFormatter:
+     @staticmethod
+     def sanitize(value: Any, *, remain_type: bool = False) -> Any:
+-        from .StateData import StateData, StateDataNamespace
+-
+         if isinstance(value, (str, int, float, bool)) or value is None:
+             return value
++
++        from .StateData import StateData, StateDataNamespace
+ 
+         if isinstance(value, (datetime.datetime, datetime.date)):
+             return value.isoformat()

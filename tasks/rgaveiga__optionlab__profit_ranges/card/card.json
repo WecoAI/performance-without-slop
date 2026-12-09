@@ -1,0 +1,53 @@
+{
+ "slug": "rgaveiga__optionlab__profit_ranges",
+ "repo": "rgaveiga/optionlab",
+ "base_sha": "8dc119ca03a1bd6167fb894691d7e6e029f2cac8",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/rgaveiga__optionlab__profit_ranges/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/rgaveiga__optionlab__profit_ranges/bin/python",
+ "metric": "profit_ranges_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "goal": "minimize",
+ "eval_mode": "paired_timing",
+ "target_files": [
+  "optionlab/profit.py",
+  "optionlab/support.py"
+ ],
+ "target_symbols": {
+  "optionlab/profit.py": [
+   "ranges"
+  ],
+  "optionlab/support.py": [
+   "get_pop",
+   "_get_profit_range"
+  ]
+ },
+ "pairs": 9,
+ "reps": 3,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 0.0,
+ "atol": 0.0,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_profit.py",
+  "tests/test_support.py"
+ ]
+}

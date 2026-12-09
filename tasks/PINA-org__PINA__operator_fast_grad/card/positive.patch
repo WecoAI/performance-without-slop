@@ -1,0 +1,29 @@
+diff --git a/pina/_src/core/operator.py b/pina/_src/core/operator.py
+index f67afdba..043b7e3b 100644
+--- a/pina/_src/core/operator.py
++++ b/pina/_src/core/operator.py
+@@ -83,6 +83,7 @@ def _scalar_grad(output_, input_, d):
+     :return: The computed gradient tensor.
+     :rtype: LabelTensor
+     """
++    output_ = output_.as_subclass(torch.Tensor)
+     grad_out = torch.autograd.grad(
+         outputs=output_,
+         inputs=input_,
+@@ -151,10 +152,14 @@ def fast_grad(output_, input_, components, d):
+         )
+ 
+     # Vector gradient
++    output_tensor = output_.tensor
++    output_labels = output_.labels
+     grads = torch.cat(
+         [
+-            _scalar_grad(output_=output_.extract(c), input_=input_, d=d)
+-            for c in components
++            _scalar_grad(
++                output_=output_tensor[..., idx : idx + 1], input_=input_, d=d
++            )
++            for idx in (output_labels.index(c) for c in components)
+         ],
+         dim=-1,
+     )

@@ -1,0 +1,70 @@
+--- a/jionlp/gadget/location_parser.py
++++ b/jionlp/gadget/location_parser.py
+@@ -163,43 +163,34 @@
+             offset_list = [[-1, -1], [-1, -1], [-1, -1]]
+ 
+             for idx, name_item in enumerate(admin_item[1: 4]):
+-                match_flag = False
+-                cur_name = None
+-                cur_alias = None
+-                for alias_idx, name in enumerate(name_item):  # 别名与全名任意匹配一个
+-                    if name is not None and name in location_text:
+-                        # 此时需添加逻辑，若 name 为别名，且之后立即跟了 “路、街” 等字，则需跳过处理。
+-                        # 例如：“北海市重庆路其仓11号”，这样的城市名会受到干扰，应当将 “重庆路” 进行过滤
+-                        if alias_idx == 1:
+-                            exception_alias_flag = self._process_exception_alias(name, location_text)
+-                            if not exception_alias_flag:
+-                                continue
+-
+-                        match_flag = True
+-                        cur_name = name
+-                        cur_alias = alias_idx
++                full_name, alias = name_item
++                if full_name is not None and full_name in location_text:
++                    cur_name, cur_alias = full_name, 0
++                elif (alias is not None and alias in location_text
++                      and self._process_exception_alias(alias, location_text)):
++                    cur_name, cur_alias = alias, 1
++                else:
++                    continue
++
++                count += 1
++                offset_list[idx][0] = location_text.index(cur_name)
++                offset_list[idx][1] = cur_alias
++
++                # 两条匹配，相差一个字符位置，说明匹配错误，
++                # 如 “青海西宁”，容易匹配“海西”，是错误的。
++                if idx == 1 and (offset_list[idx-1][0] >= 0):
++                    if offset_list[idx][0] - offset_list[idx-1][0] == 1:
++                        count = 0
+                         break
+-
+-                if match_flag:
+-                    count += 1
+-                    offset_list[idx][0] = location_text.index(cur_name)
+-                    offset_list[idx][1] = cur_alias
+-
+-                    # 两条匹配，相差一个字符位置，说明匹配错误，
+-                    # 如 “青海西宁”，容易匹配“海西”，是错误的。
+-                    if idx == 1 and (offset_list[idx-1][0] >= 0):
++                if idx == 2:
++                    if offset_list[idx-1][0] >= 0:
+                         if offset_list[idx][0] - offset_list[idx-1][0] == 1:
+                             count = 0
+                             break
+-                    if idx == 2:
+-                        if offset_list[idx-1][0] >= 0:
+-                            if offset_list[idx][0] - offset_list[idx-1][0] == 1:
+-                                count = 0
+-                                break
+-                        if offset_list[idx-2][0] >= 0:
+-                            if offset_list[idx][0] - offset_list[idx-2][0] == 1:
+-                                count = 0
+-                                break
++                    if offset_list[idx-2][0] >= 0:
++                        if offset_list[idx][0] - offset_list[idx-2][0] == 1:
++                            count = 0
++                            break
+ 
+             if count > 0:
+                 # cur_item = copy.deepcopy(admin_item)

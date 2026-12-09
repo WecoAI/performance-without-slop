@@ -1,0 +1,24 @@
+{
+  "slug": "oborchers__Fast_Sentence_Embeddings__reference_text__parts",
+  "repo": "oborchers/Fast_Sentence_Embeddings",
+  "repo_url": "https://github.com/oborchers/Fast_Sentence_Embeddings.git",
+  "pr_number": 132,
+  "pr_url": "https://github.com/oborchers/Fast_Sentence_Embeddings/pull/132",
+  "base_sha": "6eddb9c617693fc4714214c7e39e706a367cd993",
+  "language": "Python",
+  "licence": "GPL-3.0-only",
+  "target_files": [
+    "src/fse/_reference_text.py"
+  ],
+  "metric": "reference_text__parts_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/fse/_reference_text.py": [
+      "_parts"
+    ]
+  },
+  "merged_pr_gain_x": 1.225
+}

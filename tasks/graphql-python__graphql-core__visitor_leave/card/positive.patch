@@ -1,0 +1,19 @@
+--- a/src/graphql/language/visitor.py
++++ b/src/graphql/language/visitor.py
+@@ -478,13 +478,11 @@
+                         if not skipping[i]:
+                             if fn:
+                                 result = fn(node, *args)
++                                if result is None:
++                                    continue
+                                 if result is BREAK or result is True:
+                                     skipping[i] = BREAK
+-                                elif (
+-                                    result is not None
+-                                    and result is not SKIP
+-                                    and result is not False
+-                                ):
++                                elif result is not SKIP and result is not False:
+                                     return result
+                         elif skipping[i] is node:
+                             skipping[i] = None

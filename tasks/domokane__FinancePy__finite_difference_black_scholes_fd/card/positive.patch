@@ -1,0 +1,65 @@
+diff --git a/financepy/models/finite_difference.py b/financepy/models/finite_difference.py
+index c1d6f65b..bac2be22 100644
+--- a/financepy/models/finite_difference.py
++++ b/financepy/models/finite_difference.py
+@@ -362,6 +362,23 @@ def option_payoff(s, strike, smooth, dig: bool, opt_type_int):
+     return res[None, :]
+ 
+ 
++########################################################################################
++
++@njit(cache=True, fastmath=True)
++def _fd_roll_steps(res, payoff, theta, ai, ae, num_steps, is_american):
++
++    for _ in range(num_steps):
++        res = fd_roll_backwards(res, theta, ai, ae)
++
++        # Early exercise (American)
++        if is_american:
++            for j in range(res.shape[1]):
++                if res[0, j] < payoff[0, j]:
++                    res[0, j] = payoff[0, j]
++
++    return res
++
++
+ ########################################################################################
+ 
+ # @njit(cache=True, fastmath=True)
+@@ -445,22 +462,24 @@ def black_scholes_fd(
+     # Store original res as res0
+     res = payoff.copy()
+ 
+-    for h in range(num_steps):
+-        if update or h == 0:
++    is_american = opt_type_value in {
++        OptionTypes.AMERICAN_CALL.value,
++        OptionTypes.AMERICAN_PUT.value,
++    }
++
++    if update:
++        for h in range(num_steps):
+             if theta != 1:
+                 ae = calculate_fd_matrix(s, r_, mu_, var_, dt, 1 - theta, wind)
+             if theta != 0:
+                 ai = calculate_fd_matrix(s, r_, mu_, var_, -dt, theta, wind)
+-
+-        res = fd_roll_backwards(res, theta, ai=ai, ae=ae)
+-
+-        # Early exercise (American)
+-        if opt_type_value in {
+-            OptionTypes.AMERICAN_CALL.value,
+-            OptionTypes.AMERICAN_PUT.value,
+-        }:
+-            idx = res[0] < payoff[0]
+-            res[0][idx] = payoff[0][idx]
++            res = _fd_roll_steps(res, payoff, theta, ai, ae, 1, is_american)
++    else:
++        if theta != 1:
++            ae = calculate_fd_matrix(s, r_, mu_, var_, dt, 1 - theta, wind)
++        if theta != 0:
++            ai = calculate_fd_matrix(s, r_, mu_, var_, -dt, theta, wind)
++        res = _fd_roll_steps(res, payoff, theta, ai, ae, num_steps, is_american)
+ 
+     # By default, keep old behaviour (scalar @ center node)
+     center_val = res[0][num_samples // 2]

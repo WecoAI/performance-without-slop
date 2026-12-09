@@ -1,0 +1,41 @@
+diff --git a/stl/base.py b/stl/base.py
+index 06b6ed8..1a47bd6 100644
+--- a/stl/base.py
++++ b/stl/base.py
+@@ -1,6 +1,5 @@
+ import contextlib
+ import enum
+-import itertools
+ import logging
+ import math
+ from collections import abc
+@@ -607,17 +606,19 @@ class BaseMesh(logger.Logged, abc.Mapping['_ToIndices', np.ndarray]):
+             reversed_triangles: _bool_1d = (
+                 np.cross(self.v1 - self.v0, self.v2 - self.v0) * self.normals
+             ).sum(axis=1) < 0
+-            directed_edges = {
+-                tuple(edge.ravel() if not rev else edge[::-1, :].ravel())
+-                for rev, edge in zip(
+-                    itertools.cycle(reversed_triangles),
+-                    itertools.chain(
+-                        self.vectors[:, (0, 1), :],
+-                        self.vectors[:, (1, 2), :],
+-                        self.vectors[:, (2, 0), :],
+-                    ),
++            edges = np.concatenate(
++                (
++                    self.vectors[:, (0, 1), :],
++                    self.vectors[:, (1, 2), :],
++                    self.vectors[:, (2, 0), :],
+                 )
+-            }
++            )
++            edges = np.where(
++                np.tile(reversed_triangles, 3)[:, None, None],
++                edges[:, ::-1, :],
++                edges,
++            ).reshape(-1, 6)
++            directed_edges = set(map(tuple, edges.tolist()))
+             if len(directed_edges) == 3 * self.data.size:
+                 undirected_edges = {
+                     frozenset((edge[:3], edge[3:])) for edge in directed_edges

@@ -1,0 +1,24 @@
+{
+  "slug": "Natooz__MidiTok__beat__score_to_tokens",
+  "repo": "Natooz/MidiTok",
+  "repo_url": "https://github.com/Natooz/MidiTok.git",
+  "pr_number": 294,
+  "pr_url": "https://github.com/Natooz/MidiTok/pull/294",
+  "base_sha": "6e23fcaa60cddd84b8a0b00a94106c26df168820",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "src/miditok/tokenizations/beat.py"
+  ],
+  "metric": "beat__score_to_tokens_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "src/miditok/tokenizations/beat.py": [
+      "BEAT._score_to_tokens"
+    ]
+  },
+  "merged_pr_gain_x": 1.814
+}

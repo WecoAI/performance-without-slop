@@ -1,0 +1,38 @@
+diff --git a/textfold/semantic.py b/textfold/semantic.py
+index 0e30881..8255724 100644
+--- a/textfold/semantic.py
++++ b/textfold/semantic.py
+@@ -46,7 +46,7 @@ def normalize(html, resolve_img=None, sizes=False):
+     a Markdown file's author wrote them (a README's small logo); other sources' images are fetched at another size."""
+     soup = BeautifulSoup(html, "lxml")
+     root = soup.body or soup
+-    for c in root.find_all(string=lambda s: isinstance(s, Comment)):
++    for c in [c for c in root.descendants if isinstance(c, Comment)]:
+         c.extract()
+     _sanitize(root, sizes)
+     _diagrams(root)
+@@ -65,12 +65,13 @@ def normalize(html, resolve_img=None, sizes=False):
+     _loose_images(soup, root)
+     _images(soup, root, resolve_img)
+     _tables(soup, root)
+-    for el in root.find_all(["blockquote", "div", "section", "article", "main", "header", "footer", "aside"]):
++    containers = {"blockquote", "div", "section", "article", "main", "header", "footer", "aside"}
++    for el in [el for el in root.descendants if el.name in containers]:
+         if not _ours(el):
+             el.unwrap()   # a quotation's paragraphs are read like any other; containers carry nothing of their own
+     for el in root.find_all("hr"):
+         el.decompose()
+-    for el in root.find_all(INLINE_SPAN):
++    for el in [el for el in root.descendants if el.name in INLINE_SPAN]:
+         el.name = "span"
+     _lists(soup, root)
+     blocks = _flow(soup, root)
+@@ -87,7 +88,7 @@ def _ours(el):
+ 
+ def _sanitize(root, sizes=False):
+     for el in list(root.find_all(True)):
+-        if getattr(el, "decomposed", False):
++        if el.__dict__.get("_decomposed"):   # (el.decomposed: a search of its subtree for a tag of that name)
+             continue
+         name = (el.name or "").lower()
+         if name in DROP:

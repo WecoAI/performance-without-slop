@@ -1,0 +1,13 @@
+--- a/pypdf/generic/_base.py	2026-11-15 07:56:42.363977304 +0000
++++ b/pypdf/generic/_base.py	2026-11-15 07:56:42.375977568 +0000
+@@ -409,8 +409,8 @@
+     def myrepr(self) -> str:
+         if self == 0:
+             return "0.0"
+-        nb = int(log10(abs(self)))
+-        s = f"{self:.{max(1,16-nb)}f}".rstrip("0").rstrip(".")
++        nb = 8 - int(log10(abs(self)))
++        s = f"{self:.{max(1,nb)}f}".rstrip("0").rstrip(".")
+         return s
+ 
+     def __repr__(self) -> str:

@@ -1,0 +1,23 @@
+name: Remove a task (for maintainers)
+description: You maintain a project that has tasks here and want them removed
+labels: [task-removal]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: The repository, as owner/name
+      placeholder: owner/name
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks to remove
+      description: All of the project's tasks, or the folder names under `tasks/`
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else we should know

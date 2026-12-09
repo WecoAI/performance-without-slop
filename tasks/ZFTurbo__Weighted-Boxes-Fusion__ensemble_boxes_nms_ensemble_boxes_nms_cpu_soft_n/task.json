@@ -1,0 +1,25 @@
+{
+  "slug": "ZFTurbo__Weighted-Boxes-Fusion__ensemble_boxes_nms_ensemble_boxes_nms_cpu_soft_n",
+  "repo": "ZFTurbo/Weighted-Boxes-Fusion",
+  "repo_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion.git",
+  "pr_number": 79,
+  "pr_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion/pull/79",
+  "base_sha": "9ac1e7c28de1ab36962d9321c06b2ad4b0441b9c",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "ensemble_boxes/ensemble_boxes_nms.py"
+  ],
+  "metric": "ensemble_boxes_nms_ensemble_boxes_nms_cpu_soft_n_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "difficulty": "medium",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "ensemble_boxes/ensemble_boxes_nms.py": [
+      "cpu_soft_nms_float"
+    ]
+  },
+  "merged_pr_gain_x": 1.3643
+}

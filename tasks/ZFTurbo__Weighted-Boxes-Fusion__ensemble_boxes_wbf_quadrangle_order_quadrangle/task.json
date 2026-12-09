@@ -1,0 +1,24 @@
+{
+  "slug": "ZFTurbo__Weighted-Boxes-Fusion__ensemble_boxes_wbf_quadrangle_order_quadrangle",
+  "repo": "ZFTurbo/Weighted-Boxes-Fusion",
+  "repo_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion.git",
+  "pr_number": 81,
+  "pr_url": "https://github.com/ZFTurbo/Weighted-Boxes-Fusion/pull/81",
+  "base_sha": "9ac1e7c28de1ab36962d9321c06b2ad4b0441b9c",
+  "language": "Python",
+  "licence": "MIT",
+  "target_files": [
+    "ensemble_boxes/ensemble_boxes_wbf_quadrangle.py"
+  ],
+  "metric": "ensemble_boxes_wbf_quadrangle_order_quadrangle_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "ensemble_boxes/ensemble_boxes_wbf_quadrangle.py": [
+      "order_quadrangle"
+    ]
+  },
+  "merged_pr_gain_x": 1.285
+}

@@ -1,0 +1,42 @@
+--- a/graphtage/levenshtein.py
++++ b/graphtage/levenshtein.py
+@@ -41,27 +41,18 @@
+         int: The Levenshtein edit distance metric between the two strings.
+ 
+     """
+-    rows = len(s) + 1
+-    cols = len(t) + 1
+-    dist: list[list[int]] = [[0] * cols for _ in range(rows)]
+-
+-    for i in range(1, rows):
+-        dist[i][0] = i
+-
+-    for i in range(1, cols):
+-        dist[0][i] = i
+-
+-    for col in range(1, cols):
+-        for row in range(1, rows):
+-            if s[row - 1] == t[col - 1]:
+-                cost = 0
+-            else:
+-                cost = 1
+-            dist[row][col] = min(dist[row - 1][col] + 1,
+-                                 dist[row][col - 1] + 1,
+-                                 dist[row - 1][col - 1] + cost)
+-
+-    return dist[rows - 1][cols - 1]
++    # Keep only the preceding row, with the shorter input across columns.
++    if len(s) < len(t):
++        s, t = t, s
++    previous = list(range(len(t) + 1))
++    for row, source in enumerate(s, 1):
++        current = [row]
++        for col, target in enumerate(t, 1):
++            current.append(min(previous[col] + 1,
++                               current[-1] + 1,
++                               previous[col - 1] + (source != target)))
++        previous = current
++    return previous[-1]
+ 
+ 
+ def exact_string_distance(s: str | bytes, t: str | bytes) -> int:

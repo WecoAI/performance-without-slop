@@ -1,0 +1,46 @@
+{
+ "slug": "smittix__intercept__wefax__goertzel_mag",
+ "repo": "smittix/intercept",
+ "base_sha": "947d7eff14dc948416559de13b26fa7771bd87d9",
+ "baseline_tree": "${PERFORMBENCH_TARGETS_ROOT:-cache/targets}/smittix__intercept__wefax__goertzel_mag/baseline",
+ "import_root": ".",
+ "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/smittix__intercept__wefax__goertzel_mag/bin/python",
+ "metric": "wefax__goertzel_mag_time_ratio",
+ "kind": "wall",
+ "direction": "minimize",
+ "target_files": [
+  "utils/wefax.py"
+ ],
+ "target_symbols": {
+  "utils/wefax.py": [
+   "_goertzel_mag"
+  ]
+ },
+ "pairs": 9,
+ "reps": 1,
+ "min_sample_ms": 40,
+ "noise_limit": 0.2,
+ "rtol": 1e-09,
+ "atol": 1e-06,
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "ready_timeout_s": 600,
+ "sample_timeout_s": 300,
+ "deadline_s": 840,
+ "test_cmd": [
+  "{python}",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-rfE",
+  "-o",
+  "addopts=",
+  "tests/test_wefax.py",
+  "tests/test_wefax_scheduler.py"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "smittix__intercept__correlation_correlate",
+  "repo": "smittix/intercept",
+  "repo_url": "https://github.com/smittix/intercept.git",
+  "pr_number": 444,
+  "pr_url": "https://github.com/smittix/intercept/pull/444",
+  "base_sha": "6bd91b6a38e5c1d2bb4a8fbe6335d5b384b091f6",
+  "language": "Python",
+  "licence": "Apache-2.0",
+  "target_files": [
+    "utils/correlation.py"
+  ],
+  "metric": "correlation_correlate_time_ratio",
+  "kind": "wall",
+  "direction": "minimize",
+  "evaluator": "pb_eval",
+  "python": "3.12",
+  "target_symbols": {
+    "utils/correlation.py": [
+      "DeviceCorrelator",
+      "DeviceObservation"
+    ]
+  },
+  "merged_pr_gain_x": 2.54
+}

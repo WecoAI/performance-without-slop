@@ -1,0 +1,31 @@
+--- a/pyrogram/crypto/aes.py
++++ b/pyrogram/crypto/aes.py
+@@ -87,18 +87,22 @@
+         iv_1 = iv[:16]
+         iv_2 = iv[16:]
+ 
+-        data = [data[i : i + 16] for i in range(0, len(data), 16)]
++        out = bytearray()
+ 
+         if encrypt:
+-            for i, chunk in enumerate(data):
+-                iv_1 = data[i] = utils.xor(cipher.encrypt(utils.xor(chunk, iv_1)), iv_2)
++            for i in range(0, len(data), 16):
++                chunk = data[i : i + 16]
++                iv_1 = utils.xor(cipher.encrypt(utils.xor(chunk, iv_1)), iv_2)
++                out.extend(iv_1)
+                 iv_2 = chunk
+         else:
+-            for i, chunk in enumerate(data):
+-                iv_2 = data[i] = utils.xor(cipher.decrypt(utils.xor(chunk, iv_2)), iv_1)
++            for i in range(0, len(data), 16):
++                chunk = data[i : i + 16]
++                iv_2 = utils.xor(cipher.decrypt(utils.xor(chunk, iv_2)), iv_1)
++                out.extend(iv_2)
+                 iv_1 = chunk
+ 
+-        return b"".join(data)
++        return bytes(out)
+ 
+     def ctr(data: bytes, key: bytes, iv: bytearray, state: bytearray) -> bytes:
+         cipher = pyaes.AES(key)

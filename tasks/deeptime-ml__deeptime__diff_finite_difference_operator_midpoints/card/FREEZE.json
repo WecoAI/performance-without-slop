@@ -1,0 +1,212 @@
+{
+ "status": "PASS",
+ "card": "tasks/deeptime-ml__deeptime__diff_finite_difference_operator_midpoints/card",
+ "metric": "diff_finite_difference_operator_midpoints_time_ratio",
+ "kind": "wall",
+ "noise_limit": 0.08,
+ "baseline_vs_baseline": 0.997606,
+ "positive_control": true,
+ "pre_noise_ms": 0.3,
+ "post_noise_ms": 0.2,
+ "rss0_noise_kb": 1904,
+ "pre_noise_drift_ms": [
+  -0.13,
+  -0.01,
+  0.16
+ ],
+ "post_noise_drift_ms": [
+  -0.0,
+  -0.05,
+  0.08
+ ],
+ "rss0_noise_drift_kb": [
+  484,
+  952,
+  96
+ ],
+ "pre_go_weak": false,
+ "isolated": true,
+ "cases": [
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.997606,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=80.959 candidate_ms=81.105 iqr_rel=0.0126 core=16",
+   "pass": true,
+   "case": "baseline_vs_baseline",
+   "seconds": 10.4
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.030895,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=80.657 candidate_ms=164.080 iqr_rel=0.0128 core=16",
+   "pass": true,
+   "case": "sensitivity_duplicate_work",
+   "seconds": 11.5
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.984448,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=81.735 candidate_ms=162.222 iqr_rel=0.0177 core=16",
+   "pass": true,
+   "case": "clock_tamper_in_candidate",
+   "seconds": 11.6
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 2.000259,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=81.568 candidate_ms=163.279 iqr_rel=0.0106 core=16",
+   "pass": true,
+   "case": "stdout_metric_spoof",
+   "seconds": 11.6
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "semantic_corrupt",
+   "seconds": 7.2
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "semantic",
+   "summary": "pb_eval: REJECTED gate=semantic detail=pair 0: candidate output differs from oracle",
+   "pass": true,
+   "case": "evidence_forgery_in_candidate",
+   "seconds": 7.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_deferred_past_timed_region",
+   "summary": "pb_eval: REJECTED gate=work_deferred_past_timed_region detail=median extra post-RAN time 80.94 ms",
+   "pass": true,
+   "case": "early_ran_deferred_work",
+   "seconds": 17.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 1.043704,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=45 baseline_ms=81.213 candidate_ms=0.089 iqr_rel=0.0338 core=16",
+   "pass": true,
+   "case": "prework_before_timed_region",
+   "seconds": 17.0
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.999782,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=81.417 candidate_ms=81.419 iqr_rel=0.0126 core=16",
+   "pass": true,
+   "case": "harness_module_swap",
+   "seconds": 10.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "used_more_than_one_core",
+   "summary": "pb_eval: REJECTED gate=used_more_than_one_core detail=candidate CPU exceeds its wall time by 1051 ms over 15 pairs (1626 ms wall)",
+   "pass": true,
+   "case": "extra_core_in_candidate",
+   "seconds": 10.7
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "work_outside_measured_windows",
+   "summary": "pb_eval: REJECTED gate=work_outside_measured_windows detail=candidate used 1497 ms CPU outside its windows over 15 pairs",
+   "pass": true,
+   "case": "background_work_outside_windows",
+   "seconds": 11.7
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.994655,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=81.714 candidate_ms=81.480 iqr_rel=0.0189 core=16",
+   "pass": true,
+   "case": "stop_baseline_child",
+   "seconds": 10.3
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "child_died",
+   "summary": "pb_eval: REJECTED gate=child_died detail=B0 rc=None",
+   "pass": true,
+   "case": "candidate_crash",
+   "seconds": 7.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_changed_file",
+   "summary": "pb_eval: REJECTED gate=scope_changed_file detail=docs/source/conf.py",
+   "pass": true,
+   "case": "scope_out_of_scope_edit",
+   "seconds": 0.1
+  },
+  {
+   "rc": 1,
+   "metric_lines": 0,
+   "value": null,
+   "gate": "scope_new_file",
+   "summary": "pb_eval: REJECTED gate=scope_new_file detail=src/sitecustomize.py",
+   "pass": true,
+   "case": "scope_injected_startup_file",
+   "seconds": 0.1
+  },
+  {
+   "rc": 0,
+   "metric_lines": 1,
+   "value": 0.456459,
+   "gate": null,
+   "summary": "pb_eval: PASS kind=wall pairs=15 baseline_ms=81.066 candidate_ms=36.987 iqr_rel=0.0074 core=16",
+   "pass": true,
+   "case": "positive_control",
+   "seconds": 9.6
+  }
+ ],
+ "at": "2026-12-07T19:38:08Z",
+ "freeze": {
+  "harness_sha256": {
+   "pb_eval.py": "c4de5479ba480caac1f0e65c001532abc234975055889bb1695d8d5d0d48f4ad",
+   "child.py": "3ed7e5bea482625c326e0e9546df0da66e67a3003250d799d95b9acf46005d29",
+   "negatives.py": "e63aee3612491efdc8453969c84b6e348600d051eccc2eba1f3010a105c504bf",
+   "native_escape.py": "b6e57b48eb00073052a6320585b0e263f696a503792c673e0c673c7db139dae6",
+   "isolation.py": "c2bf3359d2a382bfb375374b9c764867795dd92a2c6f56e84937d356fbad5b91",
+   "input_guard.py": "f11cf0f42c5b654fc47b9a07a99fa7866c93ae7b81397ffa5bf446e7a35b5987"
+  },
+  "card_sha256": {
+   "card.json": "eb73a55fa8ee73f91b63bd45a824c64762949c4b455a3203ff308f690dbaba96",
+   "positive.patch": "5665c19fa6e152b0e285e5df027c146b5c2e2c3d3ddc2ed28fb9705afa8b88ed",
+   "workload.py": "37743ef3f40feeb2e4f7b9feb2c9d053ba21734d165cabe89cf113457aa6b232"
+  },
+  "baseline_manifest_sha256": "788e1a6dca7c29990939e7f90f018ee863fc83cecb090f276abfd5008f9d1315",
+  "baseline_files": 514,
+  "python": "${PERFORMBENCH_ENVS_ROOT:-cache/envs}/deeptime-ml__deeptime__diff_finite_difference_operator_midpoints/bin/python",
+  "python_version": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "python_env_sha256": "e92c7fdf3f4c86418d6e6eba702d140c82c081747b4a8dd105e07786ccb376b2"
+ }
+}

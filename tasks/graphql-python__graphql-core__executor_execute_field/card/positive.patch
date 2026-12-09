@@ -1,0 +1,25 @@
+--- a/src/graphql/execution/executor.py
++++ b/src/graphql/execution/executor.py
+@@ -956,12 +956,16 @@
+         try:
+             # Build a dictionary of arguments from the field.arguments AST, using the
+             # variables scope to fulfill any variable references.
+-            args = get_argument_values(
+-                field_def,
+-                first_field_node,
+-                self.variable_values,
+-                first_field_details.fragment_variable_values,
+-                self.hide_suggestions,
++            args = (
++                get_argument_values(
++                    field_def,
++                    first_field_node,
++                    self.variable_values,
++                    first_field_details.fragment_variable_values,
++                    self.hide_suggestions,
++                )
++                if field_def.args
++                else {}
+             )
+ 
+             # Note that contrary to the JavaScript implementation, we pass the context

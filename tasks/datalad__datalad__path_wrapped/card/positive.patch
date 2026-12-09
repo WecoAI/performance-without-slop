@@ -1,0 +1,26 @@
+--- a/datalad/support/path.py
++++ b/datalad/support/path.py
+@@ -39,7 +39,9 @@
+     @wraps(f)
+     def wrapped(*args, **kwargs):
+         try:
+-            return f(*args, **kwargs)
++            if kwargs:
++                return f(*args, **kwargs)
++            return f(*args)
+         except UnicodeEncodeError:
+             return f(ensure_bytes(*args, **kwargs))
+     doc = getattr(f, '__doc__', None)
+@@ -274,7 +276,11 @@
+ 
+ def _get_parent_paths_check(path: str, sep: str, asep: str) -> None:
+     """A little helper for get_parent_paths"""
+-    if isabs(path) or path.startswith(pardir + sep) or path.startswith(curdir + sep):
++    if isabs(path) or (
++        # Only plain strings can skip the two relative-prefix checks.
++        (type(path) is not str or type(sep) is not str or path[:1] == curdir)
++        and (path.startswith(pardir + sep) or path.startswith(curdir + sep))
++    ):
+         raise ValueError("Expected relative within directory paths, got %r" % path)
+     if sep+sep in path:
+         raise ValueError(f"Expected normalized paths, got {path} containing '{sep+sep}'")
